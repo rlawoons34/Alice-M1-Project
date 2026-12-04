@@ -1,0 +1,31 @@
+# Only CSV files belong in the raw dataset
+/dataset/**/*
+!/dataset/**/
+!/dataset/**/*.csv
+
+# Videos
+*.mp4
+*.mov
+*.avi
+*.mkv
+
+# Python environments and caches
+.venv*/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+
+# Local settings
+.env
+.env.*
+!.env.example
+experiment.local.json
+
+# Generated experiment outputs and models
+output_v2/
+outputs/
+output/
+*.joblib
+*.pkl
