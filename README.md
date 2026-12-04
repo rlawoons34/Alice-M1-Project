@@ -10,7 +10,7 @@ CSV 한 개가 한 번의 동작에 해당한다. 라벨은 `success=1`, `fail=0
 
 | 구분 | 1차 Real | 2차 Sim |
 |---|---|---|
-| 원본 위치 | `dataset/26_2_machinelearning_1st_data/` | `dataset/26_2_machinelearning_2nd_data/data/` |
+| 원본 위치 | `dataset/26_2_machinelearning_1st_data_real/` | `dataset/26_2_machinelearning_2nd_data_sim/` |
 | 에피소드 | 48개 · 성공 27, 실패 21 | 43개 · 성공 17, 실패 26 |
 | 관찰된 주 작업 팔 | 왼팔 | 오른팔 |
 | 대표 기록률 | 약 30 Hz | 약 9.3 Hz |
@@ -48,4 +48,3 @@ Real과 Sim은 수집 환경과 물체 형상이 다르다. Sim에서는 물체�
 - CLAUDE — Windows, Python 3.13.14, scikit-learn 1.7.2
 
 공통 분할은 염승민 팀원의 `onlymi/alice-action-project`를, Strict5 정의는 김세민 팀원의 `diagolden-k/Alice-M1-pick-place-analysis`를 참고했다.
-'@ | Set-Content -LiteralPath README.md -Encoding utf8
