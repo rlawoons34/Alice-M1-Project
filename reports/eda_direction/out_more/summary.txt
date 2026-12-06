@@ -1,0 +1,83 @@
+특징 수 32
+
+[궤적: 놓기 전후 1초 |z|>2 구간 수]
+   domain   signal    window  sig_bins  bins  mean_diff
+0    real  closure  놓기 직전 1s         0    10     -0.019
+1    real  closure   놓은 뒤 1s         0    10      0.004
+2    real    speed  놓기 직전 1s         0    10      0.021
+3    real    speed   놓은 뒤 1s         3    10      0.092
+4    real     el_p  놓기 직전 1s         2    10      0.051
+5    real     el_p   놓은 뒤 1s         2    10      0.025
+6    real     sh_p  놓기 직전 1s         0    10      0.002
+7    real     sh_p   놓은 뒤 1s         0    10      0.004
+8    real     wr_p  놓기 직전 1s         0    10      0.003
+9    real     wr_p   놓은 뒤 1s         0    10      0.000
+10   real    track  놓기 직전 1s         0    10      0.001
+11   real    track   놓은 뒤 1s         5    10      0.035
+12    sim  closure  놓기 직전 1s         0    10      0.008
+13    sim  closure   놓은 뒤 1s         0    10      0.013
+14    sim    speed  놓기 직전 1s         1    10     -0.023
+15    sim    speed   놓은 뒤 1s         4    10     -0.030
+16    sim     el_p  놓기 직전 1s         0    10      0.041
+17    sim     el_p   놓은 뒤 1s         0    10      0.047
+18    sim     sh_p  놓기 직전 1s         0    10     -0.018
+19    sim     sh_p   놓은 뒤 1s         0    10     -0.027
+20    sim     wr_p  놓기 직전 1s         0    10     -0.019
+21    sim     wr_p   놓은 뒤 1s         0    10     -0.047
+22    sim    track  놓기 직전 1s         3    10     -0.036
+23    sim    track   놓은 뒤 1s         6    10     -0.026
+
+[도메인 AUC]
+                                feature       family  domain_auc  label_auc_real label_dir_real  label_auc_sim label_dir_sim
+0                      pre_posture_sh_p     놓기 직전 자세        1.00            0.51              +           0.57             −
+1                    delta_posture_sh_p  잡기→놓기 자세 변화        1.00            0.52              −           0.58             +
+10                     pre_posture_wr_p     놓기 직전 자세        1.00            0.53              +           0.52             −
+8                      pre_posture_wr_y     놓기 직전 자세        1.00            0.58              −           0.61             −
+27               approach_track_err_std      Strict5        1.00            0.81              −           0.51             +
+28  novel_finger_sync_at_grasplift_mean      Strict5        1.00            0.82              +           0.59             −
+19                   transport_jerk_rms           운반        1.00            0.56              +           0.56             +
+25                            post_disp     놓은 뒤(결과)        1.00            0.73              +           0.70             −
+6                      pre_posture_el_p     놓기 직전 자세        1.00            0.66              +           0.64             +
+12                     pre_posture_wr_r     놓기 직전 자세        1.00            0.59              −           0.52             +
+7                    delta_posture_el_p  잡기→놓기 자세 변화        0.99            0.73              +           0.61             −
+24                     post_speed_ratio     놓은 뒤(결과)        0.98            0.53              +           0.75             −
+4                      pre_posture_sh_y     놓기 직전 자세        0.98            0.66              +           0.51             +
+23                        track_err_pre         추종오차        0.98            0.52              +           0.67             −
+21                    transport_grip_sd           운반        0.97            0.63              +           0.59             +
+31         novel_post_release_omega_max      Strict5        0.95            0.81              +           0.69             −
+22                  track_err_transport         추종오차        0.94            0.65              +           0.63             +
+13                   delta_posture_wr_r  잡기→놓기 자세 변화        0.92            0.59              −           0.59             −
+5                    delta_posture_sh_y  잡기→놓기 자세 변화        0.90            0.72              +           0.63             +
+26                     post_reclose_max     놓은 뒤(결과)        0.88            0.57              +           0.54             −
+3                    delta_posture_sh_r  잡기→놓기 자세 변화        0.87            0.79              −           0.63             −
+9                    delta_posture_wr_y  잡기→놓기 자세 변화        0.86            0.61              −           0.59             −
+18                  transport_speed_med           운반        0.85            0.64              +           0.55             +
+2                      pre_posture_sh_r     놓기 직전 자세        0.79            0.54              −           0.60             −
+14                 pre_wrist_range_wr_y       손목 흔들림        0.75            0.53              −           0.57             +
+30                  carry_right_vy_mean      Strict5        0.70            0.77              −           0.50             +
+11                   delta_posture_wr_p  잡기→놓기 자세 변화        0.64            0.62              −           0.69             +
+16                 pre_wrist_range_wr_r       손목 흔들림        0.64            0.51              +           0.70             −
+29             novel_lift_closure_slope      Strict5        0.60            0.78              +           0.51             −
+17                      pre_speed_ratio  놓기 직전 속도·정지        0.60            0.58              −           0.65             −
+20                     carry_duration_s           운반        0.57            0.61              −           0.65             +
+15                 pre_wrist_range_wr_p       손목 흔들림        0.51            0.50              +           0.63             −
+
+도메인 AUC>0.8: 23/32, 중앙값 0.94; 라벨 AUC 중앙값 real 0.61, sim 0.60
+
+[KS]
+                               feature domain   KS_D  perm_p
+0               approach_track_err_std   real  0.540   0.002
+1               approach_track_err_std    sim  0.190   0.772
+2  novel_finger_sync_at_grasplift_mean   real  0.624   0.001
+3  novel_finger_sync_at_grasplift_mean    sim  0.190   0.742
+4             novel_lift_closure_slope   real  0.519   0.001
+5             novel_lift_closure_slope    sim  0.128   0.986
+6                  carry_right_vy_mean   real  0.508   0.001
+7                  carry_right_vy_mean    sim  0.170   0.868
+8         novel_post_release_omega_max   real  0.481   0.007
+9         novel_post_release_omega_max    sim  0.396   0.057
+
+[PCA]
+                          view  ev_pc1  ev_pc2  PC1_eta2_domain  PC2_eta2_domain  PC1_eta2_label  PC2_eta2_label
+0                    전체 함께 표준화   0.520   0.092            0.962            0.001           0.044           0.005
+1  도메인별로 따로 표준화 (도메인 평균·척도 제거)   0.155   0.130            0.000            0.000           0.009           0.001
