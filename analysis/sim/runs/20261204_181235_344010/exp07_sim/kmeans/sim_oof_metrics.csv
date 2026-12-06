@@ -1,0 +1,2 @@
+﻿variant,n,fail_as_fail,fail_as_success,success_as_fail,success_as_success,balanced_accuracy,macro_f1,success_f1,accuracy,failure_recall,success_recall
+exp07,34,11,10,4,9,0.6080586080586081,0.5868055555555556,0.5625,0.5882352941176471,0.5238095238095238,0.6923076923076923

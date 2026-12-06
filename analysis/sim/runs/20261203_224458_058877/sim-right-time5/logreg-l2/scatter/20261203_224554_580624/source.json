@@ -1,0 +1,25 @@
+{
+  "input_csv": "../../oof_predictions.csv",
+  "split": "Sim outer OOF",
+  "model": "logreg-l2",
+  "selected_features": [
+    "approach_right_arm_tracking_norm_std_rad",
+    "grasplift_right_four_finger_spread_mean_rad",
+    "lift_right_hand_closure_slope_rad_s",
+    "carry_right_palm_signed_vy_mean_m_s",
+    "postrelease_right_palm_omega_max_040s_rad_s"
+  ],
+  "axis_labels": {
+    "approach_right_arm_tracking_norm_std_rad": "Approach tracking SD (rad)",
+    "grasplift_right_four_finger_spread_mean_rad": "Grasp-lift finger spread (rad)",
+    "lift_right_hand_closure_slope_rad_s": "Lift closure slope (rad/s)",
+    "carry_right_palm_signed_vy_mean_m_s": "Carry signed palm Y velocity (m/s)",
+    "postrelease_right_palm_omega_max_040s_rad_s": "Post-release peak palm angular speed (rad/s)"
+  },
+  "point_count": 38,
+  "oof_error_count": 14,
+  "abstained": 5,
+  "black_rings": "Misclassification by the full five-feature OOF model",
+  "pair_count": 10,
+  "page_count_per_pdf": 2
+}

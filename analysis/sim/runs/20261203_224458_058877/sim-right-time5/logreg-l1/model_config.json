@@ -1,0 +1,50 @@
+{
+  "estimator": "LogisticRegression",
+  "parameters": {
+    "penalty": "l1",
+    "solver": "liblinear",
+    "max_iter": 2000,
+    "random_state": 42
+  },
+  "grid": {
+    "C": [
+      0.1,
+      1,
+      10
+    ]
+  },
+  "model": "logreg-l1",
+  "selected_by_fold": {
+    "1": {
+      "C": 10
+    },
+    "2": {
+      "C": 10
+    },
+    "3": {
+      "C": 10
+    },
+    "4": {
+      "C": 1
+    },
+    "5": {
+      "C": 0.1
+    }
+  },
+  "preprocessing": "StandardScaler",
+  "feature_order": [
+    "approach_right_arm_tracking_norm_std_rad",
+    "grasplift_right_four_finger_spread_mean_rad",
+    "lift_right_hand_closure_slope_rad_s",
+    "carry_right_palm_signed_vy_mean_m_s",
+    "postrelease_right_palm_omega_max_040s_rad_s"
+  ],
+  "score": "P(class=1)",
+  "class_order": [
+    0,
+    1
+  ],
+  "augmentation": false,
+  "feature_selection": false,
+  "missing": "전체 외부 배정 유지. 유효 train만 fit, 유효 valid만 predict, 결측 예측은 미판정"
+}

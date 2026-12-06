@@ -1,0 +1,44 @@
+{
+  "input_csv": "../../episode_features.csv",
+  "input_sha256": "7c44b4cc18b45fbfa07ba9b204abad0048c1a73cb558405a50c02ce9e95b42e1",
+  "source_run": "20261203_224458_058877",
+  "feature_order": [
+    "approach_right_arm_tracking_norm_std_rad",
+    "grasplift_right_four_finger_spread_mean_rad",
+    "lift_right_hand_closure_slope_rad_s",
+    "carry_right_palm_signed_vy_mean_m_s",
+    "postrelease_right_palm_omega_max_040s_rad_s"
+  ],
+  "axes": {
+    "approach_right_arm_tracking_norm_std_rad": "접근 중 팔 추종오차 표준편차 (rad)",
+    "grasplift_right_four_finger_spread_mean_rad": "잡기·들기 중 네 손가락 굽힘 차이 (rad)",
+    "lift_right_hand_closure_slope_rad_s": "들기 중 손 닫힘 기울기 (rad/s)",
+    "carry_right_palm_signed_vy_mean_m_s": "운반 중 손바닥 평균 Y속도 (m/s)",
+    "postrelease_right_palm_omega_max_040s_rad_s": "열림 직후 손바닥 최대 각속도 (rad/s)"
+  },
+  "split": "exp04 Sim 43 episodes",
+  "model": null,
+  "complete": 38,
+  "labels": {
+    "fail": 0,
+    "success": 1
+  },
+  "page_views": {
+    "blind": [
+      1,
+      2
+    ],
+    "labels": [
+      3,
+      4
+    ],
+    "available": [
+      5,
+      6
+    ]
+  },
+  "display": "raw units, no imputation, resampling, projection or jitter; same axes in all views",
+  "pdf": "sim_feature_pairs.pdf",
+  "pair_index": "pair_index.csv",
+  "points": "scatter_points.csv"
+}

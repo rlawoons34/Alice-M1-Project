@@ -1,0 +1,18 @@
+{
+  "fail_as_fail": 5,
+  "fail_as_success": 0,
+  "success_as_fail": 4,
+  "success_as_success": 0,
+  "balanced_accuracy": 0.5,
+  "macro_f1": 0.35714285714285715,
+  "success_f1": 0.0,
+  "accuracy": 0.5555555555555556,
+  "failure_recall": 1.0,
+  "success_recall": 0.0,
+  "ari": 0.05813953488372093,
+  "nmi": 0.19097503206080788,
+  "silhouette": 0.5394459768758094,
+  "n": 9,
+  "coverage": 1.0,
+  "prediction_sha256": "fa219af2b1b0b92b746515527ba67d578220618202e58bf9caf15af41d8faa51"
+}

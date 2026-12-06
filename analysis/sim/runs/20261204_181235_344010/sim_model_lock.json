@@ -1,0 +1,175 @@
+{
+  "locked_at": "2026-12-04T18:13:08.309036+09:00",
+  "train": [
+    "episode_000003",
+    "episode_000004",
+    "episode_000006",
+    "episode_000007",
+    "episode_000009",
+    "episode_000011",
+    "episode_000013",
+    "episode_000014",
+    "episode_000015",
+    "episode_000016",
+    "episode_000017",
+    "episode_000018",
+    "episode_000021",
+    "episode_000023",
+    "episode_000024",
+    "episode_000025",
+    "episode_000029",
+    "episode_000030",
+    "episode_000034",
+    "episode_000035",
+    "episode_000036",
+    "episode_000038",
+    "episode_000040",
+    "episode_000041",
+    "episode_000042",
+    "episode_000046",
+    "episode_000047",
+    "episode_000048",
+    "episode_000049",
+    "episode_000050",
+    "episode_000051",
+    "episode_000052",
+    "episode_000053",
+    "episode_000055"
+  ],
+  "test": [
+    "episode_000012",
+    "episode_000019",
+    "episode_000022",
+    "episode_000026",
+    "episode_000027",
+    "episode_000031",
+    "episode_000033",
+    "episode_000037",
+    "episode_000045"
+  ],
+  "choice": {
+    "stage": "exp07",
+    "tag": "edit_right_pinky_pre_track+right_thumb_at_release+release_palm_vnorm",
+    "k": 3,
+    "feature_order": [
+      "right_pinky_pre_track",
+      "right_thumb_at_release",
+      "release_palm_vnorm"
+    ],
+    "train_ids": [
+      "episode_000003",
+      "episode_000004",
+      "episode_000006",
+      "episode_000007",
+      "episode_000009",
+      "episode_000011",
+      "episode_000013",
+      "episode_000014",
+      "episode_000015",
+      "episode_000016",
+      "episode_000017",
+      "episode_000018",
+      "episode_000021",
+      "episode_000023",
+      "episode_000024",
+      "episode_000025",
+      "episode_000029",
+      "episode_000030",
+      "episode_000034",
+      "episode_000035",
+      "episode_000036",
+      "episode_000038",
+      "episode_000040",
+      "episode_000041",
+      "episode_000042",
+      "episode_000046",
+      "episode_000047",
+      "episode_000048",
+      "episode_000049",
+      "episode_000050",
+      "episode_000051",
+      "episode_000052",
+      "episode_000053",
+      "episode_000055"
+    ],
+    "median": [
+      0.5762973625593752,
+      0.00285,
+      0.02217045696600138
+    ],
+    "scale": [
+      0.12048304674710096,
+      0.0041422416745001,
+      0.009796501210539318
+    ],
+    "mean": [
+      0.5298201485610803,
+      0.004164705882352941,
+      0.024753291157275824
+    ],
+    "cluster_train_counts_fail_success": [
+      [
+        0,
+        4
+      ],
+      [
+        13,
+        8
+      ],
+      [
+        8,
+        1
+      ]
+    ],
+    "cluster_labels": [
+      1,
+      0,
+      0
+    ],
+    "centers_standardized": [
+      [
+        -0.5293170839712199,
+        2.3562831154280643,
+        -0.6035370744224183
+      ],
+      [
+        0.6306791861162465,
+        -0.11218705205292576,
+        0.33493560915802395
+      ],
+      [
+        -1.2363327302840348,
+        -0.7854671520667573,
+        -0.5132777216254253
+      ]
+    ],
+    "centers_raw_units": [
+      [
+        0.4660464135889366,
+        0.013925,
+        0.018840739477091244
+      ],
+      [
+        0.6058062984243476,
+        0.0037,
+        0.02803448825784513
+      ],
+      [
+        0.38086301442329795,
+        0.0009111111111111112,
+        0.019724965336029483
+      ]
+    ],
+    "inner_ba": 0.7869047619047619,
+    "inner_f1": 0.773803538509421,
+    "rationale": "pair_047에 right_thumb_at_release 추가. 기존 쌍에 보완 정보가 있는지 평가"
+  },
+  "model_sha256": "6202f20d407630dea5dd5a04d4856e11e9a9647311557ce026f5f56bdb19491f",
+  "oof_sha256": "14d34c619557a5b0694ffa5f6295503d1f085fe5f623debbc3c5b9414345692d",
+  "config_sha256": {
+    "exp05__185feat_sim-right-hand__kmeans__nested-cv5.json": "4aadee26c5f9dee508e8f83fb164e2ba3a2637b12970d52728e94e4a32d93456",
+    "exp06__2feat_sim-right-pairs__kmeans__nested-cv5.json": "9eadbfa8bf9a3feb46c0f13068e748c7e6d23adad38a9cc1347eee730b8a0b81",
+    "exp07__1to3feat_sim-right-refine__kmeans__nested-cv5.json": "8f79d2c7aec3bb61a73f98c92d248b3092e2be509d2ae26391c97ce64012d087"
+  },
+  "prior_exposure": "exp04에서 43개 전체의 특징·OOF 결과를 이미 관찰함"
+}

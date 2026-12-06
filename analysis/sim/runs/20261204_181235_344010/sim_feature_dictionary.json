@@ -1,0 +1,1482 @@
+{
+  "approach_right_arm_tracking_norm_std_rad": {
+    "group": "strict5",
+    "definition_ko": "접근 중 오른팔 추종 오차 크기의 시간 변동",
+    "unit": "rad",
+    "formula": "std_t(||a-q||2, ddof=0)",
+    "source": "action - observation.state r_sh_p,r_sh_r,r_sh_y,r_el_p,r_wr_y,r_wr_p,r_wr_r",
+    "window": "approach"
+  },
+  "grasplift_right_four_finger_spread_mean_rad": {
+    "group": "strict5",
+    "definition_ko": "잡기·들기 중 오른손 네 손가락 굽힘 차이",
+    "unit": "rad",
+    "formula": "mean_t(std_f(abs(q_f), ddof=0))",
+    "source": "observation.state right_index,right_middle,right_ring,right_pinky",
+    "window": "grasp + lift"
+  },
+  "lift_right_hand_closure_slope_rad_s": {
+    "group": "strict5",
+    "definition_ko": "들기 중 오른손 여섯 측정각의 평균 닫힘 기울기",
+    "unit": "rad/s",
+    "formula": "OLS slope(mean_f(abs(q_f)) ~ t - t_first)",
+    "source": "observation.state right_index,right_middle,right_ring,right_pinky,right_thumb,right_thumb_aux",
+    "window": "lift"
+  },
+  "carry_right_palm_signed_vy_mean_m_s": {
+    "group": "strict5",
+    "definition_ko": "운반 중 오른손바닥의 부호 있는 평균 Y속도",
+    "unit": "m/s",
+    "formula": "mean_t(gradient(y,t)); interior central nonuniform differences, one-sided endpoints",
+    "source": "observation.state / URDF FK r_sh_p,r_sh_r,r_sh_y,r_el_p,r_wr_y,r_wr_p,r_wr_r",
+    "window": "carry"
+  },
+  "postrelease_right_palm_omega_max_040s_rad_s": {
+    "group": "strict5",
+    "definition_ko": "열림 직후 0.40초 안에서 관측된 오른손바닥 회전속도 최댓값",
+    "unit": "rad/s",
+    "formula": "max ||vee((D-D.T)/2)||2 / dt, D=R_i R_(i-1)^T; assign to t_i",
+    "source": "observation.state / URDF FK r_sh_p,r_sh_r,r_sh_y,r_el_p,r_wr_y,r_wr_p,r_wr_r,right_index,right_middle,right_ring,right_pinky,right_thumb,right_thumb_aux",
+    "window": "[raw_release, raw_release+0.40 s)"
+  },
+  "global_palm_speed_mean": {
+    "group": "palm",
+    "definition_ko": "전체 손바닥 병진속력 평균",
+    "unit": "m/s",
+    "formula": "mean_t(norm(d xyz/dt)); gradient on raw timestamps; std ddof=0",
+    "source": "state right arm / torso FK",
+    "window": "global"
+  },
+  "global_palm_speed_std": {
+    "group": "palm",
+    "definition_ko": "전체 손바닥 병진속력 표준편차",
+    "unit": "m/s",
+    "formula": "std_t(norm(d xyz/dt)); gradient on raw timestamps; std ddof=0",
+    "source": "state right arm / torso FK",
+    "window": "global"
+  },
+  "global_palm_acc_mean": {
+    "group": "palm",
+    "definition_ko": "전체 손바닥 가속도 크기 평균",
+    "unit": "m/s²",
+    "formula": "mean_t(norm(d² xyz/dt²)); gradient on raw timestamps; std ddof=0",
+    "source": "state right arm / torso FK",
+    "window": "global"
+  },
+  "global_palm_acc_std": {
+    "group": "palm",
+    "definition_ko": "전체 손바닥 가속도 크기 표준편차",
+    "unit": "m/s²",
+    "formula": "std_t(norm(d² xyz/dt²)); gradient on raw timestamps; std ddof=0",
+    "source": "state right arm / torso FK",
+    "window": "global"
+  },
+  "global_palm_jerk_mean": {
+    "group": "palm",
+    "definition_ko": "전체 손바닥 저크 크기 평균",
+    "unit": "m/s³",
+    "formula": "mean_t(norm(d³ xyz/dt³)); gradient on raw timestamps; std ddof=0",
+    "source": "state right arm / torso FK",
+    "window": "global"
+  },
+  "global_palm_jerk_std": {
+    "group": "palm",
+    "definition_ko": "전체 손바닥 저크 크기 표준편차",
+    "unit": "m/s³",
+    "formula": "std_t(norm(d³ xyz/dt³)); gradient on raw timestamps; std ddof=0",
+    "source": "state right arm / torso FK",
+    "window": "global"
+  },
+  "global_arm_speed_mean": {
+    "group": "arm",
+    "definition_ko": "전체 팔 관절속력 크기 평균",
+    "unit": "rad/s",
+    "formula": "mean_t(norm(d q/dt)); gradient on raw timestamps; std ddof=0",
+    "source": "state right arm / torso FK",
+    "window": "global"
+  },
+  "global_arm_speed_std": {
+    "group": "arm",
+    "definition_ko": "전체 팔 관절속력 크기 표준편차",
+    "unit": "rad/s",
+    "formula": "std_t(norm(d q/dt)); gradient on raw timestamps; std ddof=0",
+    "source": "state right arm / torso FK",
+    "window": "global"
+  },
+  "global_arm_acc_mean": {
+    "group": "arm",
+    "definition_ko": "전체 팔 관절가속도 크기 평균",
+    "unit": "rad/s²",
+    "formula": "mean_t(norm(d² q/dt²)); gradient on raw timestamps; std ddof=0",
+    "source": "state right arm / torso FK",
+    "window": "global"
+  },
+  "global_arm_acc_std": {
+    "group": "arm",
+    "definition_ko": "전체 팔 관절가속도 크기 표준편차",
+    "unit": "rad/s²",
+    "formula": "std_t(norm(d² q/dt²)); gradient on raw timestamps; std ddof=0",
+    "source": "state right arm / torso FK",
+    "window": "global"
+  },
+  "global_arm_jerk_mean": {
+    "group": "arm",
+    "definition_ko": "전체 팔 관절저크 크기 평균",
+    "unit": "rad/s³",
+    "formula": "mean_t(norm(d³ q/dt³)); gradient on raw timestamps; std ddof=0",
+    "source": "state right arm / torso FK",
+    "window": "global"
+  },
+  "global_arm_jerk_std": {
+    "group": "arm",
+    "definition_ko": "전체 팔 관절저크 크기 표준편차",
+    "unit": "rad/s³",
+    "formula": "std_t(norm(d³ q/dt³)); gradient on raw timestamps; std ddof=0",
+    "source": "state right arm / torso FK",
+    "window": "global"
+  },
+  "global_arm_tracking_mean": {
+    "group": "arm",
+    "definition_ko": "전체 팔 추종오차 크기 평균",
+    "unit": "rad",
+    "formula": "mean_t(norm(action_arm-state_arm)); gradient on raw timestamps; std ddof=0",
+    "source": "action and state right arm",
+    "window": "global"
+  },
+  "global_arm_tracking_std": {
+    "group": "arm",
+    "definition_ko": "전체 팔 추종오차 크기 표준편차",
+    "unit": "rad",
+    "formula": "std_t(norm(action_arm-state_arm)); gradient on raw timestamps; std ddof=0",
+    "source": "action and state right arm",
+    "window": "global"
+  },
+  "global_hand_closure_mean": {
+    "group": "hand",
+    "definition_ko": "전체 손 닫힘 평균",
+    "unit": "rad",
+    "formula": "mean_t(mean_f(abs(state_hand))); gradient on raw timestamps; std ddof=0",
+    "source": "state six right fingers",
+    "window": "global"
+  },
+  "global_hand_closure_std": {
+    "group": "hand",
+    "definition_ko": "전체 손 닫힘 표준편차",
+    "unit": "rad",
+    "formula": "std_t(mean_f(abs(state_hand))); gradient on raw timestamps; std ddof=0",
+    "source": "state six right fingers",
+    "window": "global"
+  },
+  "approach_duration_s": {
+    "group": "phase",
+    "definition_ko": "접근 지속시간",
+    "unit": "s",
+    "formula": "t[first excluded sample, or last observed at recording end]-t[start]",
+    "source": "state hand + arm FK",
+    "window": "approach"
+  },
+  "approach_palm_speed_mean": {
+    "group": "palm",
+    "definition_ko": "접근 손바닥 병진속력 평균",
+    "unit": "m/s",
+    "formula": "mean_t(norm(d xyz/dt)); gradient on raw timestamps; std ddof=0",
+    "source": "state right arm / torso FK",
+    "window": "approach"
+  },
+  "approach_palm_speed_std": {
+    "group": "palm",
+    "definition_ko": "접근 손바닥 병진속력 표준편차",
+    "unit": "m/s",
+    "formula": "std_t(norm(d xyz/dt)); gradient on raw timestamps; std ddof=0",
+    "source": "state right arm / torso FK",
+    "window": "approach"
+  },
+  "approach_palm_acc_mean": {
+    "group": "palm",
+    "definition_ko": "접근 손바닥 가속도 크기 평균",
+    "unit": "m/s²",
+    "formula": "mean_t(norm(d² xyz/dt²)); gradient on raw timestamps; std ddof=0",
+    "source": "state right arm / torso FK",
+    "window": "approach"
+  },
+  "approach_palm_acc_std": {
+    "group": "palm",
+    "definition_ko": "접근 손바닥 가속도 크기 표준편차",
+    "unit": "m/s²",
+    "formula": "std_t(norm(d² xyz/dt²)); gradient on raw timestamps; std ddof=0",
+    "source": "state right arm / torso FK",
+    "window": "approach"
+  },
+  "approach_palm_jerk_mean": {
+    "group": "palm",
+    "definition_ko": "접근 손바닥 저크 크기 평균",
+    "unit": "m/s³",
+    "formula": "mean_t(norm(d³ xyz/dt³)); gradient on raw timestamps; std ddof=0",
+    "source": "state right arm / torso FK",
+    "window": "approach"
+  },
+  "approach_palm_jerk_std": {
+    "group": "palm",
+    "definition_ko": "접근 손바닥 저크 크기 표준편차",
+    "unit": "m/s³",
+    "formula": "std_t(norm(d³ xyz/dt³)); gradient on raw timestamps; std ddof=0",
+    "source": "state right arm / torso FK",
+    "window": "approach"
+  },
+  "approach_arm_speed_mean": {
+    "group": "arm",
+    "definition_ko": "접근 팔 관절속력 크기 평균",
+    "unit": "rad/s",
+    "formula": "mean_t(norm(d q/dt)); gradient on raw timestamps; std ddof=0",
+    "source": "state right arm / torso FK",
+    "window": "approach"
+  },
+  "approach_arm_speed_std": {
+    "group": "arm",
+    "definition_ko": "접근 팔 관절속력 크기 표준편차",
+    "unit": "rad/s",
+    "formula": "std_t(norm(d q/dt)); gradient on raw timestamps; std ddof=0",
+    "source": "state right arm / torso FK",
+    "window": "approach"
+  },
+  "approach_arm_acc_mean": {
+    "group": "arm",
+    "definition_ko": "접근 팔 관절가속도 크기 평균",
+    "unit": "rad/s²",
+    "formula": "mean_t(norm(d² q/dt²)); gradient on raw timestamps; std ddof=0",
+    "source": "state right arm / torso FK",
+    "window": "approach"
+  },
+  "approach_arm_acc_std": {
+    "group": "arm",
+    "definition_ko": "접근 팔 관절가속도 크기 표준편차",
+    "unit": "rad/s²",
+    "formula": "std_t(norm(d² q/dt²)); gradient on raw timestamps; std ddof=0",
+    "source": "state right arm / torso FK",
+    "window": "approach"
+  },
+  "approach_arm_jerk_mean": {
+    "group": "arm",
+    "definition_ko": "접근 팔 관절저크 크기 평균",
+    "unit": "rad/s³",
+    "formula": "mean_t(norm(d³ q/dt³)); gradient on raw timestamps; std ddof=0",
+    "source": "state right arm / torso FK",
+    "window": "approach"
+  },
+  "approach_arm_jerk_std": {
+    "group": "arm",
+    "definition_ko": "접근 팔 관절저크 크기 표준편차",
+    "unit": "rad/s³",
+    "formula": "std_t(norm(d³ q/dt³)); gradient on raw timestamps; std ddof=0",
+    "source": "state right arm / torso FK",
+    "window": "approach"
+  },
+  "approach_arm_tracking_mean": {
+    "group": "arm",
+    "definition_ko": "접근 팔 추종오차 크기 평균",
+    "unit": "rad",
+    "formula": "mean_t(norm(action_arm-state_arm)); gradient on raw timestamps; std ddof=0",
+    "source": "action and state right arm",
+    "window": "approach"
+  },
+  "approach_hand_closure_mean": {
+    "group": "hand",
+    "definition_ko": "접근 손 닫힘 평균",
+    "unit": "rad",
+    "formula": "mean_t(mean_f(abs(state_hand))); gradient on raw timestamps; std ddof=0",
+    "source": "state six right fingers",
+    "window": "approach"
+  },
+  "approach_hand_closure_std": {
+    "group": "hand",
+    "definition_ko": "접근 손 닫힘 표준편차",
+    "unit": "rad",
+    "formula": "std_t(mean_f(abs(state_hand))); gradient on raw timestamps; std ddof=0",
+    "source": "state six right fingers",
+    "window": "approach"
+  },
+  "grasp_duration_s": {
+    "group": "phase",
+    "definition_ko": "잡기 지속시간",
+    "unit": "s",
+    "formula": "t[first excluded sample, or last observed at recording end]-t[start]",
+    "source": "state hand + arm FK",
+    "window": "grasp"
+  },
+  "grasp_palm_speed_mean": {
+    "group": "palm",
+    "definition_ko": "잡기 손바닥 병진속력 평균",
+    "unit": "m/s",
+    "formula": "mean_t(norm(d xyz/dt)); gradient on raw timestamps; std ddof=0",
+    "source": "state right arm / torso FK",
+    "window": "grasp"
+  },
+  "grasp_palm_speed_std": {
+    "group": "palm",
+    "definition_ko": "잡기 손바닥 병진속력 표준편차",
+    "unit": "m/s",
+    "formula": "std_t(norm(d xyz/dt)); gradient on raw timestamps; std ddof=0",
+    "source": "state right arm / torso FK",
+    "window": "grasp"
+  },
+  "grasp_palm_acc_mean": {
+    "group": "palm",
+    "definition_ko": "잡기 손바닥 가속도 크기 평균",
+    "unit": "m/s²",
+    "formula": "mean_t(norm(d² xyz/dt²)); gradient on raw timestamps; std ddof=0",
+    "source": "state right arm / torso FK",
+    "window": "grasp"
+  },
+  "grasp_palm_acc_std": {
+    "group": "palm",
+    "definition_ko": "잡기 손바닥 가속도 크기 표준편차",
+    "unit": "m/s²",
+    "formula": "std_t(norm(d² xyz/dt²)); gradient on raw timestamps; std ddof=0",
+    "source": "state right arm / torso FK",
+    "window": "grasp"
+  },
+  "grasp_palm_jerk_mean": {
+    "group": "palm",
+    "definition_ko": "잡기 손바닥 저크 크기 평균",
+    "unit": "m/s³",
+    "formula": "mean_t(norm(d³ xyz/dt³)); gradient on raw timestamps; std ddof=0",
+    "source": "state right arm / torso FK",
+    "window": "grasp"
+  },
+  "grasp_palm_jerk_std": {
+    "group": "palm",
+    "definition_ko": "잡기 손바닥 저크 크기 표준편차",
+    "unit": "m/s³",
+    "formula": "std_t(norm(d³ xyz/dt³)); gradient on raw timestamps; std ddof=0",
+    "source": "state right arm / torso FK",
+    "window": "grasp"
+  },
+  "grasp_arm_speed_mean": {
+    "group": "arm",
+    "definition_ko": "잡기 팔 관절속력 크기 평균",
+    "unit": "rad/s",
+    "formula": "mean_t(norm(d q/dt)); gradient on raw timestamps; std ddof=0",
+    "source": "state right arm / torso FK",
+    "window": "grasp"
+  },
+  "grasp_arm_speed_std": {
+    "group": "arm",
+    "definition_ko": "잡기 팔 관절속력 크기 표준편차",
+    "unit": "rad/s",
+    "formula": "std_t(norm(d q/dt)); gradient on raw timestamps; std ddof=0",
+    "source": "state right arm / torso FK",
+    "window": "grasp"
+  },
+  "grasp_arm_acc_mean": {
+    "group": "arm",
+    "definition_ko": "잡기 팔 관절가속도 크기 평균",
+    "unit": "rad/s²",
+    "formula": "mean_t(norm(d² q/dt²)); gradient on raw timestamps; std ddof=0",
+    "source": "state right arm / torso FK",
+    "window": "grasp"
+  },
+  "grasp_arm_acc_std": {
+    "group": "arm",
+    "definition_ko": "잡기 팔 관절가속도 크기 표준편차",
+    "unit": "rad/s²",
+    "formula": "std_t(norm(d² q/dt²)); gradient on raw timestamps; std ddof=0",
+    "source": "state right arm / torso FK",
+    "window": "grasp"
+  },
+  "grasp_arm_jerk_mean": {
+    "group": "arm",
+    "definition_ko": "잡기 팔 관절저크 크기 평균",
+    "unit": "rad/s³",
+    "formula": "mean_t(norm(d³ q/dt³)); gradient on raw timestamps; std ddof=0",
+    "source": "state right arm / torso FK",
+    "window": "grasp"
+  },
+  "grasp_arm_jerk_std": {
+    "group": "arm",
+    "definition_ko": "잡기 팔 관절저크 크기 표준편차",
+    "unit": "rad/s³",
+    "formula": "std_t(norm(d³ q/dt³)); gradient on raw timestamps; std ddof=0",
+    "source": "state right arm / torso FK",
+    "window": "grasp"
+  },
+  "grasp_arm_tracking_mean": {
+    "group": "arm",
+    "definition_ko": "잡기 팔 추종오차 크기 평균",
+    "unit": "rad",
+    "formula": "mean_t(norm(action_arm-state_arm)); gradient on raw timestamps; std ddof=0",
+    "source": "action and state right arm",
+    "window": "grasp"
+  },
+  "grasp_arm_tracking_std": {
+    "group": "arm",
+    "definition_ko": "잡기 팔 추종오차 크기 표준편차",
+    "unit": "rad",
+    "formula": "std_t(norm(action_arm-state_arm)); gradient on raw timestamps; std ddof=0",
+    "source": "action and state right arm",
+    "window": "grasp"
+  },
+  "grasp_hand_closure_mean": {
+    "group": "hand",
+    "definition_ko": "잡기 손 닫힘 평균",
+    "unit": "rad",
+    "formula": "mean_t(mean_f(abs(state_hand))); gradient on raw timestamps; std ddof=0",
+    "source": "state six right fingers",
+    "window": "grasp"
+  },
+  "grasp_hand_closure_std": {
+    "group": "hand",
+    "definition_ko": "잡기 손 닫힘 표준편차",
+    "unit": "rad",
+    "formula": "std_t(mean_f(abs(state_hand))); gradient on raw timestamps; std ddof=0",
+    "source": "state six right fingers",
+    "window": "grasp"
+  },
+  "lift_duration_s": {
+    "group": "phase",
+    "definition_ko": "들기 지속시간",
+    "unit": "s",
+    "formula": "t[first excluded sample, or last observed at recording end]-t[start]",
+    "source": "state hand + arm FK",
+    "window": "lift"
+  },
+  "lift_palm_speed_mean": {
+    "group": "palm",
+    "definition_ko": "들기 손바닥 병진속력 평균",
+    "unit": "m/s",
+    "formula": "mean_t(norm(d xyz/dt)); gradient on raw timestamps; std ddof=0",
+    "source": "state right arm / torso FK",
+    "window": "lift"
+  },
+  "lift_palm_speed_std": {
+    "group": "palm",
+    "definition_ko": "들기 손바닥 병진속력 표준편차",
+    "unit": "m/s",
+    "formula": "std_t(norm(d xyz/dt)); gradient on raw timestamps; std ddof=0",
+    "source": "state right arm / torso FK",
+    "window": "lift"
+  },
+  "lift_palm_acc_mean": {
+    "group": "palm",
+    "definition_ko": "들기 손바닥 가속도 크기 평균",
+    "unit": "m/s²",
+    "formula": "mean_t(norm(d² xyz/dt²)); gradient on raw timestamps; std ddof=0",
+    "source": "state right arm / torso FK",
+    "window": "lift"
+  },
+  "lift_palm_acc_std": {
+    "group": "palm",
+    "definition_ko": "들기 손바닥 가속도 크기 표준편차",
+    "unit": "m/s²",
+    "formula": "std_t(norm(d² xyz/dt²)); gradient on raw timestamps; std ddof=0",
+    "source": "state right arm / torso FK",
+    "window": "lift"
+  },
+  "lift_palm_jerk_mean": {
+    "group": "palm",
+    "definition_ko": "들기 손바닥 저크 크기 평균",
+    "unit": "m/s³",
+    "formula": "mean_t(norm(d³ xyz/dt³)); gradient on raw timestamps; std ddof=0",
+    "source": "state right arm / torso FK",
+    "window": "lift"
+  },
+  "lift_palm_jerk_std": {
+    "group": "palm",
+    "definition_ko": "들기 손바닥 저크 크기 표준편차",
+    "unit": "m/s³",
+    "formula": "std_t(norm(d³ xyz/dt³)); gradient on raw timestamps; std ddof=0",
+    "source": "state right arm / torso FK",
+    "window": "lift"
+  },
+  "lift_arm_speed_mean": {
+    "group": "arm",
+    "definition_ko": "들기 팔 관절속력 크기 평균",
+    "unit": "rad/s",
+    "formula": "mean_t(norm(d q/dt)); gradient on raw timestamps; std ddof=0",
+    "source": "state right arm / torso FK",
+    "window": "lift"
+  },
+  "lift_arm_speed_std": {
+    "group": "arm",
+    "definition_ko": "들기 팔 관절속력 크기 표준편차",
+    "unit": "rad/s",
+    "formula": "std_t(norm(d q/dt)); gradient on raw timestamps; std ddof=0",
+    "source": "state right arm / torso FK",
+    "window": "lift"
+  },
+  "lift_arm_acc_mean": {
+    "group": "arm",
+    "definition_ko": "들기 팔 관절가속도 크기 평균",
+    "unit": "rad/s²",
+    "formula": "mean_t(norm(d² q/dt²)); gradient on raw timestamps; std ddof=0",
+    "source": "state right arm / torso FK",
+    "window": "lift"
+  },
+  "lift_arm_acc_std": {
+    "group": "arm",
+    "definition_ko": "들기 팔 관절가속도 크기 표준편차",
+    "unit": "rad/s²",
+    "formula": "std_t(norm(d² q/dt²)); gradient on raw timestamps; std ddof=0",
+    "source": "state right arm / torso FK",
+    "window": "lift"
+  },
+  "lift_arm_jerk_mean": {
+    "group": "arm",
+    "definition_ko": "들기 팔 관절저크 크기 평균",
+    "unit": "rad/s³",
+    "formula": "mean_t(norm(d³ q/dt³)); gradient on raw timestamps; std ddof=0",
+    "source": "state right arm / torso FK",
+    "window": "lift"
+  },
+  "lift_arm_jerk_std": {
+    "group": "arm",
+    "definition_ko": "들기 팔 관절저크 크기 표준편차",
+    "unit": "rad/s³",
+    "formula": "std_t(norm(d³ q/dt³)); gradient on raw timestamps; std ddof=0",
+    "source": "state right arm / torso FK",
+    "window": "lift"
+  },
+  "lift_arm_tracking_mean": {
+    "group": "arm",
+    "definition_ko": "들기 팔 추종오차 크기 평균",
+    "unit": "rad",
+    "formula": "mean_t(norm(action_arm-state_arm)); gradient on raw timestamps; std ddof=0",
+    "source": "action and state right arm",
+    "window": "lift"
+  },
+  "lift_arm_tracking_std": {
+    "group": "arm",
+    "definition_ko": "들기 팔 추종오차 크기 표준편차",
+    "unit": "rad",
+    "formula": "std_t(norm(action_arm-state_arm)); gradient on raw timestamps; std ddof=0",
+    "source": "action and state right arm",
+    "window": "lift"
+  },
+  "lift_hand_closure_mean": {
+    "group": "hand",
+    "definition_ko": "들기 손 닫힘 평균",
+    "unit": "rad",
+    "formula": "mean_t(mean_f(abs(state_hand))); gradient on raw timestamps; std ddof=0",
+    "source": "state six right fingers",
+    "window": "lift"
+  },
+  "lift_hand_closure_std": {
+    "group": "hand",
+    "definition_ko": "들기 손 닫힘 표준편차",
+    "unit": "rad",
+    "formula": "std_t(mean_f(abs(state_hand))); gradient on raw timestamps; std ddof=0",
+    "source": "state six right fingers",
+    "window": "lift"
+  },
+  "carry_duration_s": {
+    "group": "phase",
+    "definition_ko": "운반 지속시간",
+    "unit": "s",
+    "formula": "t[first excluded sample, or last observed at recording end]-t[start]",
+    "source": "state hand + arm FK",
+    "window": "carry"
+  },
+  "carry_palm_speed_mean": {
+    "group": "palm",
+    "definition_ko": "운반 손바닥 병진속력 평균",
+    "unit": "m/s",
+    "formula": "mean_t(norm(d xyz/dt)); gradient on raw timestamps; std ddof=0",
+    "source": "state right arm / torso FK",
+    "window": "carry"
+  },
+  "carry_palm_speed_std": {
+    "group": "palm",
+    "definition_ko": "운반 손바닥 병진속력 표준편차",
+    "unit": "m/s",
+    "formula": "std_t(norm(d xyz/dt)); gradient on raw timestamps; std ddof=0",
+    "source": "state right arm / torso FK",
+    "window": "carry"
+  },
+  "carry_palm_acc_mean": {
+    "group": "palm",
+    "definition_ko": "운반 손바닥 가속도 크기 평균",
+    "unit": "m/s²",
+    "formula": "mean_t(norm(d² xyz/dt²)); gradient on raw timestamps; std ddof=0",
+    "source": "state right arm / torso FK",
+    "window": "carry"
+  },
+  "carry_palm_acc_std": {
+    "group": "palm",
+    "definition_ko": "운반 손바닥 가속도 크기 표준편차",
+    "unit": "m/s²",
+    "formula": "std_t(norm(d² xyz/dt²)); gradient on raw timestamps; std ddof=0",
+    "source": "state right arm / torso FK",
+    "window": "carry"
+  },
+  "carry_palm_jerk_mean": {
+    "group": "palm",
+    "definition_ko": "운반 손바닥 저크 크기 평균",
+    "unit": "m/s³",
+    "formula": "mean_t(norm(d³ xyz/dt³)); gradient on raw timestamps; std ddof=0",
+    "source": "state right arm / torso FK",
+    "window": "carry"
+  },
+  "carry_palm_jerk_std": {
+    "group": "palm",
+    "definition_ko": "운반 손바닥 저크 크기 표준편차",
+    "unit": "m/s³",
+    "formula": "std_t(norm(d³ xyz/dt³)); gradient on raw timestamps; std ddof=0",
+    "source": "state right arm / torso FK",
+    "window": "carry"
+  },
+  "carry_arm_speed_mean": {
+    "group": "arm",
+    "definition_ko": "운반 팔 관절속력 크기 평균",
+    "unit": "rad/s",
+    "formula": "mean_t(norm(d q/dt)); gradient on raw timestamps; std ddof=0",
+    "source": "state right arm / torso FK",
+    "window": "carry"
+  },
+  "carry_arm_speed_std": {
+    "group": "arm",
+    "definition_ko": "운반 팔 관절속력 크기 표준편차",
+    "unit": "rad/s",
+    "formula": "std_t(norm(d q/dt)); gradient on raw timestamps; std ddof=0",
+    "source": "state right arm / torso FK",
+    "window": "carry"
+  },
+  "carry_arm_acc_mean": {
+    "group": "arm",
+    "definition_ko": "운반 팔 관절가속도 크기 평균",
+    "unit": "rad/s²",
+    "formula": "mean_t(norm(d² q/dt²)); gradient on raw timestamps; std ddof=0",
+    "source": "state right arm / torso FK",
+    "window": "carry"
+  },
+  "carry_arm_acc_std": {
+    "group": "arm",
+    "definition_ko": "운반 팔 관절가속도 크기 표준편차",
+    "unit": "rad/s²",
+    "formula": "std_t(norm(d² q/dt²)); gradient on raw timestamps; std ddof=0",
+    "source": "state right arm / torso FK",
+    "window": "carry"
+  },
+  "carry_arm_jerk_mean": {
+    "group": "arm",
+    "definition_ko": "운반 팔 관절저크 크기 평균",
+    "unit": "rad/s³",
+    "formula": "mean_t(norm(d³ q/dt³)); gradient on raw timestamps; std ddof=0",
+    "source": "state right arm / torso FK",
+    "window": "carry"
+  },
+  "carry_arm_jerk_std": {
+    "group": "arm",
+    "definition_ko": "운반 팔 관절저크 크기 표준편차",
+    "unit": "rad/s³",
+    "formula": "std_t(norm(d³ q/dt³)); gradient on raw timestamps; std ddof=0",
+    "source": "state right arm / torso FK",
+    "window": "carry"
+  },
+  "carry_arm_tracking_mean": {
+    "group": "arm",
+    "definition_ko": "운반 팔 추종오차 크기 평균",
+    "unit": "rad",
+    "formula": "mean_t(norm(action_arm-state_arm)); gradient on raw timestamps; std ddof=0",
+    "source": "action and state right arm",
+    "window": "carry"
+  },
+  "carry_arm_tracking_std": {
+    "group": "arm",
+    "definition_ko": "운반 팔 추종오차 크기 표준편차",
+    "unit": "rad",
+    "formula": "std_t(norm(action_arm-state_arm)); gradient on raw timestamps; std ddof=0",
+    "source": "action and state right arm",
+    "window": "carry"
+  },
+  "carry_hand_closure_mean": {
+    "group": "hand",
+    "definition_ko": "운반 손 닫힘 평균",
+    "unit": "rad",
+    "formula": "mean_t(mean_f(abs(state_hand))); gradient on raw timestamps; std ddof=0",
+    "source": "state six right fingers",
+    "window": "carry"
+  },
+  "carry_hand_closure_std": {
+    "group": "hand",
+    "definition_ko": "운반 손 닫힘 표준편차",
+    "unit": "rad",
+    "formula": "std_t(mean_f(abs(state_hand))); gradient on raw timestamps; std ddof=0",
+    "source": "state six right fingers",
+    "window": "carry"
+  },
+  "place_duration_s": {
+    "group": "phase",
+    "definition_ko": "놓기 지속시간",
+    "unit": "s",
+    "formula": "t[first excluded sample, or last observed at recording end]-t[start]",
+    "source": "state hand + arm FK",
+    "window": "place"
+  },
+  "place_palm_speed_mean": {
+    "group": "palm",
+    "definition_ko": "놓기 손바닥 병진속력 평균",
+    "unit": "m/s",
+    "formula": "mean_t(norm(d xyz/dt)); gradient on raw timestamps; std ddof=0",
+    "source": "state right arm / torso FK",
+    "window": "place"
+  },
+  "place_palm_speed_std": {
+    "group": "palm",
+    "definition_ko": "놓기 손바닥 병진속력 표준편차",
+    "unit": "m/s",
+    "formula": "std_t(norm(d xyz/dt)); gradient on raw timestamps; std ddof=0",
+    "source": "state right arm / torso FK",
+    "window": "place"
+  },
+  "place_palm_acc_mean": {
+    "group": "palm",
+    "definition_ko": "놓기 손바닥 가속도 크기 평균",
+    "unit": "m/s²",
+    "formula": "mean_t(norm(d² xyz/dt²)); gradient on raw timestamps; std ddof=0",
+    "source": "state right arm / torso FK",
+    "window": "place"
+  },
+  "place_palm_acc_std": {
+    "group": "palm",
+    "definition_ko": "놓기 손바닥 가속도 크기 표준편차",
+    "unit": "m/s²",
+    "formula": "std_t(norm(d² xyz/dt²)); gradient on raw timestamps; std ddof=0",
+    "source": "state right arm / torso FK",
+    "window": "place"
+  },
+  "place_palm_jerk_mean": {
+    "group": "palm",
+    "definition_ko": "놓기 손바닥 저크 크기 평균",
+    "unit": "m/s³",
+    "formula": "mean_t(norm(d³ xyz/dt³)); gradient on raw timestamps; std ddof=0",
+    "source": "state right arm / torso FK",
+    "window": "place"
+  },
+  "place_palm_jerk_std": {
+    "group": "palm",
+    "definition_ko": "놓기 손바닥 저크 크기 표준편차",
+    "unit": "m/s³",
+    "formula": "std_t(norm(d³ xyz/dt³)); gradient on raw timestamps; std ddof=0",
+    "source": "state right arm / torso FK",
+    "window": "place"
+  },
+  "place_arm_speed_mean": {
+    "group": "arm",
+    "definition_ko": "놓기 팔 관절속력 크기 평균",
+    "unit": "rad/s",
+    "formula": "mean_t(norm(d q/dt)); gradient on raw timestamps; std ddof=0",
+    "source": "state right arm / torso FK",
+    "window": "place"
+  },
+  "place_arm_speed_std": {
+    "group": "arm",
+    "definition_ko": "놓기 팔 관절속력 크기 표준편차",
+    "unit": "rad/s",
+    "formula": "std_t(norm(d q/dt)); gradient on raw timestamps; std ddof=0",
+    "source": "state right arm / torso FK",
+    "window": "place"
+  },
+  "place_arm_acc_mean": {
+    "group": "arm",
+    "definition_ko": "놓기 팔 관절가속도 크기 평균",
+    "unit": "rad/s²",
+    "formula": "mean_t(norm(d² q/dt²)); gradient on raw timestamps; std ddof=0",
+    "source": "state right arm / torso FK",
+    "window": "place"
+  },
+  "place_arm_acc_std": {
+    "group": "arm",
+    "definition_ko": "놓기 팔 관절가속도 크기 표준편차",
+    "unit": "rad/s²",
+    "formula": "std_t(norm(d² q/dt²)); gradient on raw timestamps; std ddof=0",
+    "source": "state right arm / torso FK",
+    "window": "place"
+  },
+  "place_arm_jerk_mean": {
+    "group": "arm",
+    "definition_ko": "놓기 팔 관절저크 크기 평균",
+    "unit": "rad/s³",
+    "formula": "mean_t(norm(d³ q/dt³)); gradient on raw timestamps; std ddof=0",
+    "source": "state right arm / torso FK",
+    "window": "place"
+  },
+  "place_arm_jerk_std": {
+    "group": "arm",
+    "definition_ko": "놓기 팔 관절저크 크기 표준편차",
+    "unit": "rad/s³",
+    "formula": "std_t(norm(d³ q/dt³)); gradient on raw timestamps; std ddof=0",
+    "source": "state right arm / torso FK",
+    "window": "place"
+  },
+  "place_arm_tracking_mean": {
+    "group": "arm",
+    "definition_ko": "놓기 팔 추종오차 크기 평균",
+    "unit": "rad",
+    "formula": "mean_t(norm(action_arm-state_arm)); gradient on raw timestamps; std ddof=0",
+    "source": "action and state right arm",
+    "window": "place"
+  },
+  "place_arm_tracking_std": {
+    "group": "arm",
+    "definition_ko": "놓기 팔 추종오차 크기 표준편차",
+    "unit": "rad",
+    "formula": "std_t(norm(action_arm-state_arm)); gradient on raw timestamps; std ddof=0",
+    "source": "action and state right arm",
+    "window": "place"
+  },
+  "place_hand_closure_mean": {
+    "group": "hand",
+    "definition_ko": "놓기 손 닫힘 평균",
+    "unit": "rad",
+    "formula": "mean_t(mean_f(abs(state_hand))); gradient on raw timestamps; std ddof=0",
+    "source": "state six right fingers",
+    "window": "place"
+  },
+  "place_hand_closure_std": {
+    "group": "hand",
+    "definition_ko": "놓기 손 닫힘 표준편차",
+    "unit": "rad",
+    "formula": "std_t(mean_f(abs(state_hand))); gradient on raw timestamps; std ddof=0",
+    "source": "state six right fingers",
+    "window": "place"
+  },
+  "retreat_duration_s": {
+    "group": "phase",
+    "definition_ko": "후퇴 지속시간",
+    "unit": "s",
+    "formula": "t[first excluded sample, or last observed at recording end]-t[start]",
+    "source": "state hand + arm FK",
+    "window": "retreat"
+  },
+  "retreat_palm_speed_mean": {
+    "group": "palm",
+    "definition_ko": "후퇴 손바닥 병진속력 평균",
+    "unit": "m/s",
+    "formula": "mean_t(norm(d xyz/dt)); gradient on raw timestamps; std ddof=0",
+    "source": "state right arm / torso FK",
+    "window": "retreat"
+  },
+  "retreat_palm_speed_std": {
+    "group": "palm",
+    "definition_ko": "후퇴 손바닥 병진속력 표준편차",
+    "unit": "m/s",
+    "formula": "std_t(norm(d xyz/dt)); gradient on raw timestamps; std ddof=0",
+    "source": "state right arm / torso FK",
+    "window": "retreat"
+  },
+  "retreat_palm_acc_mean": {
+    "group": "palm",
+    "definition_ko": "후퇴 손바닥 가속도 크기 평균",
+    "unit": "m/s²",
+    "formula": "mean_t(norm(d² xyz/dt²)); gradient on raw timestamps; std ddof=0",
+    "source": "state right arm / torso FK",
+    "window": "retreat"
+  },
+  "retreat_palm_acc_std": {
+    "group": "palm",
+    "definition_ko": "후퇴 손바닥 가속도 크기 표준편차",
+    "unit": "m/s²",
+    "formula": "std_t(norm(d² xyz/dt²)); gradient on raw timestamps; std ddof=0",
+    "source": "state right arm / torso FK",
+    "window": "retreat"
+  },
+  "retreat_palm_jerk_mean": {
+    "group": "palm",
+    "definition_ko": "후퇴 손바닥 저크 크기 평균",
+    "unit": "m/s³",
+    "formula": "mean_t(norm(d³ xyz/dt³)); gradient on raw timestamps; std ddof=0",
+    "source": "state right arm / torso FK",
+    "window": "retreat"
+  },
+  "retreat_palm_jerk_std": {
+    "group": "palm",
+    "definition_ko": "후퇴 손바닥 저크 크기 표준편차",
+    "unit": "m/s³",
+    "formula": "std_t(norm(d³ xyz/dt³)); gradient on raw timestamps; std ddof=0",
+    "source": "state right arm / torso FK",
+    "window": "retreat"
+  },
+  "retreat_arm_speed_mean": {
+    "group": "arm",
+    "definition_ko": "후퇴 팔 관절속력 크기 평균",
+    "unit": "rad/s",
+    "formula": "mean_t(norm(d q/dt)); gradient on raw timestamps; std ddof=0",
+    "source": "state right arm / torso FK",
+    "window": "retreat"
+  },
+  "retreat_arm_speed_std": {
+    "group": "arm",
+    "definition_ko": "후퇴 팔 관절속력 크기 표준편차",
+    "unit": "rad/s",
+    "formula": "std_t(norm(d q/dt)); gradient on raw timestamps; std ddof=0",
+    "source": "state right arm / torso FK",
+    "window": "retreat"
+  },
+  "retreat_arm_acc_mean": {
+    "group": "arm",
+    "definition_ko": "후퇴 팔 관절가속도 크기 평균",
+    "unit": "rad/s²",
+    "formula": "mean_t(norm(d² q/dt²)); gradient on raw timestamps; std ddof=0",
+    "source": "state right arm / torso FK",
+    "window": "retreat"
+  },
+  "retreat_arm_acc_std": {
+    "group": "arm",
+    "definition_ko": "후퇴 팔 관절가속도 크기 표준편차",
+    "unit": "rad/s²",
+    "formula": "std_t(norm(d² q/dt²)); gradient on raw timestamps; std ddof=0",
+    "source": "state right arm / torso FK",
+    "window": "retreat"
+  },
+  "retreat_arm_jerk_mean": {
+    "group": "arm",
+    "definition_ko": "후퇴 팔 관절저크 크기 평균",
+    "unit": "rad/s³",
+    "formula": "mean_t(norm(d³ q/dt³)); gradient on raw timestamps; std ddof=0",
+    "source": "state right arm / torso FK",
+    "window": "retreat"
+  },
+  "retreat_arm_jerk_std": {
+    "group": "arm",
+    "definition_ko": "후퇴 팔 관절저크 크기 표준편차",
+    "unit": "rad/s³",
+    "formula": "std_t(norm(d³ q/dt³)); gradient on raw timestamps; std ddof=0",
+    "source": "state right arm / torso FK",
+    "window": "retreat"
+  },
+  "retreat_arm_tracking_mean": {
+    "group": "arm",
+    "definition_ko": "후퇴 팔 추종오차 크기 평균",
+    "unit": "rad",
+    "formula": "mean_t(norm(action_arm-state_arm)); gradient on raw timestamps; std ddof=0",
+    "source": "action and state right arm",
+    "window": "retreat"
+  },
+  "retreat_arm_tracking_std": {
+    "group": "arm",
+    "definition_ko": "후퇴 팔 추종오차 크기 표준편차",
+    "unit": "rad",
+    "formula": "std_t(norm(action_arm-state_arm)); gradient on raw timestamps; std ddof=0",
+    "source": "action and state right arm",
+    "window": "retreat"
+  },
+  "retreat_hand_closure_mean": {
+    "group": "hand",
+    "definition_ko": "후퇴 손 닫힘 평균",
+    "unit": "rad",
+    "formula": "mean_t(mean_f(abs(state_hand))); gradient on raw timestamps; std ddof=0",
+    "source": "state six right fingers",
+    "window": "retreat"
+  },
+  "retreat_hand_closure_std": {
+    "group": "hand",
+    "definition_ko": "후퇴 손 닫힘 표준편차",
+    "unit": "rad",
+    "formula": "std_t(mean_f(abs(state_hand))); gradient on raw timestamps; std ddof=0",
+    "source": "state six right fingers",
+    "window": "retreat"
+  },
+  "palm_path_m": {
+    "group": "palm",
+    "definition_ko": "손바닥 경로 길이",
+    "unit": "m",
+    "formula": "sum(norm(delta xyz))",
+    "source": "state right arm / torso FK",
+    "window": "global"
+  },
+  "palm_dy_m": {
+    "group": "palm",
+    "definition_ko": "손바닥 Y변위",
+    "unit": "m",
+    "formula": "Y_end-Y_start",
+    "source": "state right arm / torso FK",
+    "window": "global"
+  },
+  "palm_dz_m": {
+    "group": "palm",
+    "definition_ko": "손바닥 Z변위",
+    "unit": "m",
+    "formula": "Z_end-Z_start",
+    "source": "state right arm / torso FK",
+    "window": "global"
+  },
+  "right_index_pre_mean": {
+    "group": "fingers",
+    "definition_ko": "right_index 개방 전 평균각",
+    "unit": "rad",
+    "formula": "trapz(q)/window",
+    "source": "state right_index",
+    "window": "[raw release-0.40s, release]"
+  },
+  "right_index_pre_sd": {
+    "group": "fingers",
+    "definition_ko": "right_index 개방 전 각도 변동",
+    "unit": "rad",
+    "formula": "sqrt(trapz((q-mean)^2)/window)",
+    "source": "state right_index",
+    "window": "[raw release-0.40s, release]"
+  },
+  "right_index_pre_track": {
+    "group": "fingers",
+    "definition_ko": "right_index 개방 전 추종오차",
+    "unit": "rad",
+    "formula": "trapz(abs(action-state))/window",
+    "source": "state/action right_index",
+    "window": "[raw release-0.40s, release]"
+  },
+  "right_index_at_release": {
+    "group": "fingers",
+    "definition_ko": "right_index 개방 시 각도",
+    "unit": "rad",
+    "formula": "q[r]",
+    "source": "state right_index",
+    "window": "raw release"
+  },
+  "right_index_post_rate": {
+    "group": "fingers",
+    "definition_ko": "right_index 개방 후 평균 절대각속력",
+    "unit": "rad/s",
+    "formula": "sum(abs(delta q))/window",
+    "source": "state right_index",
+    "window": "[raw release, release+0.40s]"
+  },
+  "right_index_post_peak_rate": {
+    "group": "fingers",
+    "definition_ko": "right_index 개방 후 최대 절대각속력",
+    "unit": "rad/s",
+    "formula": "max(abs(delta q/dt))",
+    "source": "state right_index",
+    "window": "[raw release, release+0.40s]"
+  },
+  "right_index_post_net": {
+    "group": "fingers",
+    "definition_ko": "right_index 개방 후 순 각변위",
+    "unit": "rad",
+    "formula": "q[end]-q[start]",
+    "source": "state right_index",
+    "window": "[raw release, release+0.40s]"
+  },
+  "right_index_post_retrace": {
+    "group": "fingers",
+    "definition_ko": "right_index 개방 후 왕복 각이동량",
+    "unit": "rad",
+    "formula": "sum(abs(delta q))-abs(net q)",
+    "source": "state right_index",
+    "window": "[raw release, release+0.40s]"
+  },
+  "right_middle_pre_mean": {
+    "group": "fingers",
+    "definition_ko": "right_middle 개방 전 평균각",
+    "unit": "rad",
+    "formula": "trapz(q)/window",
+    "source": "state right_middle",
+    "window": "[raw release-0.40s, release]"
+  },
+  "right_middle_pre_sd": {
+    "group": "fingers",
+    "definition_ko": "right_middle 개방 전 각도 변동",
+    "unit": "rad",
+    "formula": "sqrt(trapz((q-mean)^2)/window)",
+    "source": "state right_middle",
+    "window": "[raw release-0.40s, release]"
+  },
+  "right_middle_pre_track": {
+    "group": "fingers",
+    "definition_ko": "right_middle 개방 전 추종오차",
+    "unit": "rad",
+    "formula": "trapz(abs(action-state))/window",
+    "source": "state/action right_middle",
+    "window": "[raw release-0.40s, release]"
+  },
+  "right_middle_at_release": {
+    "group": "fingers",
+    "definition_ko": "right_middle 개방 시 각도",
+    "unit": "rad",
+    "formula": "q[r]",
+    "source": "state right_middle",
+    "window": "raw release"
+  },
+  "right_middle_post_rate": {
+    "group": "fingers",
+    "definition_ko": "right_middle 개방 후 평균 절대각속력",
+    "unit": "rad/s",
+    "formula": "sum(abs(delta q))/window",
+    "source": "state right_middle",
+    "window": "[raw release, release+0.40s]"
+  },
+  "right_middle_post_peak_rate": {
+    "group": "fingers",
+    "definition_ko": "right_middle 개방 후 최대 절대각속력",
+    "unit": "rad/s",
+    "formula": "max(abs(delta q/dt))",
+    "source": "state right_middle",
+    "window": "[raw release, release+0.40s]"
+  },
+  "right_middle_post_net": {
+    "group": "fingers",
+    "definition_ko": "right_middle 개방 후 순 각변위",
+    "unit": "rad",
+    "formula": "q[end]-q[start]",
+    "source": "state right_middle",
+    "window": "[raw release, release+0.40s]"
+  },
+  "right_middle_post_retrace": {
+    "group": "fingers",
+    "definition_ko": "right_middle 개방 후 왕복 각이동량",
+    "unit": "rad",
+    "formula": "sum(abs(delta q))-abs(net q)",
+    "source": "state right_middle",
+    "window": "[raw release, release+0.40s]"
+  },
+  "right_ring_pre_mean": {
+    "group": "fingers",
+    "definition_ko": "right_ring 개방 전 평균각",
+    "unit": "rad",
+    "formula": "trapz(q)/window",
+    "source": "state right_ring",
+    "window": "[raw release-0.40s, release]"
+  },
+  "right_ring_pre_sd": {
+    "group": "fingers",
+    "definition_ko": "right_ring 개방 전 각도 변동",
+    "unit": "rad",
+    "formula": "sqrt(trapz((q-mean)^2)/window)",
+    "source": "state right_ring",
+    "window": "[raw release-0.40s, release]"
+  },
+  "right_ring_pre_track": {
+    "group": "fingers",
+    "definition_ko": "right_ring 개방 전 추종오차",
+    "unit": "rad",
+    "formula": "trapz(abs(action-state))/window",
+    "source": "state/action right_ring",
+    "window": "[raw release-0.40s, release]"
+  },
+  "right_ring_at_release": {
+    "group": "fingers",
+    "definition_ko": "right_ring 개방 시 각도",
+    "unit": "rad",
+    "formula": "q[r]",
+    "source": "state right_ring",
+    "window": "raw release"
+  },
+  "right_ring_post_rate": {
+    "group": "fingers",
+    "definition_ko": "right_ring 개방 후 평균 절대각속력",
+    "unit": "rad/s",
+    "formula": "sum(abs(delta q))/window",
+    "source": "state right_ring",
+    "window": "[raw release, release+0.40s]"
+  },
+  "right_ring_post_peak_rate": {
+    "group": "fingers",
+    "definition_ko": "right_ring 개방 후 최대 절대각속력",
+    "unit": "rad/s",
+    "formula": "max(abs(delta q/dt))",
+    "source": "state right_ring",
+    "window": "[raw release, release+0.40s]"
+  },
+  "right_ring_post_net": {
+    "group": "fingers",
+    "definition_ko": "right_ring 개방 후 순 각변위",
+    "unit": "rad",
+    "formula": "q[end]-q[start]",
+    "source": "state right_ring",
+    "window": "[raw release, release+0.40s]"
+  },
+  "right_ring_post_retrace": {
+    "group": "fingers",
+    "definition_ko": "right_ring 개방 후 왕복 각이동량",
+    "unit": "rad",
+    "formula": "sum(abs(delta q))-abs(net q)",
+    "source": "state right_ring",
+    "window": "[raw release, release+0.40s]"
+  },
+  "right_pinky_pre_mean": {
+    "group": "fingers",
+    "definition_ko": "right_pinky 개방 전 평균각",
+    "unit": "rad",
+    "formula": "trapz(q)/window",
+    "source": "state right_pinky",
+    "window": "[raw release-0.40s, release]"
+  },
+  "right_pinky_pre_sd": {
+    "group": "fingers",
+    "definition_ko": "right_pinky 개방 전 각도 변동",
+    "unit": "rad",
+    "formula": "sqrt(trapz((q-mean)^2)/window)",
+    "source": "state right_pinky",
+    "window": "[raw release-0.40s, release]"
+  },
+  "right_pinky_pre_track": {
+    "group": "fingers",
+    "definition_ko": "right_pinky 개방 전 추종오차",
+    "unit": "rad",
+    "formula": "trapz(abs(action-state))/window",
+    "source": "state/action right_pinky",
+    "window": "[raw release-0.40s, release]"
+  },
+  "right_pinky_at_release": {
+    "group": "fingers",
+    "definition_ko": "right_pinky 개방 시 각도",
+    "unit": "rad",
+    "formula": "q[r]",
+    "source": "state right_pinky",
+    "window": "raw release"
+  },
+  "right_pinky_post_rate": {
+    "group": "fingers",
+    "definition_ko": "right_pinky 개방 후 평균 절대각속력",
+    "unit": "rad/s",
+    "formula": "sum(abs(delta q))/window",
+    "source": "state right_pinky",
+    "window": "[raw release, release+0.40s]"
+  },
+  "right_pinky_post_peak_rate": {
+    "group": "fingers",
+    "definition_ko": "right_pinky 개방 후 최대 절대각속력",
+    "unit": "rad/s",
+    "formula": "max(abs(delta q/dt))",
+    "source": "state right_pinky",
+    "window": "[raw release, release+0.40s]"
+  },
+  "right_pinky_post_net": {
+    "group": "fingers",
+    "definition_ko": "right_pinky 개방 후 순 각변위",
+    "unit": "rad",
+    "formula": "q[end]-q[start]",
+    "source": "state right_pinky",
+    "window": "[raw release, release+0.40s]"
+  },
+  "right_pinky_post_retrace": {
+    "group": "fingers",
+    "definition_ko": "right_pinky 개방 후 왕복 각이동량",
+    "unit": "rad",
+    "formula": "sum(abs(delta q))-abs(net q)",
+    "source": "state right_pinky",
+    "window": "[raw release, release+0.40s]"
+  },
+  "right_thumb_pre_mean": {
+    "group": "fingers",
+    "definition_ko": "right_thumb 개방 전 평균각",
+    "unit": "rad",
+    "formula": "trapz(q)/window",
+    "source": "state right_thumb",
+    "window": "[raw release-0.40s, release]"
+  },
+  "right_thumb_pre_sd": {
+    "group": "fingers",
+    "definition_ko": "right_thumb 개방 전 각도 변동",
+    "unit": "rad",
+    "formula": "sqrt(trapz((q-mean)^2)/window)",
+    "source": "state right_thumb",
+    "window": "[raw release-0.40s, release]"
+  },
+  "right_thumb_pre_track": {
+    "group": "fingers",
+    "definition_ko": "right_thumb 개방 전 추종오차",
+    "unit": "rad",
+    "formula": "trapz(abs(action-state))/window",
+    "source": "state/action right_thumb",
+    "window": "[raw release-0.40s, release]"
+  },
+  "right_thumb_at_release": {
+    "group": "fingers",
+    "definition_ko": "right_thumb 개방 시 각도",
+    "unit": "rad",
+    "formula": "q[r]",
+    "source": "state right_thumb",
+    "window": "raw release"
+  },
+  "right_thumb_post_rate": {
+    "group": "fingers",
+    "definition_ko": "right_thumb 개방 후 평균 절대각속력",
+    "unit": "rad/s",
+    "formula": "sum(abs(delta q))/window",
+    "source": "state right_thumb",
+    "window": "[raw release, release+0.40s]"
+  },
+  "right_thumb_post_peak_rate": {
+    "group": "fingers",
+    "definition_ko": "right_thumb 개방 후 최대 절대각속력",
+    "unit": "rad/s",
+    "formula": "max(abs(delta q/dt))",
+    "source": "state right_thumb",
+    "window": "[raw release, release+0.40s]"
+  },
+  "right_thumb_post_net": {
+    "group": "fingers",
+    "definition_ko": "right_thumb 개방 후 순 각변위",
+    "unit": "rad",
+    "formula": "q[end]-q[start]",
+    "source": "state right_thumb",
+    "window": "[raw release, release+0.40s]"
+  },
+  "right_thumb_post_retrace": {
+    "group": "fingers",
+    "definition_ko": "right_thumb 개방 후 왕복 각이동량",
+    "unit": "rad",
+    "formula": "sum(abs(delta q))-abs(net q)",
+    "source": "state right_thumb",
+    "window": "[raw release, release+0.40s]"
+  },
+  "right_thumb_aux_pre_mean": {
+    "group": "fingers",
+    "definition_ko": "right_thumb_aux 개방 전 평균각",
+    "unit": "rad",
+    "formula": "trapz(q)/window",
+    "source": "state right_thumb_aux",
+    "window": "[raw release-0.40s, release]"
+  },
+  "right_thumb_aux_pre_sd": {
+    "group": "fingers",
+    "definition_ko": "right_thumb_aux 개방 전 각도 변동",
+    "unit": "rad",
+    "formula": "sqrt(trapz((q-mean)^2)/window)",
+    "source": "state right_thumb_aux",
+    "window": "[raw release-0.40s, release]"
+  },
+  "right_thumb_aux_pre_track": {
+    "group": "fingers",
+    "definition_ko": "right_thumb_aux 개방 전 추종오차",
+    "unit": "rad",
+    "formula": "trapz(abs(action-state))/window",
+    "source": "state/action right_thumb_aux",
+    "window": "[raw release-0.40s, release]"
+  },
+  "right_thumb_aux_at_release": {
+    "group": "fingers",
+    "definition_ko": "right_thumb_aux 개방 시 각도",
+    "unit": "rad",
+    "formula": "q[r]",
+    "source": "state right_thumb_aux",
+    "window": "raw release"
+  },
+  "right_thumb_aux_post_rate": {
+    "group": "fingers",
+    "definition_ko": "right_thumb_aux 개방 후 평균 절대각속력",
+    "unit": "rad/s",
+    "formula": "sum(abs(delta q))/window",
+    "source": "state right_thumb_aux",
+    "window": "[raw release, release+0.40s]"
+  },
+  "right_thumb_aux_post_peak_rate": {
+    "group": "fingers",
+    "definition_ko": "right_thumb_aux 개방 후 최대 절대각속력",
+    "unit": "rad/s",
+    "formula": "max(abs(delta q/dt))",
+    "source": "state right_thumb_aux",
+    "window": "[raw release, release+0.40s]"
+  },
+  "right_thumb_aux_post_net": {
+    "group": "fingers",
+    "definition_ko": "right_thumb_aux 개방 후 순 각변위",
+    "unit": "rad",
+    "formula": "q[end]-q[start]",
+    "source": "state right_thumb_aux",
+    "window": "[raw release, release+0.40s]"
+  },
+  "right_thumb_aux_post_retrace": {
+    "group": "fingers",
+    "definition_ko": "right_thumb_aux 개방 후 왕복 각이동량",
+    "unit": "rad",
+    "formula": "sum(abs(delta q))-abs(net q)",
+    "source": "state right_thumb_aux",
+    "window": "[raw release, release+0.40s]"
+  },
+  "release_palm_vx": {
+    "group": "release",
+    "definition_ko": "개방 시 손바닥 병진속도 x",
+    "unit": "m/s",
+    "formula": "(xyz[r]-xyz[r-1])/dt; named component or L2 norm",
+    "source": "state right arm / torso FK",
+    "window": "raw release, backward difference"
+  },
+  "release_palm_vy": {
+    "group": "release",
+    "definition_ko": "개방 시 손바닥 병진속도 y",
+    "unit": "m/s",
+    "formula": "(xyz[r]-xyz[r-1])/dt; named component or L2 norm",
+    "source": "state right arm / torso FK",
+    "window": "raw release, backward difference"
+  },
+  "release_palm_vz": {
+    "group": "release",
+    "definition_ko": "개방 시 손바닥 병진속도 z",
+    "unit": "m/s",
+    "formula": "(xyz[r]-xyz[r-1])/dt; named component or L2 norm",
+    "source": "state right arm / torso FK",
+    "window": "raw release, backward difference"
+  },
+  "release_palm_vnorm": {
+    "group": "release",
+    "definition_ko": "개방 시 손바닥 병진속도 norm",
+    "unit": "m/s",
+    "formula": "(xyz[r]-xyz[r-1])/dt; named component or L2 norm",
+    "source": "state right arm / torso FK",
+    "window": "raw release, backward difference"
+  },
+  "pre_finger_spread_avg": {
+    "group": "release",
+    "definition_ko": "개방 전 네 손가락 굽힘 차이",
+    "unit": "rad",
+    "formula": "time-mean of std(abs(four fingers))",
+    "source": "state four fingers",
+    "window": "pre raw release 0.40s"
+  },
+  "pre_thumb_gap_avg": {
+    "group": "release",
+    "definition_ko": "개방 전 엄지 두 채널과 네 손가락 굽힘 차이",
+    "unit": "rad",
+    "formula": "time-mean of mean(abs(thumb))-mean(abs(four))",
+    "source": "state six right fingers",
+    "window": "pre raw release 0.40s"
+  },
+  "pre_wrist_speed_avg": {
+    "group": "release",
+    "definition_ko": "개방 전 손목 회전관절 속력",
+    "unit": "rad/s",
+    "formula": "time-mean of norm(gradient(3 wrist joints,t))",
+    "source": "state right wrist",
+    "window": "pre raw release 0.40s"
+  },
+  "pre_palm_speed_avg": {
+    "group": "release",
+    "definition_ko": "개방 전 손바닥 병진속력",
+    "unit": "m/s",
+    "formula": "time-mean of norm(gradient(xyz,t))",
+    "source": "state right arm / torso FK",
+    "window": "pre raw release 0.40s"
+  },
+  "post_finger_spread_avg": {
+    "group": "release",
+    "definition_ko": "개방 후 네 손가락 굽힘 차이",
+    "unit": "rad",
+    "formula": "time-mean of std(abs(four fingers))",
+    "source": "state four fingers",
+    "window": "post raw release 0.40s"
+  },
+  "post_thumb_gap_avg": {
+    "group": "release",
+    "definition_ko": "개방 후 엄지 두 채널과 네 손가락 굽힘 차이",
+    "unit": "rad",
+    "formula": "time-mean of mean(abs(thumb))-mean(abs(four))",
+    "source": "state six right fingers",
+    "window": "post raw release 0.40s"
+  },
+  "post_wrist_speed_avg": {
+    "group": "release",
+    "definition_ko": "개방 후 손목 회전관절 속력",
+    "unit": "rad/s",
+    "formula": "time-mean of norm(gradient(3 wrist joints,t))",
+    "source": "state right wrist",
+    "window": "post raw release 0.40s"
+  },
+  "post_palm_speed_avg": {
+    "group": "release",
+    "definition_ko": "개방 후 손바닥 병진속력",
+    "unit": "m/s",
+    "formula": "time-mean of norm(gradient(xyz,t))",
+    "source": "state right arm / torso FK",
+    "window": "post raw release 0.40s"
+  }
+}

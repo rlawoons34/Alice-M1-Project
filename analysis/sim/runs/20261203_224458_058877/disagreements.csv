@@ -1,0 +1,7 @@
+episode_id,episode_index,label,lda,logreg-l1,logreg-l2
+episode_000007,7,1,1,0,0
+episode_000009,9,1,1,1,0
+episode_000019,19,0,1,1,0
+episode_000029,29,0,0,1,1
+episode_000040,40,0,1,1,0
+episode_000041,41,0,1,1,0

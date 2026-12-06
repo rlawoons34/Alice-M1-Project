@@ -1,0 +1,45 @@
+{
+  "passed": true,
+  "episodes": 43,
+  "development": 34,
+  "test": 9,
+  "feature_count": 185,
+  "raw_right_signal_hashes_unique": 43,
+  "outer_splits": 5,
+  "inner_partitions_checked": 18,
+  "candidate_k_rows_by_outer_then_final": [
+    480,
+    484,
+    472,
+    492,
+    492,
+    484
+  ],
+  "heldout_scored_after_lock": true,
+  "raw_checks": [
+    {
+      "id": "episode_000003",
+      "release_fk_and_left_invariance": true,
+      "pre_error_abs_diff": 1.0547118733938987e-15
+    },
+    {
+      "id": "episode_000017",
+      "release_fk_and_left_invariance": true,
+      "pre_error_abs_diff": 1.1102230246251565e-16
+    },
+    {
+      "id": "episode_000036",
+      "release_fk_and_left_invariance": true,
+      "pre_error_abs_diff": 2.220446049250313e-16
+    },
+    {
+      "id": "episode_000051",
+      "release_fk_and_left_invariance": true,
+      "pre_error_abs_diff": 5.551115123125783e-17
+    }
+  ],
+  "strict5_cells_checked_including_missing": 215,
+  "evidence": "스케일·중앙값·훈련 군집 다수표 및 저장된 중심으로 모든 K-means OOF/시험 배정 재계산",
+  "cluster_pdf_pages": 16,
+  "test_raw_pair_pages": 1
+}

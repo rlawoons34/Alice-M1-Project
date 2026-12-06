@@ -1,0 +1,103 @@
+{
+  "real_original": {
+    "extracted_rows": 40,
+    "reference_rows": 40,
+    "missing_from_extraction": [],
+    "missing_from_reference": [],
+    "extracted_duplicate_rows": 0,
+    "reference_duplicate_rows": 0,
+    "atol": 1e-09,
+    "rtol": 0,
+    "max_absolute_difference": {
+      "approach_track_err_std": 9.020562075079397e-17,
+      "novel_finger_sync_at_grasplift_mean": 9.71445146547012e-17,
+      "novel_lift_closure_slope": 1.0473392986209973e-16,
+      "carry_right_vy_mean": 4.776994771971133e-16,
+      "novel_post_release_omega_max": 4.340972026284362e-14
+    },
+    "values_compared": 200,
+    "passed": true
+  },
+  "real_regression": {
+    "extracted_rows": 40,
+    "reference_rows": 40,
+    "missing_from_extraction": [],
+    "missing_from_reference": [],
+    "extracted_duplicate_rows": 0,
+    "reference_duplicate_rows": 0,
+    "atol": 1e-09,
+    "rtol": 0,
+    "max_absolute_difference": {
+      "approach_track_err_std": 9.020562075079397e-17,
+      "novel_finger_sync_at_grasplift_mean": 9.71445146547012e-17,
+      "novel_lift_closure_slope": 1.0473392986209973e-16,
+      "carry_right_vy_mean": 4.776994771971133e-16,
+      "novel_post_release_omega_max": 4.340972026284362e-14
+    },
+    "values_compared": 200,
+    "passed": true
+  },
+  "synthetic": {
+    "passed": true,
+    "equal_fingers_expected_rad": 0,
+    "sampled_hz": [
+      10,
+      30
+    ],
+    "closure_slope_rad_s": [
+      0.030000000000000044,
+      0.03000000000000018
+    ],
+    "signed_transport_reversal": true,
+    "flat_and_never_reopened_abstained": true,
+    "half_open_window_indices": [
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  "independent_raw": [
+    {
+      "episode_id": "episode_000003",
+      "compared": 2,
+      "max_abs_diff": 5.273559366969494e-16,
+      "all_poses_checked": 352
+    },
+    {
+      "episode_id": "episode_000016",
+      "compared": 5,
+      "max_abs_diff": 1.8318679906315083e-15,
+      "all_poses_checked": 192
+    },
+    {
+      "episode_id": "episode_000027",
+      "compared": 5,
+      "max_abs_diff": 8.326672684688674e-17,
+      "all_poses_checked": 191
+    },
+    {
+      "episode_id": "episode_000040",
+      "compared": 5,
+      "max_abs_diff": 1.2490009027033011e-15,
+      "all_poses_checked": 171
+    },
+    {
+      "episode_id": "episode_000052",
+      "compared": 5,
+      "max_abs_diff": 3.885780586188048e-16,
+      "all_poses_checked": 234
+    }
+  ],
+  "sim_reference": "프로젝트 내 김세민·GPT 기준표와 2차 배포본에서 동일 정의의 Sim 기준표를 찾지 못함.",
+  "valid_per_feature": {
+    "approach_right_arm_tracking_norm_std_rad": 43,
+    "grasplift_right_four_finger_spread_mean_rad": 41,
+    "lift_right_hand_closure_slope_rad_s": 38,
+    "carry_right_palm_signed_vy_mean_m_s": 41,
+    "postrelease_right_palm_omega_max_040s_rad_s": 43
+  },
+  "complete": 38,
+  "total": 43,
+  "checked_before_fit": "2026-12-03T22:45:15.956117+09:00"
+}
