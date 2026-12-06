@@ -1,0 +1,93 @@
+{
+  "experiment_name": "exp03__5feat_strict5__shrink-lda_vs_logreg-l2__repeated-nested-cv",
+  "description": "김세민 Strict5 특징 5개(놓기 전 4개 + 놓은 뒤 1개)의 선형 결합만으로 실패를 가를 수 있는지 반복 중첩 교차검증으로 본다. 모델은 L2 로지스틱과 축소 LDA, 입력은 5개 전부(strict5)와 놓은 뒤 특징을 뺀 4개(strict4_pre)를 비교한다. 바깥 평가마다 표준화 계수를 저장해 어떤 특징이 실패 쪽으로 작용하는지와 그 방향이 얼마나 안정적인지 본다.",
+  "created": "2026-12-03",
+  "author": "김재훈 (구현: Claude)",
+  "preregistration": {
+    "작성 시점": "2026-12-03, 이 실험의 첫 실행 전. Strict5의 우리 교차검증 결과는 아직 보지 않았다. 세민님 선별 단계 G4는 48개 라벨을 썼다고 알고 있다.",
+    "모델 예측": "같은 입력에서 LDA와 로지스틱의 AUC 차이 구간은 0을 포함할 것이다(strict5, strict4_pre 둘 다). LDA는 특징 간 상관을 반영하지만 특징 5개·48개에서는 차이가 작을 것이다.",
+    "post 특징 예측": "strict4_pre의 AUC가 strict5보다 낮을 것이다. strict5 − strict4_pre 차이 중앙값이 양수일 것으로 보지만 구간이 0을 넘을지는 예측하지 않는다. 핵심은 얼마나 떨어지는가다.",
+    "번호 기준선 예측": "strict5 모델 AUC가 에피소드 번호 기준선(exp02에서 0.724)보다 높을지는 예측하지 않는다. G4 때문에 높게 나와도 새 데이터 성능이 그만큼이라고 보지 않는다.",
+    "실패 유형 예측(추측)": "post 특징을 빼면 놓은 뒤 결정되는 low_release_landing(6개)과 box_moved(3개)의 정답률이 더 떨어질 것이다.",
+    "계수 방향": "특징별 부호는 사전에 예측하지 않는다(세민님 선별 근거의 방향을 확인하지 않음). 결과의 같은 부호 횟수로만 판단한다.",
+    "판정 규칙": "주 지표는 반복별 48개 합산 AUC 중앙값 [5%, 95%]. LDA와 로지스틱 차이 구간이 0을 포함하면 로지스틱을 유지한다. strict5와 strict4_pre 차이 구간이 0을 포함하면 strict4_pre를 우선한다(pre만 써서 품질 점수와 같은 근거로 이어짐). 계수 부호는 바깥 평가 60번 중 54번(90%) 이상 같을 때만 방향이 안정적이라고 쓴다. 실패 유형 라벨은 해석에만 쓰고, 결과를 보고 특징·모델·임계값을 바꾸지 않는다."
+  },
+  "feature_names": [
+    "approach_track_err_std",
+    "novel_finger_sync_at_grasplift_mean",
+    "novel_lift_closure_slope",
+    "carry_right_vy_mean",
+    "novel_post_release_omega_max"
+  ],
+  "feature_config": {
+    "source": "state",
+    "action_use": "approach_track_err_std 계산에만 action 팔 7관절을 쓴다(명령 − 측정). state가 없으면 action으로 대체하지 않는다",
+    "phase_segmentation": "김세민 viz/phases.py estimate_phases (diagolden-k/Alice-M1-pick-place-analysis 커밋 cfde2472cf6ed25186b88eff22c2540b08371680), src/features/strict5.py",
+    "hand_closure": "손 6관절(손가락 4 + 엄지 2) |각도| 평균",
+    "release_index": "닫힘이 min+0.55·범위 이상을 본 뒤 처음 min+0.25·범위 이하가 되는 프레임(ml/build_novel_physics_features.py)",
+    "frame": "torso_link (src/robot/left_arm_chain.json, 세민님 alice_arm_fk.py와 48개 전체에서 위치 차이 1.7e-16 m)",
+    "tags": "pre 4개, post 1개(novel_post_release_omega_max)"
+  },
+  "split": {
+    "scheme": "repeated_nested_cv",
+    "outer_n_splits": 6,
+    "outer_n_repeats": 10,
+    "inner_n_splits": 5,
+    "seed": 0,
+    "dir": "data/splits",
+    "source": "에피소드 목록만 data/splits(development+test)에서 읽고, 고정 분할은 쓰지 않는다"
+  },
+  "models": [
+    {
+      "key": "logistic_regression_l2__strict5",
+      "name": "logistic_regression",
+      "parameters": {"penalty": "l2", "C": 1.0, "class_weight": "balanced", "max_iter": 1000},
+      "feature_names": ["approach_track_err_std", "novel_finger_sync_at_grasplift_mean", "novel_lift_closure_slope",
+                        "carry_right_vy_mean", "novel_post_release_omega_max"]
+    },
+    {
+      "key": "logistic_regression_l2__strict4_pre",
+      "name": "logistic_regression",
+      "parameters": {"penalty": "l2", "C": 1.0, "class_weight": "balanced", "max_iter": 1000},
+      "feature_names": ["approach_track_err_std", "novel_finger_sync_at_grasplift_mean", "novel_lift_closure_slope",
+                        "carry_right_vy_mean"]
+    },
+    {
+      "key": "shrinkage_lda__strict5",
+      "name": "shrinkage_lda",
+      "parameters": {"solver": "lsqr", "shrinkage": "auto", "priors": [0.5, 0.5]},
+      "feature_names": ["approach_track_err_std", "novel_finger_sync_at_grasplift_mean", "novel_lift_closure_slope",
+                        "carry_right_vy_mean", "novel_post_release_omega_max"]
+    },
+    {
+      "key": "shrinkage_lda__strict4_pre",
+      "name": "shrinkage_lda",
+      "parameters": {"solver": "lsqr", "shrinkage": "auto", "priors": [0.5, 0.5]},
+      "feature_names": ["approach_track_err_std", "novel_finger_sync_at_grasplift_mean", "novel_lift_closure_slope",
+                        "carry_right_vy_mean"]
+    }
+  ],
+  "baselines": {
+    "majority_class": true,
+    "episode_number_logistic": {"key": "episode_number", "name": "logistic_regression",
+                                "parameters": {"penalty": "l2", "C": 1.0, "class_weight": "balanced"}},
+    "single_feature_logistic": {"key": "single", "name": "logistic_regression",
+                                "parameters": {"penalty": "l2", "C": 1.0, "class_weight": "balanced"}}
+  },
+  "annotations": {
+    "failure_types": "data/annotations/failure_types.csv"
+  },
+  "reference_checks": [
+    {"feature": "approach_track_err_std", "file": "data/reference/strict5_semin_cfde247.csv",
+     "key_column": "episode", "column": "approach_track_err_std", "kind": "equal", "tol": 1e-6},
+    {"feature": "novel_finger_sync_at_grasplift_mean", "file": "data/reference/strict5_semin_cfde247.csv",
+     "key_column": "episode", "column": "novel_finger_sync_at_grasplift_mean", "kind": "equal", "tol": 1e-6},
+    {"feature": "novel_lift_closure_slope", "file": "data/reference/strict5_semin_cfde247.csv",
+     "key_column": "episode", "column": "novel_lift_closure_slope", "kind": "equal", "tol": 1e-6},
+    {"feature": "carry_right_vy_mean", "file": "data/reference/strict5_semin_cfde247.csv",
+     "key_column": "episode", "column": "carry_right_vy_mean", "kind": "equal", "tol": 1e-6},
+    {"feature": "novel_post_release_omega_max", "file": "data/reference/strict5_semin_cfde247.csv",
+     "key_column": "episode", "column": "novel_post_release_omega_max", "kind": "equal", "tol": 1e-6}
+  ],
+  "notes": "한계: 세민님 선별 단계 G4가 48개 전체의 라벨을 써서 이 5개를 골랐다. 그래서 이 48개 안의 교차검증 점수는 특징 선택이 같은 데이터에서 이뤄진 만큼 낙관적이며, 새 에피소드 성능을 확정할 수 없다."
+}
