@@ -34,6 +34,8 @@ Real과 Sim은 수집 환경과 물체 형상이 다르다. Sim에서는 물체�
 | 운반 중 손바닥 Y속도 | `carry_right_vy_mean` | `carry_right_palm_signed_vy_mean_m_s` | 운반 구간에서 손바닥의 부호 있는 좌우 평균속도를 구한다(m/s). |
 | 놓은 직후 최대 회전속도 | `novel_post_release_omega_max` | `postrelease_right_palm_omega_max_040s_rad_s` | 열림 직후 손바닥 회전속도 크기의 최댓값이다(rad/s). Real은 최대 12프레임, GPT Sim은 0.40초를 관찰한다. |
 
+Sim exp05~07에서는 오른팔·오른손의 동작을 에피소드당 185개 특징으로 요약했다. [7개 종류별 개수와 측정 방법, 43개 에피소드의 특징값](analysis/sim/README.md#sim-185개-특징의-구성)
+
 처음 네 특징은 놓기 전(원인), 다섯 번째는 놓은 뒤(결과) 값이다. `strict4_pre`는 놓기 전 네 특징만 쓰며, 품질 점수에는 놓기 전 특징만 사용한다. CLAUDE의 Sim 이식은 오른팔 Y축을 좌우 대칭으로 바꾸고 들기 기울기를 30 Hz 환산 프레임당 변화량으로 계산한다. GPT Sim 구현은 몸통 Y축의 원래 부호와 실제 시간을 사용한다.
 
 초기 실험에서는 잡기 완료 대비 손 열림 시작의 손바닥 상대 높이(m)와, 잡기 완료부터 손 열림 직전까지의 손바닥 평균 Y속도(m/s)도 평가했다.
