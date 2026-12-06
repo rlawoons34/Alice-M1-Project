@@ -1,0 +1,3 @@
+﻿group,x,y,page
+pfi_pair_logreg,delta_posture_sh_r,transport_grip_sd,1
+pfi_pair_tree,delta_posture_sh_r,delta_posture_sh_y,2
