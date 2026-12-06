@@ -1,0 +1,45 @@
+dev_n: {('real', 0): 17, ('real', 1): 23, ('sim', 0): 21, ('sim', 1): 13}
+n_features: 32
+tier_counts: {'X 부호 반대': 18, 'C 양쪽 미정': 11, 'B 한쪽 확정': 3}
+same_sign_obs(d와 Cliff 모두): 14
+same_sign_obs(d만, 순열 비교용): 14
+null_same_sign_mean_95: (np.float64(16.025), (np.float64(10.0), np.float64(22.024999999999977)))
+p_same_sign_ge_obs: 0.779
+both_sig_same_obs(근사SE): 0
+null_both_sig_same_mean_95: (np.float64(0.028), (np.float64(0.0), np.float64(1.0)))
+p_both_sig_same_ge_obs: 1.0
+n_outer_folds: 100
+
+       tier                              feature       timing  d_real  d_sim  cliff_real  cliff_sim  sig_real  sig_sim  fold_same_sign_rate  domain_auc  d91_real  d91_sim
+5   B 한쪽 확정                   delta_posture_sh_y  놓기 전/운반(원인)    0.85   0.53        0.48       0.25      True    False                 1.00        0.89      0.78     0.49
+3   B 한쪽 확정                   delta_posture_sh_r  놓기 전/운반(원인)   -0.97  -0.53       -0.48      -0.30      True    False                 1.00        0.85     -1.15    -0.48
+27  B 한쪽 확정               approach_track_err_std  놓기 전/운반(원인)   -1.26  -0.25       -0.67      -0.12      True    False                 0.94        1.00     -1.28     0.02
+9   C 양쪽 미정                   delta_posture_wr_y  놓기 전/운반(원인)   -0.41  -0.55       -0.20      -0.23     False    False                 1.00        0.83     -0.41    -0.43
+8   C 양쪽 미정                     pre_posture_wr_y  놓기 전/운반(원인)   -0.42  -0.33       -0.19      -0.24     False    False                 0.95        1.00     -0.33    -0.31
+22  C 양쪽 미정                  track_err_transport  놓기 전/운반(원인)    0.65   0.31        0.37       0.25     False    False                 0.94        0.94      0.50     0.40
+21  C 양쪽 미정                    transport_grip_sd  놓기 전/운반(원인)    0.60   0.26        0.29       0.20     False    False                 0.93        0.97      0.54     0.30
+18  C 양쪽 미정                  transport_speed_med  놓기 전/운반(원인)    0.71   0.30        0.36       0.08     False    False                 0.89        0.82      0.53     0.34
+19  C 양쪽 미정                   transport_jerk_rms  놓기 전/운반(원인)    0.39   0.13        0.25       0.11     False    False                 0.78        1.00      0.13     0.23
+6   C 양쪽 미정                     pre_posture_el_p  놓기 전/운반(원인)    0.11   0.45        0.12       0.27     False    False                 0.73        1.00      0.56     0.45
+17  C 양쪽 미정                      pre_speed_ratio  놓기 전/운반(원인)   -0.09  -0.55       -0.09      -0.25     False    False                 0.70        0.57     -0.22    -0.58
+1   C 양쪽 미정                   delta_posture_sh_p  놓기 전/운반(원인)    0.18   0.15        0.06       0.12     False    False                 0.69        1.00     -0.03     0.26
+13  C 양쪽 미정                   delta_posture_wr_r  놓기 전/운반(원인)   -0.08  -0.43       -0.06      -0.24     False    False                 0.65        0.92     -0.28    -0.39
+12  C 양쪽 미정                     pre_posture_wr_r  놓기 전/운반(원인)   -0.06  -0.10       -0.06      -0.05     False    False                 0.56        0.99     -0.23    -0.01
+2   X 부호 반대                     pre_posture_sh_r  놓기 전/운반(원인)    0.19  -0.03        0.09      -0.11     False    False                 0.44        0.81     -0.14    -0.18
+24  X 부호 반대                     post_speed_ratio     놓은 뒤(결과)    0.05  -0.73       -0.03      -0.46     False     True                 0.35        0.98      0.17    -0.73
+14  X 부호 반대                 pre_wrist_range_wr_y  놓기 전/운반(원인)   -0.08   0.24       -0.02       0.27     False    False                 0.29        0.74     -0.11     0.13
+29  X 부호 반대             novel_lift_closure_slope  놓기 전/운반(원인)    1.05  -0.14        0.60      -0.06      True    False                 0.25        0.59      1.03    -0.08
+26  X 부호 반대                     post_reclose_max     놓은 뒤(결과)    0.30  -0.22        0.12      -0.12     False    False                 0.20        0.89      0.29    -0.18
+30  X 부호 반대                  carry_right_vy_mean  놓기 전/운반(원인)   -1.24   0.15       -0.63      -0.05      True    False                 0.17        0.70     -1.04     0.21
+0   X 부호 반대                     pre_posture_sh_p  놓기 전/운반(원인)    0.25  -0.36        0.16      -0.12     False    False                 0.10        1.00      0.04    -0.36
+4   X 부호 반대                     pre_posture_sh_y  놓기 전/운반(원인)    0.56  -0.19        0.30      -0.02     False    False                 0.09        0.98      0.55    -0.06
+16  X 부호 반대                 pre_wrist_range_wr_r  놓기 전/운반(원인)    0.33  -0.36        0.14      -0.38     False    False                 0.05        0.66      0.08    -0.42
+7   X 부호 반대                   delta_posture_el_p  놓기 전/운반(원인)    0.54  -0.36        0.32      -0.18     False    False                 0.03        0.99      0.87    -0.45
+11  X 부호 반대                   delta_posture_wr_p  놓기 전/운반(원인)   -0.32   0.50       -0.17       0.27     False    False                 0.03        0.63     -0.50     0.67
+10  X 부호 반대                     pre_posture_wr_p  놓기 전/운반(원인)    0.39  -0.32        0.23      -0.10     False    False                 0.02        1.00      0.05    -0.25
+15  X 부호 반대                 pre_wrist_range_wr_p  놓기 전/운반(원인)    0.32  -0.37        0.08      -0.35     False    False                 0.02        0.54      0.14    -0.28
+25  X 부호 반대                            post_disp     놓은 뒤(결과)    0.82  -0.79        0.41      -0.44      True     True                 0.00        1.00      0.92    -0.72
+28  X 부호 반대  novel_finger_sync_at_grasplift_mean  놓기 전/운반(원인)    1.02  -0.75        0.54      -0.25      True    False                 0.00        1.00      1.26    -0.60
+31  X 부호 반대         novel_post_release_omega_max     놓은 뒤(결과)    1.28  -0.68        0.64      -0.44      True    False                 0.00        0.93      1.22    -0.63
+23  X 부호 반대                        track_err_pre  놓기 전/운반(원인)    0.50  -0.49        0.26      -0.38     False    False                 0.00        0.99      0.03    -0.48
+20  X 부호 반대                     carry_duration_s  놓기 전/운반(원인)   -0.62   0.48       -0.34       0.28     False    False                 0.00        0.51     -0.36     0.50
