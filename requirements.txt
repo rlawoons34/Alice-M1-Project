@@ -1,0 +1,9 @@
+# 검증 환경: Python 3.13.14. 앞의 4개는 기존 exp03 실행 기록(experiment_config.json environment)과 같은 버전이다.
+numpy==2.2.6
+pandas==2.3.3
+scipy==1.16.3
+scikit-learn==1.7.2
+# 아래 3개는 기존 실행 기록에 버전이 없어, 이식 검증에 쓴 버전으로 고정했다(그림·모델 저장·PDF용, 예측값에는 영향 없음).
+matplotlib==3.10.8
+joblib==1.5.2
+reportlab==5.1.3

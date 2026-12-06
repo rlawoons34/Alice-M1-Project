@@ -2,7 +2,7 @@
 
 한양대학교 ERICA 기계학습 팀프로젝트. Alice M1 로봇이 물체를 집어 상자에 놓을 때 기록한 관절 로그로 동작의 성공·실패를 예측하고, 수행 품질을 0~100점으로 설명하는 방법을 연구한다.
 
-원본 CSV와 함께 Sim 실험 exp04~07의 코드, 고정 분할, 산점도와 보고서를 공유한다. [설치·재실행·검증 방법](analysis/sim/README.md)
+이 저장소에는 원본 CSV와 실험 개요, [Real exp03 실행 방법](#real-exp03-실행), [Sim exp04~07 코드·고정 분할·산점도·보고서와 재실행 방법](analysis/sim/README.md)이 있다. 수행 품질 점수 코드는 이식 중이다.
 
 ## 데이터
 
@@ -41,6 +41,46 @@ Real과 Sim은 수집 환경과 물체 형상이 다르다. Sim에서는 물체�
 ## 군집과 수행 품질
 
 기존 연구 코드에는 K-means 군집과 잠정 품질 점수 `Q_motion`의 초기 구현이 있다. `Q_motion`은 학습 데이터의 기준 분포에서 구한 움직임 매끄러움(SPARC) 백분위와 중단 비율의 역백분위를 같은 가중치로 합쳐 0~100점으로 표시한다. 성공 확률은 별도로 출력한다. 독립적인 사람 품질 평가와 통합 데모 검증은 남아 있다.
+
+## Real exp03 실행
+
+Real 48개에서 Strict5(5개)와 strict4_pre(놓기 전 4개)를 L2 로지스틱·축소 LDA로 비교하는 반복 중첩 교차검증(바깥 층화 6-fold × 10회, seed 0)이다. 저장소 밖의 폴더를 참조하지 않으며, 모든 경로는 저장소 루트 기준이다.
+
+```text
+├── dataset/26_2_machinelearning_1st_data_real/   # Real 원본 CSV (읽기 전용)
+├── data/
+│   ├── splits/            # 에피소드 목록(development 40 + test 8, 염승민 저장소 a9b63db). exp03은 목록으로만 사용
+│   ├── annotations/       # 실패 유형 라벨(결과를 나눠 보는 데만 사용, 모델 입력 금지)
+│   └── reference/         # Strict5 기준값(김세민 저장소 cfde247, 48개 × 5특징)
+├── experiments/claude/    # 실험 설정 JSON
+├── src/
+│   ├── run_experiment.py          # 실험 실행
+│   ├── check_strict5_reference.py # 특징값을 기준값과 대조
+│   ├── compare_runs.py            # 두 실행 결과 CSV 대조
+│   ├── make_report.py             # 실행 결과 → PDF 보고서(report/)
+│   └── experiment/ features/ robot/ models/ training/ visualization/ reporting/
+├── tests/
+└── output_v2/             # 실행 결과(Git 제외)
+```
+
+설치와 실행(Windows PowerShell, 저장소 루트에서). `-E`는 PC에 설정된 `PYTHONPATH`를 무시해 다른 Python의 패키지가 섞이지 않게 한다.
+
+```powershell
+py -3.13 -m venv .venv                                   # Python 3.13.14
+.\.venv\Scripts\python.exe -E -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -E -m unittest discover -s tests -v
+.\.venv\Scripts\python.exe -E src/check_strict5_reference.py
+.\.venv\Scripts\python.exe -E src/run_experiment.py experiments/claude/exp03__5feat_strict5__shrink-lda_vs_logreg-l2__repeated-nested-cv.json
+.\.venv\Scripts\python.exe -E src/make_report.py --latest   # 선택: PDF 보고서
+```
+
+결과는 `output_v2/exp03__5feat_strict5__shrink-lda_vs_logreg-l2__repeated-nested-cv/run_<시각>/`에 생기며 `comparison.md`부터 읽는다.
+
+이식 검증(2026-12-04, Linux, Python 3.13.14·scikit-learn 1.7.2, 팀프로젝트 폴더가 없는 위치에 저장소만 복사해 위와 같은 명령으로 실행. 기존 결과는 Windows 실행):
+
+- 테스트 16개 통과
+- Strict5 특징값 48개 × 5개가 기준값과 최대 절대차 5.4e-14 이내로 일치(허용 1e-6)
+- 기존 exp03 실행과 비교해 바깥 fold 배정 480행, 11개 항목의 에피소드별 예측 5,280행이 모두 같음. 결정 점수 차이는 최대 1.2e-13
 
 ## 기존 실험 환경
 
