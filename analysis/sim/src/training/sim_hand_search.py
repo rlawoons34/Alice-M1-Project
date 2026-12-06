@@ -8,8 +8,7 @@ from scipy.cluster.hierarchy import fcluster, linkage
 from scipy.spatial.distance import squareform
 from sklearn.preprocessing import StandardScaler
 
-from src.experiment.sim_hand_protocol import inputs
-from models.kmeans import KMeansClassifier
+from src.models.kmeans import KMeansClassifier
 
 
 class TrainSpace:

@@ -9,7 +9,7 @@ from scipy.stats import linregress
 from src.features.sim_right_time5 import (
     ACTION_ARM, FEATURES, STATE_ARM, STATE_HAND, extract, measure, palm_pose, peak_after_release,
 )
-from alice_arm_fk import RIGHT_ARM, joint_transform
+from src.robot.alice_arm_fk import RIGHT_ARM, joint_transform
 
 
 def synthetic_checks():

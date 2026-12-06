@@ -1,7 +1,7 @@
 {
   "experiment_name": "exp06__2feat_sim-right-pairs__kmeans__nested-cv5",
   "question": "물리적 특징 쌍과 무작위 쌍의 비교",
-  "dataset": "../26_2_machinelearning_2nd_data/data",
+  "dataset": "../../dataset/26_2_machinelearning_2nd_data_sim",
   "split": "data/splits/sim_hand_holdout42",
   "coordinates": {
     "arm": [
@@ -265,7 +265,7 @@
   "mapping": "각 훈련 군집 다수 라벨, 동률은 훈련 전체 다수 → 작은 라벨. 성공 점수는 군집 내 훈련 성공 비율.",
   "selection": "내부 fold 균형정확도 평균 → macro F1 평균 → 작은 차원 → 작은 k → 고정 후보 순서. 12자리 반올림.",
   "metrics": "OOF 합산 균형정확도, macro/성공 F1, 정확도, 실패 재현율·성공 오경보, 혼동행렬. ARI/NMI·실루엣은 같은 fold 공간 안에서만.",
-  "dependencies": "상대 경로는 GPT 기준. Sim CSV의 측정값·실제 timestamp. label, path, ID, frame count는 입력에서 제외.",
+  "dependencies": "상대 경로는 analysis/sim 기준. Sim CSV의 측정값·실제 timestamp. label, path, ID, frame count는 입력에서 제외.",
   "augmentation": false,
   "output_root": "output_v2/baseline/batch_cv",
   "definitions": {

@@ -18,11 +18,11 @@ from threadpoolctl import threadpool_limits
 from src.dataset_split.sim_hand_holdout import RAW, SPLIT, freeze
 from src.features.sim_hand_bank import FEATURES, catalog, extract
 from src.features.sim_right_time5 import CONFIG, URDF
-from src.training.relative_height_cv import ROOT, KST, digest, save_json
+from src.experiment.sim_common import ROOT, KST, digest, save_json
 from src.training.sim_hand_search import TrainSpace, cm_metrics, kmeans, ledger, search
 
 BASE = ROOT/"output_v2/baseline/batch_cv"
-REFERENCE = BASE/"20261203_224458_058877/episode_features.csv"
+REFERENCE = ROOT/"runs"/"20261203_224458_058877/episode_features.csv"
 ROUNDS = ("exp05","exp06","exp07")
 
 
@@ -42,7 +42,7 @@ def config_paths():
     return [next((ROOT/"experiments").glob(no+"__*sim-right*__kmeans__nested-cv5.json")) for no in ROUNDS]
 
 
-def extract_set(rows, folder, prefix, definitions):
+def extract_set(rows, folder, prefix, definitions, reference):
     values, diagnostics = [], []
     for eid,row in rows.iterrows():
         path = RAW/row.path
@@ -56,7 +56,7 @@ def extract_set(rows, folder, prefix, definitions):
     d = pd.DataFrame(diagnostics,index=rows.index)
     assert not np.isinf(x).any().any() and d.trajectory_sha256.is_unique
     # Previously verified Strict5 used only to check formula parity, never as test performance.
-    ref = pd.read_csv(REFERENCE,index_col="episode_id",usecols=["episode_id",*FEATURES]).loc[x.index]
+    ref = pd.read_csv(reference,index_col="episode_id",usecols=["episode_id",*FEATURES]).loc[x.index]
     np.testing.assert_allclose(x[FEATURES],ref[FEATURES],atol=1e-10,rtol=0,equal_nan=True)
     write(x,folder/f"sim_{prefix}_features.csv",True)
     write(d,folder/f"sim_{prefix}_diagnostics.csv",True)
@@ -98,7 +98,9 @@ def details(bundle):
         centers_raw_units=(centers*space.scaler.scale_[ix]+space.scaler.mean_[ix]).tolist())
 
 
-def develop():
+def develop(reference=REFERENCE):
+    reference = reference.resolve()
+    reference_name = reference.relative_to(ROOT).as_posix()
     rows,meta = freeze()
     paths = config_paths()
     configs = [read(p) for p in paths]
@@ -107,27 +109,22 @@ def develop():
     out = BASE/datetime.now(KST).strftime("%Y%m%d_%H%M%S_%f")
     out.mkdir(parents=True)
     print("RUN",out,flush=True)
-    sources = [*paths, *[p for d in ("experiment","features","training","dataset_split") for p in
-               (ROOT/"src"/d).glob("sim_hand*.py")],CONFIG, URDF, ROOT/"src/features/sim_right_time5.py",
-               ROOT/"src/features/strict5.py",ROOT/"src/training/relative_height_cv.py",
-               ROOT.parent/"염승민/alice-action-project/src/models/kmeans.py", ROOT.parent/"염승민/alice-action-project/src/robot/joints.py",
-               ROOT.parent/"김세민/viz/build_phase_features.py", ROOT.parent/"김세민/ml/run_pipeline.py",
-               ROOT.parent/"염승민/alice-action-project/docs/feature_guide.md",REFERENCE]
-    rec = dict(started_at=now(),run_id=out.name,status="development_running",source_dir="GPT",
+    sources = [*paths, CONFIG, URDF, reference, *(ROOT / "src").rglob("*.py")]
+    rec = dict(started_at=now(),run_id=out.name,status="development_running",source_dir="analysis/sim", reference_exp04=reference_name,
         experiments=[p.name for p in paths],versions={p:version(p) for p in ("numpy","scipy","pandas","scikit-learn","joblib","matplotlib","threadpoolctl")},
         python=platform.python_version(),seed=42,raw_sha256=rows.sha256.to_dict(),
         code_sha256={Path(os.path.relpath(p,ROOT)).as_posix():digest(p) for p in sources},
         split_sha256={p.relative_to(SPLIT).as_posix():digest(p) for p in SPLIT.rglob("*") if p.is_file()},
-        raw_root="../26_2_machinelearning_2nd_data/data",split_root=SPLIT.relative_to(ROOT).as_posix(),
-        commands=[".\\.venv-strict5\\Scripts\\python.exe -E -B -X utf8 -m src.training.sim_hand_nested develop",
-                  ".\\.venv-strict5\\Scripts\\python.exe -E -B -X utf8 -m src.training.sim_hand_nested test <실행폴더>",
-                  ".\\.venv-strict5\\Scripts\\python.exe -E -B -X utf8 -m src.comparison.sim_hand_report <실행폴더>"])
+        raw_root=configs[0]["dataset"],split_root=SPLIT.relative_to(ROOT).as_posix(),
+        commands=[f'python -E -s -B -X utf8 -m src.training.sim_hand_nested develop --reference-exp04 "{reference_name}"',
+                  f'python -E -s -B -X utf8 -m src.training.sim_hand_nested test "{out.relative_to(ROOT).as_posix()}"',
+                  f'python -E -s -B -X utf8 -m src.comparison.sim_hand_report "{out.relative_to(ROOT).as_posix()}"'])
     log = out/"sim_batch_run.json"
     save_json(log,rec)
     for path in paths:
         shutil.copyfile(path,out/path.name)
     dev = rows.loc[meta["development"]]
-    x,_ = extract_set(dev,out,"development",defs)
+    x,_ = extract_set(dev,out,"development",defs,reference)
     y = dev.label
     save_json(out/"sim_feature_dictionary.json",defs)
     write(pd.DataFrame(dict(feature=x.columns,observed=x.count().values,missing=x.isna().sum().values)),out/"sim_feature_coverage.csv")
@@ -186,6 +183,7 @@ def develop():
     rec.update(status="development_locked",lock_sha256=digest(out/"sim_model_lock.json"),locked_at=lock["locked_at"])
     save_json(log,rec)
     print("LOCKED",out,flush=True)
+    return out
 
 
 def test(out):
@@ -197,7 +195,7 @@ def test(out):
     assert all(digest(ROOT/p)==v for p,v in rec["code_sha256"].items())
     rows = pd.read_csv(SPLIT/"sim_test.csv",index_col="episode_id")
     assert rows.index.tolist()==lock["test"] and not set(rows.index)&set(lock["train"])
-    x,diagnostics = extract_set(rows,out,"test",catalog())
+    x,diagnostics = extract_set(rows,out,"test",catalog(), ROOT / rec["reference_exp04"])
     dev_d = pd.read_csv(out/"sim_development_diagnostics.csv")
     assert not set(diagnostics.trajectory_sha256)&set(dev_d.trajectory_sha256)
     model = joblib.load(out/"sim_locked_model.joblib")
@@ -221,9 +219,10 @@ if __name__=="__main__":
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("stage",choices=["develop","test"])
     parser.add_argument("run",nargs="?",type=Path)
+    parser.add_argument("--reference-exp04", type=Path, default=REFERENCE)
     args=parser.parse_args()
     with threadpool_limits(1):
         if args.stage=="develop":
-            develop()
+            develop(args.reference_exp04)
         else:
             test(args.run.resolve())

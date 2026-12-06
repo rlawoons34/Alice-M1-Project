@@ -7,7 +7,7 @@ import numpy as np
 import pandas as pd
 from scipy.spatial.transform import Rotation
 
-from src.features.strict5 import load_joint_info
+from src.robot.joints import load_joint_info
 
 ROOT = Path(__file__).resolve().parents[2]
 CONFIG = ROOT / "experiments/exp04__5feat_sim-right-time5__lda_vs_logreg-l1_vs_logreg-l2__nested-cv5.json"

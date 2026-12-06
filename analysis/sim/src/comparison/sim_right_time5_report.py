@@ -9,7 +9,7 @@ from pypdf import PdfReader
 from sklearn.metrics import confusion_matrix, f1_score
 
 from src.features.sim_right_time5 import FEATURES, ROOT, SPEC
-from src.training.relative_height_cv import digest, save_json
+from src.experiment.sim_common import digest, save_json
 
 
 def read(path):
@@ -162,5 +162,5 @@ def write_report(out, record, validation):
         "낮은 샘플링률에서 표본 사이의 각속도 피크는 알 수 없다. 성공 클래스 점수는 분류기의 predict_proba(1)이다. "
         "동작의 수행 품질을 수치화하려면 품질 기준과 별도 검증이 필요하다.",
         "", f"실행 ID `{out.name}` · [검증 기록](validation.json) · [전체 지표](summary.csv)", "",
-        "GPT 폴더에서 실행한다.", "", "```powershell", record["command"], "```", ""])
+        "analysis/sim 폴더에서 실행한다.", "", "```powershell", record["command"], "```", ""])
     (out / "comparison.md").write_text("\n".join(lines), encoding="utf-8")

@@ -3,7 +3,7 @@ from pathlib import Path
 import numpy as np
 
 from src.features.sim_hand_bank import catalog, FEATURES, SPEC
-from src.training.relative_height_cv import ROOT, save_json
+from src.experiment.sim_common import ROOT, save_json
 
 SEED = 204
 PHYSICAL = [
@@ -38,7 +38,7 @@ def inputs():
         for a,b in zip(order[::2], order[1::2]):
             include(a,b,f"무작위 짝짓기 {rep+1}회차, {defs[a]['definition_ko']}와 {defs[b]['definition_ko']} 조합 점검")
     assert set().union(*map(set,pairs)) == set(keys)
-    base = dict(dataset="../26_2_machinelearning_2nd_data/data", split="data/splits/sim_hand_holdout42",
+    base = dict(dataset="../../dataset/26_2_machinelearning_2nd_data_sim", split="data/splits/sim_hand_holdout42",
         coordinates=SPEC["coordinates"], phase_rules=SPEC["phase_rules"], features=keys,
         label_mapping={"fail":0,"success":1}, outer=5,inner=3,split_seed=42,holdout=9,
         model=dict(name="KMeansClassifier",k=[2,3],n_init=10,random_state=42,max_iter=300,tol=.0001),
@@ -46,7 +46,7 @@ def inputs():
         mapping="각 훈련 군집 다수 라벨, 동률은 훈련 전체 다수 → 작은 라벨. 성공 점수는 군집 내 훈련 성공 비율.",
         selection="내부 fold 균형정확도 평균 → macro F1 평균 → 작은 차원 → 작은 k → 고정 후보 순서. 12자리 반올림.",
         metrics="OOF 합산 균형정확도, macro/성공 F1, 정확도, 실패 재현율·성공 오경보, 혼동행렬. ARI/NMI·실루엣은 같은 fold 공간 안에서만.",
-        dependencies="상대 경로는 GPT 기준. Sim CSV의 측정값·실제 timestamp. label, path, ID, frame count는 입력에서 제외.",
+        dependencies="상대 경로는 analysis/sim 기준. Sim CSV의 측정값·실제 timestamp. label, path, ID, frame count는 입력에서 제외.",
         augmentation=False, output_root="output_v2/baseline/batch_cv", definitions=defs)
     rounds = [
         ("exp05",f"{len(keys)}feat_sim-right-hand","전체·오른손·기존 5개·훈련 상관군 대표 비교",

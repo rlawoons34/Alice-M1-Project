@@ -1,0 +1,15 @@
+{
+  "development.csv": "c3d4eead5a0239b0db09ed6eb4b1bd30010ee2a640938712f3d7d228c8468f1d",
+  "fold_1/train.csv": "726edd4b667c9dd2136e8277ba5becf78df6d1068711d71a016118472a899eff",
+  "fold_1/valid.csv": "24611963efde9b8e42044d19967e9f5083eeb6ded64724c5fd8059ec51074bb3",
+  "fold_2/train.csv": "5d1ddf57e1787042663c51dd2360870513ea4e16bc88aabea90e8d1032dd8e98",
+  "fold_2/valid.csv": "0130e2af5120c3259fafc88878b3866a1e9664414abc24227f6f7b09f6cbf276",
+  "fold_3/train.csv": "ec4639155e14fad1f1be053700d5c3a133e72b0a9092f60a702cba6c025ccdb0",
+  "fold_3/valid.csv": "f57be6e49623ee975ca98cb714c198211aebf521d6f7dceb4b95b56bc6b27d17",
+  "fold_4/train.csv": "c029d4b4acef7c8456acd2e26a4e77a61eb50cf0aeec0746a0bafd69d6693314",
+  "fold_4/valid.csv": "173db9fcc107fd52270091880e61d382ae82273baee81112f81ee91411d55e96",
+  "fold_5/train.csv": "0ee099d3a9f5a130e07c3bf370e9f5321cfe474630021af0d0f36cc591f5c151",
+  "fold_5/valid.csv": "4b93ac53b62fffd54bec7859d7db966adc796d5d850a911b152e10ba796afbb5",
+  "test.csv": "efbc434c4b03f86b766aa25b771cd6f7e37b560574856ce6eb86f9149f89c00c",
+  "metadata.json": "b73d8120019dff202b3f69c58a8755ceac9691cf99d2f9fdfb6d1a970253a17f"
+}

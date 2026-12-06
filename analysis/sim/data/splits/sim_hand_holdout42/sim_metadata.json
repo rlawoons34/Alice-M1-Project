@@ -1,6 +1,6 @@
 {
   "seed": 42,
-  "source": "../26_2_machinelearning_2nd_data/data",
+  "source": "../../dataset/26_2_machinelearning_2nd_data_sim",
   "labels": {
     "fail": 0,
     "success": 1

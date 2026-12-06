@@ -168,7 +168,7 @@ def build(out):
         "현재 시험을 본 뒤 고른 새 설정을 평가하려면 별도 신규 자료가 필요하다.","",
         "[훈련·검증·시험 군집도 16쪽](sim_cluster_plots.pdf) · [시험 원단위 특징 쌍](sim_test_raw_pairs.pdf) · "
         "[폴드와 예측 독립 검증](../sim_validation.json) · [시험 에피소드별 실제·예측](../sim_test_predictions.csv)","",
-        "## 재현","", "GPT 폴더에서 다음 순서로 실행한다. 첫 명령이 출력한 경로를 뒤 두 명령에 넣는다.","","```powershell",
+        "## 재현","", "analysis/sim 폴더에서 다음 순서로 실행한다. 첫 명령이 출력한 경로를 뒤 두 명령에 넣는다.","","```powershell",
         *rec["commands"],"```"]
     md(report/"sim_summary_report.md",lines)
     data=pd.concat([dev.assign(split="development",label=y),tx.assign(split="test",label=ty)]).sort_index()

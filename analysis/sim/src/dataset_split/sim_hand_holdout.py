@@ -6,9 +6,11 @@ from tempfile import TemporaryDirectory
 import pandas as pd
 from sklearn.model_selection import StratifiedKFold, train_test_split
 
-from src.training.relative_height_cv import ROOT, digest, save_json
+from src.experiment.sim_common import ROOT, digest, save_json
 
-RAW = ROOT.parent / "26_2_machinelearning_2nd_data/data"
+from src.experiment.sim_split_check import verify_split
+
+RAW = (ROOT / "../../dataset/26_2_machinelearning_2nd_data_sim").resolve()
 SPLIT = ROOT / "data/splits/sim_hand_holdout42"
 
 
@@ -29,7 +31,7 @@ def freeze():
     outer = cv(dev, 5)
     for fold in outer:
         fold["inner"] = cv(dev.loc[fold["train"]], 3)
-    meta = dict(seed=42, source="../26_2_machinelearning_2nd_data/data", labels={"fail":0,"success":1},
+    meta = dict(seed=42, source="../../dataset/26_2_machinelearning_2nd_data_sim", labels={"fail":0,"success":1},
                 unit="episode", development=dev.index.tolist(), test=test.index.tolist(), outer=outer,
                 final_inner=cv(dev, 3), prior_exposure="exp04에서 43개 전체의 특징·OOF 결과를 이미 관찰함")
     with TemporaryDirectory(dir=SPLIT.parent) as tmp:
@@ -43,12 +45,7 @@ def freeze():
             folder.mkdir()
             for part in ("train", "valid"):
                 dev.loc[fold[part]].to_csv(folder / f"sim_{part}.csv")
-        if SPLIT.exists():
-            for f in stage.rglob("*"):
-                if f.is_file() and digest(f) != digest(SPLIT / f.relative_to(stage)):
-                    raise ValueError(f"Existing split differs: {f.name}")
-        else:
-            stage.rename(SPLIT)
+        verify_split(stage, SPLIT)
     return rows, meta
 
 

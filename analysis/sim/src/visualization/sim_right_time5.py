@@ -2,8 +2,8 @@
 import pandas as pd
 
 from src.features.sim_right_time5 import FEATURES, SPEC
-from src.training.relative_height_cv import save_json
-from visualization.pairwise import save_pairwise_reports
+from src.experiment.sim_common import save_json
+from src.visualization.pairwise import save_pairwise_reports
 
 
 def scatter(folder, model, stamp):

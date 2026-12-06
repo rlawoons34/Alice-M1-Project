@@ -2,8 +2,8 @@
   "experiment_name": "exp04__5feat_sim-right-time5__lda_vs_logreg-l1_vs_logreg-l2__nested-cv5",
   "question": "2차 Sim에서 오른팔·오른손 Strict5 물리량만으로 세 선형 분류기의 실패 탐지와 성공 오경보는 어떻게 다른가?",
   "task": "에피소드 성공·실패 지도분류. 수행 품질 점수 미평가.",
-  "dataset_root": "../26_2_machinelearning_2nd_data/data",
-  "urdf": "../urdf_alice_m1/alice_m1_urdf/alice_m1.urdf",
+  "dataset_root": "../../dataset/26_2_machinelearning_2nd_data_sim",
+  "urdf": "assets/alice_m1.urdf",
   "split_dir": "data/splits/sim_right_time5_seed42",
   "output_root": "output_v2/baseline/batch_cv",
   "feature_groups": {
@@ -17,9 +17,9 @@
   },
   "source": {
     "real_extractor": "src/features/strict5.py",
-    "real_phases": "../김세민/viz/phases.py",
-    "real_validation": "output_v2/baseline/batch_cv/20261203_020011_036535/feature_validation.json",
-    "exp03": "output_v2/baseline/batch_cv/20261203_021532_550459/phase_diagnostics.csv",
+    "real_phases": "src/features/real_phases.py",
+    "real_validation": "references/real_strict5/feature_validation.json",
+    "exp03": "references/exp03/phase_diagnostics.csv",
     "real_validation_note": "기존 검증 40×5. exp03 미판정 22개 모두 들기 3프레임 미만. Real 표본은 본 실험에 입력하지 않는다.",
     "sim_reference": "프로젝트 내 김세민·GPT 기준표와 2차 배포본에서 동일 정의의 Sim 기준표를 찾지 못함."
   },

@@ -1,5 +1,5 @@
 {
-  "dataset_root_relative_to_GPT": "../26_2_machinelearning_2nd_data/data",
+  "dataset_root_relative_to_analysis_sim": "../../dataset/26_2_machinelearning_2nd_data_sim",
   "unit": "episode",
   "test_holdout": 0,
   "labels": {

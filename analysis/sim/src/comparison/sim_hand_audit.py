@@ -11,7 +11,7 @@ from sklearn.model_selection import StratifiedKFold
 from src.dataset_split.sim_hand_holdout import RAW,SPLIT
 from src.features.sim_hand_bank import ACTION_HAND,STATE_ARM,STATE_HAND,extract
 from src.training.sim_hand_nested import read,ROOT,digest
-from alice_arm_fk import RIGHT_ARM,forward_kinematics
+from src.robot.alice_arm_fk import RIGHT_ARM,forward_kinematics
 
 
 def source_checks(dev):

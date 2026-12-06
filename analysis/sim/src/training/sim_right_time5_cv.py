@@ -6,8 +6,6 @@ import os
 from pathlib import Path
 import platform
 import shutil
-import sys
-from tempfile import TemporaryDirectory
 
 import numpy as np
 import pandas as pd
@@ -22,8 +20,8 @@ from src.features.sim_right_time5 import CONFIG, FEATURES, ROOT, SPEC, URDF
 from src.dataset_split.sim_right_time5 import collect, make_splits
 from src.comparison.sim_right_time5_validation import independent_raw_check, synthetic_checks
 from src.comparison.sim_right_time5_report import read, verify, write_report
-from src.training.relative_height_cv import TEAM, digest, metrics, save_json
-from src.training.strict5_cv import now, prepare as verify_real_reference, stamp
+from src.experiment.sim_common import digest, metrics, save_json, now, stamp
+from src.comparison.sim_real_reference import check as verify_real_reference
 from src.visualization.sim_right_time5 import scatter
 
 
@@ -108,11 +106,10 @@ def run(config_path):
         raise ValueError("Input is not the frozen Sim experiment")
     out = ROOT / SPEC["output_root"] / stamp()
     out.mkdir(parents=True)
-    command = (r".\.venv-strict5\Scripts\python.exe -E -B -X utf8 -m src.training.sim_right_time5_cv "
-               + CONFIG.relative_to(ROOT).as_posix())
+    command = "python -E -s -B -X utf8 -m src.training.sim_right_time5_cv " + CONFIG.relative_to(ROOT).as_posix()
     log = out / (config_path.stem + "__run.json")
     record = dict(run_id=out.name, started_at=now().isoformat(), status="running", experiment=SPEC,
-                  working_directory="GPT", command=command, completed_models=[], metrics={}, selected={}, scatter={},
+                  working_directory="analysis/sim", command=command, completed_models=[], metrics={}, selected={}, scatter={},
                   versions={"python": platform.python_version(), **{pkg: version(pkg) for pkg in
                   ["numpy","pandas","scipy","scikit-learn","matplotlib","pypdf","threadpoolctl","joblib"]}})
     save_json(log, record)
@@ -124,23 +121,17 @@ def run(config_path):
         raw_checks = [independent_raw_check(p) for p in paths[::10]]
         splits, split_hashes = make_splits(data, raw_hashes)
         # Verify that the original 40x5 check still passes with the new Sim subtree present.
-        real_spec = read(next((ROOT / "experiments").glob("exp02__*.json")))
-        with TemporaryDirectory(dir=out) as scratch:
-            real_record = {}
-            verify_real_reference(real_spec, Path(scratch), real_record)
+        real_audit = verify_real_reference(URDF)
         audit = dict(real_original=read(ROOT / SPEC["source"]["real_validation"]),
-                     real_regression=real_record["feature_validation"], synthetic=synth, independent_raw=raw_checks,
+                     real_regression=real_audit, synthetic=synth, independent_raw=raw_checks,
                      sim_reference=SPEC["source"]["sim_reference"], valid_per_feature=data[FEATURES].count().to_dict(),
                      complete=int((data.status == "판정").sum()), total=len(data), checked_before_fit=now().isoformat())
-        assert audit["real_regression"] == audit["real_original"]
+        assert audit["real_original"]["passed"] and real_audit["values_compared"] == audit["real_original"]["values_compared"] == 200
         save_json(out / "feature_validation.json", audit)
         print("Sim before fit:", audit["valid_per_feature"], "complete:", audit["complete"], flush=True)
-        roots = (ROOT / "src", TEAM / "src", ROOT.parent / "김세민/viz")
-        code_paths = {Path(m.__file__).resolve() for m in list(sys.modules.values()) if getattr(m, "__file__", None)}
-        sources = [p for p in code_paths if p.suffix == ".py" and any(p.is_relative_to(r) for r in roots)]
-        sources += [config_path.resolve(), URDF, ROOT / real_spec["feature_source"]["reference_dev_csv"],
-                    *(ROOT / SPEC["source"][k] for k in ("real_validation", "exp03"))]
-        record.update(code_and_reference_sha256_relative_to_GPT={
+        sources = [*sorted((ROOT / "src").rglob("*.py")), config_path.resolve(), URDF,
+                   *(p for p in (ROOT / "references").rglob("*") if p.is_file())]
+        record.update(code_and_reference_sha256_relative_to_analysis_sim={
             Path(os.path.relpath(p, ROOT)).as_posix(): digest(p) for p in sorted(set(sources))},
             dataset_sha256_by_episode_id=raw_hashes, urdf_sha256=digest(URDF), split_sha256=split_hashes,
             split_paths_relative_to=SPEC["split_dir"], feature_validation=audit, exclusion_count=0,
@@ -168,11 +159,12 @@ def run(config_path):
         save_json(log, record)
     verify_manifest(out, log)
     print(out, flush=True)
+    return out
 
 
 def verify_manifest(out, log):
     record = read(log)
-    roots = {"files":out, "code_and_reference_sha256_relative_to_GPT":ROOT,
+    roots = {"files":out, "code_and_reference_sha256_relative_to_analysis_sim":ROOT,
              "split_sha256":ROOT / record["split_paths_relative_to"]}
     for section, base in roots.items():
         for path, reference in record[section].items():

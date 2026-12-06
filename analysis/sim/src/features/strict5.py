@@ -1,18 +1,11 @@
 """Extract Semin Kim's five frozen features from one original Alice M1 CSV."""
-from pathlib import Path
-import sys
 
 import numpy as np
 import pandas as pd
 
-PROJECT = Path(__file__).resolve().parents[3]
-TEAM_SRC = PROJECT / "염승민/alice-action-project/src"
-SEMIN_VIZ = PROJECT / "김세민/viz"
-sys.path[:0] = [str(TEAM_SRC), str(SEMIN_VIZ)]
-
-from alice_arm_fk import ARM_JOINT_NAMES, HAND_JOINT_NAMES, JointSpec, joint_transform
-from phases import estimate_phases
-from robot.joints import load_joint_info
+from src.robot.alice_arm_fk import ARM_JOINT_NAMES, HAND_JOINT_NAMES, JointSpec, joint_transform
+from src.features.real_phases import estimate_phases
+from src.robot.joints import load_joint_info
 
 FEATURES = (
     "approach_track_err_std",

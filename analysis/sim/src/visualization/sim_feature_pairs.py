@@ -97,6 +97,7 @@ def run(batch):
                   pdf="sim_feature_pairs.pdf", pair_index="pair_index.csv", points="scatter_points.csv")
     (dest / "source.json").write_text(json.dumps(source, indent=2, ensure_ascii=False), encoding="utf-8")
     print(dest.resolve())
+    return dest
 
 
 if __name__ == "__main__":

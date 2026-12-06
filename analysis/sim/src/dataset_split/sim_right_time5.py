@@ -12,7 +12,10 @@ from sklearn.model_selection import StratifiedKFold
 from src.features.sim_right_time5 import (
     ACTION_ARM, ARM, FEATURES, ROOT, SPEC, STATE_ARM, STATE_HAND, extract, right_chain,
 )
-from src.training.relative_height_cv import digest, save_json
+from src.experiment.sim_common import digest, save_json
+
+
+from src.experiment.sim_split_check import verify_split
 
 
 def collect(out):
@@ -114,17 +117,11 @@ def make_splits(data, raw_hashes):
                          for x, y in inner.split(valid_train, valid_train.label)]
             splits[i] = dict(train=tr.index.tolist(), valid=va.index.tolist(), inner=inner_ids)
             save_json(folder / "inner_splits.json", inner_ids)
-        save_json(stage / "metadata.json", dict(dataset_root_relative_to_GPT=SPEC["dataset_root"],
+        save_json(stage / "metadata.json", dict(dataset_root_relative_to_analysis_sim=SPEC["dataset_root"],
                   unit="episode", test_holdout=0, labels=cfg["label_mapping"], seed=cfg["seed"],
                   outer_folds=5, inner_folds=3, shuffle=True, repeats=1, sort_by="episode_index",
                   episodes=data[cols].reset_index().to_dict("records"), raw_sha256_by_id=raw_hashes,
                   folds=splits, eligibility="outer=all 43, inner=complete outer-train IDs only"))
-        def hashes(directory):
-            return {p.relative_to(directory).as_posix(): digest(p) for p in directory.rglob("*") if p.is_file()}
-        fingerprints = hashes(stage)
-        if target.exists():
-            if hashes(target) != fingerprints:
-                raise ValueError(f"Existing Sim split differs: {target}")
-        else:
-            stage.rename(target)
+        verify_split(stage, target)
+        fingerprints = {p.relative_to(target).as_posix(): digest(p) for p in target.rglob("*") if p.is_file()}
     return splits, fingerprints
