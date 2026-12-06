@@ -1,0 +1,50 @@
+{
+  "split_version": "mixed91_v1",
+  "label_version": "v1",
+  "labels_modified": false,
+  "unit": "episode",
+  "key": [
+    "source",
+    "file_name"
+  ],
+  "labels": {
+    "success": 1,
+    "fail": 0
+  },
+  "inherited_manifests": {
+    "real_dev": "data/splits/development.csv",
+    "real_holdout": "data/splits/test.csv",
+    "sim_dev": "analysis/sim/data/splits/sim_hand_holdout42/sim_development.csv",
+    "sim_holdout": "analysis/sim/data/splits/sim_hand_holdout42/sim_test.csv"
+  },
+  "counts": {
+    "dev": 74,
+    "holdout": 17
+  },
+  "outer_folds": 5,
+  "repeats": 20,
+  "inner_folds": 3,
+  "indexing": "zero-based",
+  "stratify": [
+    "source",
+    "label"
+  ],
+  "sort_by": [
+    "source",
+    "file_name"
+  ],
+  "base_seed": 42,
+  "outer_seed": "42 + repeat",
+  "inner_seed": "1000 * repeat + outer_fold",
+  "sklearn_version": "1.7.2",
+  "sha256": {
+    "episodes.csv": "c3db80fe612b92cf9ceb9fab75559a546bad3ec1d62e8bb84bb5306f59cb7f14",
+    "inner_folds.csv": "c635daaa52e2d3e8351d25fbd6fcdf0cffe3d889aafd70f22c377cea7c0a0ecf",
+    "outer_folds.csv": "b19e4d9a5d1aa27a53689d18c26f7ae2e9b5b28e89d6ddcafb22f799a4040c15"
+  },
+  "split_sha256": "7b5ff23a3052dd41b8ae0f0857154e7ed1f52318b24176d67f127fe568b131da",
+  "generated_utc": "2026-12-06T08:29:39+00:00",
+  "base_commit": "d11da64901f564e23a156fa7924a86e91aed708c",
+  "generator_commit": "f1348503642eb301aa2432ac74d1517b27b0fc30",
+  "generator_sha256": "6917a404f2fc141c84270fda8ef3afcd6e8cda083d1f68a79a099d7b530a32e3"
+}
