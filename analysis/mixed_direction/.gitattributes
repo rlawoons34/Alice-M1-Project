@@ -1,0 +1,5 @@
+# Keep the original run and input-config hashes valid across checkouts.
+runs/** -text whitespace=trailing-space,space-before-tab,cr-at-eol
+experiments/*.json text eol=lf
+src/comparison/*.py text eol=lf
+src/comparison/*.html text eol=lf

@@ -1,0 +1,3 @@
+﻿group,x,y,page
+speed_roll,pre_speed_ratio,delta_posture_sh_r,1
+speed_yaw,pre_speed_ratio,delta_posture_sh_y,2

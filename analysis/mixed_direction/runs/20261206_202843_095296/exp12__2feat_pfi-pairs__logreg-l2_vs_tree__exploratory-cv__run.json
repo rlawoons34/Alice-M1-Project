@@ -1,0 +1,144 @@
+{
+  "status": "complete",
+  "run_id": "20261206_202843_095296",
+  "experiment": {
+    "experiment_name": "exp12__2feat_pfi-pairs__logreg-l2_vs_tree__exploratory-cv",
+    "question": "각 모델의 고정 13개 외부 검증 평균 순열 중요도 1·2위 조합을 고정하고 같은 개발 분할에서 두 모델로 다시 학습하면 어떤 실패를 잡는가?",
+    "parent_run": "output_v2/baseline/batch_cv/20261206_202334_943088",
+    "selection": "부모 실험의 모델별 Real·Sim 균등 평균 중요도 상위 2개. 두 조합 모두 L2 로지스틱과 깊이 2 결정트리로 재학습.",
+    "groups": {
+      "pfi_pair_logreg": [
+        "delta_posture_sh_r",
+        "transport_grip_sd"
+      ],
+      "pfi_pair_tree": [
+        "delta_posture_sh_r",
+        "delta_posture_sh_y"
+      ]
+    },
+    "group_labels": {
+      "pfi_pair_logreg": "중요도 고정 쌍 · 어깨 roll + 운반 닫힘 변동",
+      "pfi_pair_tree": "중요도 고정 쌍 · 어깨 roll + 어깨 yaw"
+    },
+    "evaluation": "전체 개발 검증 중요도를 보고 조합을 사후 고정했으므로 이 재평가는 탐색적. 학습과 C 조정은 부모와 같은 mixed91_v1 외부 5-fold × 20회·내부 3-fold. 각 반복 (Real BA+Sim BA)/2. 보류 제외.",
+    "augmentation": false,
+    "threshold": 0.5
+  },
+  "parent": "../20261206_202334_943088/exp11__13feat_same-direction__logreg-l2_vs_tree__nested-cv__run.json",
+  "parent_input_sha256": {
+    "development_features.csv": "40d228f493b95bfb7e4b152979d2a059b76fd7641e5bdc75db99670cc38e0562",
+    "permutation_importance.csv": "169aff21de1062c3cfd857e54ba38bc776a9a1f746ccb2db81783824a922f540",
+    "oof_predictions.csv": "18189a4ab531e287f1781ed74d541d6df38f941c7b880afd76d8e0997eca1316"
+  },
+  "split_sha256": "7b5ff23a3052dd41b8ae0f0857154e7ed1f52318b24176d67f127fe568b131da",
+  "scoring": "공유 외부 5-fold × 20회, 내부 3-fold. 양 도메인 BA 평균을 최대화, 동점은 앞선 C, 성공 임계값 0.5. top-k는 외부 훈련 안에서 부모 후보군의 내부 검증 순열 중요도로 순위를 매기며 부모 모델의 C를 그대로 사용. 외부 검증 PFI는 최종 설명에만 사용한다.",
+  "preprocessing": "모든 학습은 개발 에피소드 단위. 혼합 훈련 부분 중앙값 대체, 공통 StandardScaler. 실제 도메인은 분할·특징 선별·순열·채점에만 사용. 증강 없음.",
+  "features": {
+    "delta_posture_sh_r": "놓기 직전 1초 작업 팔 관절 state 평균 − 잡기 직후 0.5초 평균 (rad)",
+    "transport_grip_sd": "운반 중 정규화한 작업 손 4손가락 평균 닫힘의 표준편차 (무차원)",
+    "delta_posture_sh_y": "놓기 직전 1초 작업 팔 관절 state 평균 − 잡기 직후 0.5초 평균 (rad)"
+  },
+  "model_parameters": {
+    "logreg-l2": {
+      "C": [
+        0.1,
+        1,
+        10
+      ],
+      "class_weight": "balanced",
+      "solver": "lbfgs",
+      "max_iter": 2000
+    },
+    "tree": {
+      "max_depth": 2,
+      "min_samples_leaf": 4,
+      "class_weight": "balanced",
+      "random_state": 42
+    }
+  },
+  "versions": {
+    "python": "3.10.11 (tags/v3.10.11:7d4cc5a, Apr  5 2023, 00:38:17) [MSC v.1929 64 bit (AMD64)]",
+    "sklearn": "1.7.2",
+    "numpy": "2.2.6",
+    "pandas": "2.3.3",
+    "matplotlib": "3.10.8"
+  },
+  "training_count": 74,
+  "holdout_scored": 0,
+  "source_sha256": {
+    "mixed_pfi_pairs.py": "5c001b82e42fb179c5a9f1e6ef69a365de434193c503e88cb0369fcca6f5cdf0",
+    "exp12__2feat_pfi-pairs__logreg-l2_vs_tree__exploratory-cv.json": "243e73ae3a1a53ffe44d3aac411c88559bcb4326d0d45e7fe6cf1fca42a68a43",
+    "mixed_direction_scatter.html": "3be1a7891a74dba8b55b464ccc04cae6e4cc727244c7e8a84b20362a87842a7e",
+    "mixed_direction_pfi.py": "4e9c6d2eb3f407d83c4d841381389a465a9dd270a40491d2b82fc45be1d61c7e",
+    "mixed_direction_report.py": "bfc2afdf47e678e8cee9eda68acba8f2aa16ba6c4698699d43565d2ac1c01350"
+  },
+  "command": ".\\.venv-strict5\\Scripts\\python.exe -I -B src/comparison/mixed_pfi_pairs.py experiments/exp12__2feat_pfi-pairs__logreg-l2_vs_tree__exploratory-cv.json",
+  "scores": [
+    {
+      "group": "pfi_pair_logreg",
+      "model": "logreg-l2",
+      "real_ba": 0.6663043478260869,
+      "real_caught": 8.5,
+      "real_missed": 8.5,
+      "real_false_alarm": 3.85,
+      "sim_ba": 0.5701465201465201,
+      "sim_caught": 15.95,
+      "sim_missed": 5.05,
+      "sim_false_alarm": 8.05,
+      "domain_macro_ba": 0.6182254339863036
+    },
+    {
+      "group": "pfi_pair_logreg",
+      "model": "tree",
+      "real_ba": 0.5739769820971867,
+      "real_caught": 3.55,
+      "real_missed": 13.45,
+      "real_false_alarm": 1.4,
+      "sim_ba": 0.7015567765567765,
+      "sim_caught": 12.1,
+      "sim_missed": 8.9,
+      "sim_false_alarm": 2.25,
+      "domain_macro_ba": 0.6377668793269816
+    },
+    {
+      "group": "pfi_pair_tree",
+      "model": "logreg-l2",
+      "real_ba": 0.6733375959079284,
+      "real_caught": 8.0,
+      "real_missed": 9.0,
+      "real_false_alarm": 2.85,
+      "sim_ba": 0.5553113553113553,
+      "sim_caught": 19.85,
+      "sim_missed": 1.15,
+      "sim_false_alarm": 10.85,
+      "domain_macro_ba": 0.6143244756096419
+    },
+    {
+      "group": "pfi_pair_tree",
+      "model": "tree",
+      "real_ba": 0.6324168797953964,
+      "real_caught": 6.35,
+      "real_missed": 10.65,
+      "real_false_alarm": 2.5,
+      "sim_ba": 0.5556776556776557,
+      "sim_caught": 16.15,
+      "sim_missed": 4.85,
+      "sim_false_alarm": 8.55,
+      "domain_macro_ba": 0.594047267736526
+    }
+  ],
+  "output_files": [
+    "comparison.md",
+    "failure_episodes.csv",
+    "fold_selections.csv",
+    "oof_predictions.csv",
+    "per_repeat.csv",
+    "scatter/20261206_202843_095296/episodes.html",
+    "scatter/20261206_202843_095296/pair_index.csv",
+    "scatter/20261206_202843_095296/pairwise_labels.pdf",
+    "scatter/20261206_202843_095296/pairwise_oof_errors.pdf",
+    "scatter/20261206_202843_095296/scatter_points.csv",
+    "scatter/20261206_202843_095296/source.json",
+    "summary.csv"
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "predictions": "../../oof_predictions.csv",
+  "features": "../../development_features.csv",
+  "split": "mixed91_v1 development, 20 repeats",
+  "methods": {
+    "logreg-l2": "L2 로지스틱",
+    "tree": "깊이 2 결정트리"
+  },
+  "groups": {
+    "fixed13": "EDA 고정 13개",
+    "fixed13_top2": "고정 13개 중 순열 상위 2개",
+    "fixed13_top3": "고정 13개 중 순열 상위 3개",
+    "strict5": "김세민 Strict5",
+    "common27": "공통 27개 전체",
+    "train_direction": "훈련에서 방향 일치 재선택",
+    "common27_top3": "27개 중 방향 제한 없이 순열 상위 3개",
+    "speed_roll": "속도 비율 + 어깨 roll 변화",
+    "speed_yaw": "속도 비율 + 어깨 yaw 변화"
+  },
+  "axes": {
+    "pre_speed_ratio": "놓기 직전 / 운반 관절 속력 비율 (배)",
+    "delta_posture_sh_r": "잡기→놓기 어깨 roll 변화 (rad)",
+    "delta_posture_sh_y": "잡기→놓기 어깨 yaw 변화 (rad)",
+    "pre_posture_sh_r": "놓기 직전 어깨 roll (rad)",
+    "pre_posture_el_p": "놓기 직전 팔꿈치 pitch (rad)",
+    "pre_posture_wr_y": "놓기 직전 손목 yaw (rad)",
+    "delta_posture_wr_y": "잡기→놓기 손목 yaw 변화 (rad)",
+    "pre_posture_wr_r": "놓기 직전 손목 roll (rad)",
+    "delta_posture_wr_r": "잡기→놓기 손목 roll 변화 (rad)",
+    "transport_speed_med": "운반 관절 속력 중앙값 (rad/s)",
+    "transport_jerk_rms": "운반 관절 저크 RMS (rad/s³)",
+    "transport_grip_sd": "운반 손가락 닫힘 표준편차 (정규화)",
+    "track_err_transport": "운반 중 관절 추종오차 (rad)"
+  },
+  "pdf_pairs": [
+    [
+      "speed_roll",
+      "pre_speed_ratio",
+      "delta_posture_sh_r"
+    ],
+    [
+      "speed_yaw",
+      "pre_speed_ratio",
+      "delta_posture_sh_y"
+    ]
+  ],
+  "point_count": 74,
+  "real": 40,
+  "sim": 34
+}

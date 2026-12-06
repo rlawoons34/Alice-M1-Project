@@ -1,0 +1,11 @@
+{
+  "experiment_name": "exp12__2feat_pfi-pairs__logreg-l2_vs_tree__exploratory-cv",
+  "question": "각 모델의 고정 13개 외부 검증 평균 순열 중요도 1·2위 조합을 고정하고 같은 개발 분할에서 두 모델로 다시 학습하면 어떤 실패를 잡는가?",
+  "parent_run": "output_v2/baseline/batch_cv/20261206_202334_943088",
+  "selection": "부모 실험의 모델별 Real·Sim 균등 평균 중요도 상위 2개. 두 조합 모두 L2 로지스틱과 깊이 2 결정트리로 재학습.",
+  "groups": {"pfi_pair_logreg":["delta_posture_sh_r","transport_grip_sd"],"pfi_pair_tree":["delta_posture_sh_r","delta_posture_sh_y"]},
+  "group_labels":{"pfi_pair_logreg":"중요도 고정 쌍 · 어깨 roll + 운반 닫힘 변동","pfi_pair_tree":"중요도 고정 쌍 · 어깨 roll + 어깨 yaw"},
+  "evaluation": "전체 개발 검증 중요도를 보고 조합을 사후 고정했으므로 이 재평가는 탐색적. 학습과 C 조정은 부모와 같은 mixed91_v1 외부 5-fold × 20회·내부 3-fold. 각 반복 (Real BA+Sim BA)/2. 보류 제외.",
+  "augmentation":false,
+  "threshold":0.5
+}

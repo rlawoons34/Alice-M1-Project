@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Real·Sim 에피소드별 실패 탐지</title>
+<style>
+*{box-sizing:border-box}body{font-family:"Malgun Gothic",system-ui,sans-serif;color:#182f3b;background:#f6f7f6;margin:0}
+main{max-width:1280px;margin:auto;padding:28px 3vw}h1{font-size:clamp(24px,3vw,36px);margin:0 0 8px}h2{font-size:19px;margin:24px 0 10px}p,.legend{font-size:14px;line-height:1.7}label{display:grid;gap:5px;font-size:13px;font-weight:650}select{font:inherit;padding:8px 6px;color:inherit;border:1px solid #91a1a9;background:white;border-radius:5px;max-width:100%}
+.controls,.plots{display:grid;grid-template-columns:1fr 1fr;gap:12px}.controls,.panel,.records{border:1px solid #c9d3d5;border-radius:8px;background:white;padding:14px}
+.method{display:grid;grid-template-columns:1fr 1.6fr;gap:8px}.panel h3{font-size:14px;margin:0}.legend{margin:12px 0}.legend b{color:#067497}.legend em{color:#b64d22;font-style:normal}.panel svg{width:100%;display:block}.pick{cursor:pointer}.records{margin-top:12px;overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:13px}td,th{text-align:left;border-bottom:1px solid #dee5e6;padding:7px}td.num,th.num{text-align:right}tbody tr:hover,tr.selected{background:#e4f1f4}button{background:none;border:0;color:#175273;cursor:pointer;font:inherit;padding:0;text-decoration:underline}
+#selection{padding:4px 0;min-height:24px;font-weight:650}.hint{color:#415761}@media(max-width:760px){.plots,.controls{grid-template-columns:1fr}.method{grid-template-columns:1fr 1.3fr}main{padding:14px}}
+</style>
+<main><h1>에피소드별 실패 탐지</h1>
+<p>개발 74개를 Real 40개와 Sim 34개로 나누어 표시합니다. 점 하나는 에피소드 하나입니다. 각 에피소드는 학습에서 빠진 상태로 20번 예측됐습니다.</p>
+<div class="controls">
+<div class="method"><label>A 모델<select id="ma"></select></label><label>A 특징 조합<select id="ga"></select></label></div>
+<div class="method"><label>B 모델<select id="mb"></select></label><label>B 특징 조합<select id="gb"></select></label></div>
+<label>가로축<select id="x"></select></label><label>세로축<select id="y"></select></label>
+</div>
+<p class="legend"><b>● 실제 성공</b>　<em>● 실제 실패</em>　○ 검은 테두리가 굵을수록 20회 중 오분류가 잦았습니다. 점을 누르면 두 모델의 실패 판정 횟수가 함께 표시됩니다. 축은 해당 조합에 포함되지 않은 특징도 선택할 수 있습니다.</p>
+<div class="plots" id="plots"></div>
+<p id="selection" aria-live="polite"></p>
+<h2>에피소드별 판정 횟수</h2>
+<label>표에 표시할 에피소드<select id="filter"><option value="fail">실제 실패 전체</option><option value="miss">A 또는 B가 한 번이라도 놓친 실패</option><option value="diff">A·B의 실패 탐지 횟수가 다른 실패</option><option value="all">전체 에피소드</option></select></label>
+<div class="records"><table><thead><tr><th>환경</th><th>파일</th><th>실제</th><th class="num">A 실패 판정 / 20</th><th class="num">B 실패 판정 / 20</th></tr></thead><tbody id="rows"></tbody></table></div>
+<p class="hint">실제 실패에서 20/20은 매번 탐지, 0/20은 매번 놓침입니다. 실제 성공에서 실패 판정은 오경보입니다. 원인을 확인할 때는 환경과 파일명을 함께 사용하세요.</p></main>
+<script>
+const db=__EPISODE_JSON__, $=id=>document.getElementById(id);
+function options(id,obj,value){for(const [key,label] of Object.entries(obj))$(id).add(new Option(label,key));$(id).value=value}
+options('ma',db.model_labels,'logreg-l2');options('mb',db.model_labels,'tree');
+options('ga',db.group_labels,'fixed13');options('gb',db.group_labels,'fixed13');
+options('x',db.axes,'pre_speed_ratio');options('y',db.axes,'delta_posture_sh_r');
+let selected=null;
+const ns='http://www.w3.org/2000/svg';
+function el(type,attrs={},text=''){const node=document.createElementNS(ns,type);for(const [k,v] of Object.entries(attrs))node.setAttribute(k,v);node.textContent=text;return node}
+function extent(axis){const vals=db.features.map(f=>f[axis]),lo=Math.min(...vals),hi=Math.max(...vals),pad=(hi-lo)*.06||1;return [lo-pad,hi+pad]}
+function current(s){return db.votes[$('g'+s).value+'/'+$('m'+s).value]}
+function pick(i){selected=i;render()}
+function render(){
+ const a=current('a'),b=current('b'),x=$('x').value,y=$('y').value,xx=extent(x),yy=extent(y);
+ const X=v=>60+(v-xx[0])/(xx[1]-xx[0])*408,Y=v=>202-(v-yy[0])/(yy[1]-yy[0])*180;
+ const plots=$('plots');plots.replaceChildren();
+ for(const s of ['a','b'])for(const dom of ['real','sim']){
+   const vals=s==='a'?a:b, card=document.createElement('section');card.className='panel';
+   const h=document.createElement('h3');h.textContent=s.toUpperCase()+' · '+dom.toUpperCase()+'　'+db.model_labels[$('m'+s).value]+' / '+db.group_labels[$('g'+s).value];card.append(h);
+   const svg=el('svg',{viewBox:'0 0 495 256',role:'img','aria-label':h.textContent}), n=4;
+   for(let j=0;j<=n;j++){const fx=xx[0]+j/n*(xx[1]-xx[0]),fy=yy[0]+j/n*(yy[1]-yy[0]);
+     svg.append(el('line',{x1:X(fx),x2:X(fx),y1:22,y2:202,stroke:'#e1e7e7'}),el('text',{x:X(fx),y:219,'text-anchor':'middle','font-size':10},Number(fx.toPrecision(3))));
+     svg.append(el('line',{x1:60,x2:468,y1:Y(fy),y2:Y(fy),stroke:'#e1e7e7'}),el('text',{x:54,y:Y(fy)+3,'text-anchor':'end','font-size':10},Number(fy.toPrecision(3))))}
+   svg.append(el('text',{x:262,y:243,'text-anchor':'middle','font-size':12},db.axes[x]),el('text',{transform:'translate(13 112) rotate(-90)','text-anchor':'middle','font-size':11},db.axes[y]));
+   db.features.forEach((f,i)=>{if(f.source!==dom)return;const errors=f.label===0?20-vals[i]:vals[i];
+     const g=el('g',{class:'pick'});g.append(el('circle',{cx:X(f[x]),cy:Y(f[y]),r:4.6,fill:f.label?'#236889':'#d36a36',stroke:errors?'#172832':'white','stroke-width':errors?.3+errors/10:.6}));
+     if(i===selected)g.append(el('circle',{cx:X(f[x]),cy:Y(f[y]),r:8.4,fill:'none',stroke:'#5f3294','stroke-width':2}));
+     g.append(el('title',{},dom+' / '+f.file_name+' · 실제 '+(f.label?'성공':'실패')+' · 실패 판정 '+vals[i]+'/20'));g.onclick=()=>pick(i);svg.append(g)});
+   card.append(svg);plots.append(card)}
+ $('rows').replaceChildren();const filter=$('filter').value;
+ const ids=db.features.map((_,i)=>i).filter(i=>{const f=db.features[i];return filter==='all'||(!f.label&&(filter==='fail'||(filter==='miss'&&(a[i]<20||b[i]<20))||(filter==='diff'&&a[i]!==b[i])))});
+ ids.sort((i,j)=>Math.abs(b[j]-a[j])-Math.abs(b[i]-a[i])||i-j);
+ for(const i of ids){const f=db.features[i],tr=document.createElement('tr');if(i===selected)tr.className='selected';
+ for(const [k,v] of [f.source.toUpperCase(),f.file_name,f.label?'성공':'실패',a[i]+'/20',b[i]+'/20'].entries()){
+   const td=document.createElement('td');if(k>2)td.className='num';if(k===1){const link=document.createElement('button');link.textContent=v;link.onclick=()=>pick(i);td.append(link)}else td.textContent=v;tr.append(td)}$('rows').append(tr)}
+ $('selection').textContent=selected===null?'표는 A·B의 판정 횟수 차이가 큰 순서입니다.':db.features[selected].source.toUpperCase()+' / '+db.features[selected].file_name+'　실제 '+(db.features[selected].label?'성공':'실패')+'　A 실패 판정 '+a[selected]+'/20 · B 실패 판정 '+b[selected]+'/20';
+}
+document.querySelectorAll('select').forEach(s=>s.onchange=render);render();
+</script></html>

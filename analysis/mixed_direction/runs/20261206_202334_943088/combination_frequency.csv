@@ -1,0 +1,458 @@
+﻿group,model,combination,fold_count
+common27_top3,logreg-l2,delta_posture_sh_r + delta_posture_sh_y + delta_posture_wr_y,14
+common27_top3,logreg-l2,delta_posture_sh_r + delta_posture_sh_y + pre_posture_sh_r,6
+common27_top3,logreg-l2,delta_posture_sh_r + delta_posture_sh_y + delta_posture_wr_r,5
+common27_top3,logreg-l2,delta_posture_sh_r + delta_posture_sh_y + transport_speed_med,5
+common27_top3,logreg-l2,delta_posture_sh_r + delta_posture_wr_y + transport_speed_med,5
+common27_top3,logreg-l2,delta_posture_sh_r + delta_posture_sh_y + delta_posture_wr_p,3
+common27_top3,logreg-l2,delta_posture_sh_r + delta_posture_sh_y + track_err_pre,3
+common27_top3,logreg-l2,delta_posture_sh_r + delta_posture_sh_y + pre_speed_ratio,2
+common27_top3,logreg-l2,delta_posture_sh_r + delta_posture_sh_y + pre_wrist_range_wr_r,2
+common27_top3,logreg-l2,delta_posture_sh_r + delta_posture_sh_y + transport_grip_sd,2
+common27_top3,logreg-l2,delta_posture_sh_r + delta_posture_wr_r + pre_wrist_range_wr_p,2
+common27_top3,logreg-l2,delta_posture_sh_r + delta_posture_wr_y + pre_wrist_range_wr_y,2
+common27_top3,logreg-l2,delta_posture_sh_r + delta_posture_wr_y + transport_grip_sd,2
+common27_top3,logreg-l2,delta_posture_sh_r + pre_posture_sh_r + pre_posture_wr_r,2
+common27_top3,logreg-l2,delta_posture_sh_r + pre_speed_ratio + transport_speed_med,2
+common27_top3,logreg-l2,delta_posture_sh_r + transport_grip_sd + transport_speed_med,2
+common27_top3,logreg-l2,delta_posture_sh_y + post_reclose_max + transport_speed_med,2
+common27_top3,logreg-l2,carry_duration_s + delta_posture_sh_r + delta_posture_wr_y,1
+common27_top3,logreg-l2,carry_duration_s + delta_posture_sh_r + track_err_transport,1
+common27_top3,logreg-l2,carry_duration_s + delta_posture_sh_r + transport_speed_med,1
+common27_top3,logreg-l2,carry_duration_s + delta_posture_wr_p + delta_posture_wr_r,1
+common27_top3,logreg-l2,delta_posture_el_p + pre_wrist_range_wr_y + transport_grip_sd,1
+common27_top3,logreg-l2,delta_posture_sh_p + delta_posture_wr_r + transport_grip_sd,1
+common27_top3,logreg-l2,delta_posture_sh_p + delta_posture_wr_r + transport_speed_med,1
+common27_top3,logreg-l2,delta_posture_sh_p + pre_posture_sh_y + pre_wrist_range_wr_y,1
+common27_top3,logreg-l2,delta_posture_sh_r + delta_posture_sh_y + post_disp,1
+common27_top3,logreg-l2,delta_posture_sh_r + delta_posture_sh_y + post_reclose_max,1
+common27_top3,logreg-l2,delta_posture_sh_r + delta_posture_sh_y + pre_posture_sh_y,1
+common27_top3,logreg-l2,delta_posture_sh_r + delta_posture_sh_y + pre_posture_wr_y,1
+common27_top3,logreg-l2,delta_posture_sh_r + delta_posture_sh_y + pre_wrist_range_wr_p,1
+common27_top3,logreg-l2,delta_posture_sh_r + delta_posture_sh_y + track_err_transport,1
+common27_top3,logreg-l2,delta_posture_sh_r + delta_posture_wr_p + transport_speed_med,1
+common27_top3,logreg-l2,delta_posture_sh_r + delta_posture_wr_y + track_err_pre,1
+common27_top3,logreg-l2,delta_posture_sh_r + post_disp + transport_speed_med,1
+common27_top3,logreg-l2,delta_posture_sh_r + post_reclose_max + transport_speed_med,1
+common27_top3,logreg-l2,delta_posture_sh_r + post_speed_ratio + track_err_pre,1
+common27_top3,logreg-l2,delta_posture_sh_r + pre_posture_sh_p + pre_speed_ratio,1
+common27_top3,logreg-l2,delta_posture_sh_r + pre_wrist_range_wr_p + transport_speed_med,1
+common27_top3,logreg-l2,delta_posture_sh_r + pre_wrist_range_wr_r + transport_grip_sd,1
+common27_top3,logreg-l2,delta_posture_sh_r + pre_wrist_range_wr_y + transport_grip_sd,1
+common27_top3,logreg-l2,delta_posture_sh_y + delta_posture_wr_r + delta_posture_wr_y,1
+common27_top3,logreg-l2,delta_posture_sh_y + delta_posture_wr_r + transport_speed_med,1
+common27_top3,logreg-l2,delta_posture_sh_y + delta_posture_wr_y + post_reclose_max,1
+common27_top3,logreg-l2,delta_posture_sh_y + delta_posture_wr_y + pre_posture_sh_y,1
+common27_top3,logreg-l2,delta_posture_sh_y + delta_posture_wr_y + transport_grip_sd,1
+common27_top3,logreg-l2,delta_posture_sh_y + pre_posture_sh_r + pre_speed_ratio,1
+common27_top3,logreg-l2,delta_posture_sh_y + track_err_transport + transport_speed_med,1
+common27_top3,logreg-l2,delta_posture_sh_y + transport_grip_sd + transport_speed_med,1
+common27_top3,logreg-l2,delta_posture_wr_p + transport_jerk_rms + transport_speed_med,1
+common27_top3,logreg-l2,delta_posture_wr_r + delta_posture_wr_y + transport_grip_sd,1
+common27_top3,logreg-l2,delta_posture_wr_r + delta_posture_wr_y + transport_speed_med,1
+common27_top3,logreg-l2,delta_posture_wr_r + pre_wrist_range_wr_p + transport_speed_med,1
+common27_top3,logreg-l2,post_disp + track_err_transport + transport_speed_med,1
+common27_top3,logreg-l2,pre_posture_sh_r + pre_wrist_range_wr_r + transport_grip_sd,1
+common27_top3,logreg-l2,pre_speed_ratio + transport_grip_sd + transport_speed_med,1
+common27_top3,logreg-l2,track_err_pre + track_err_transport + transport_speed_med,1
+common27_top3,tree,delta_posture_sh_r + delta_posture_sh_y + delta_posture_wr_p,4
+common27_top3,tree,delta_posture_sh_r + pre_posture_sh_p + track_err_transport,4
+common27_top3,tree,delta_posture_sh_p + delta_posture_sh_r + pre_posture_sh_p,3
+common27_top3,tree,delta_posture_sh_r + delta_posture_sh_y + pre_posture_sh_p,3
+common27_top3,tree,delta_posture_sh_r + delta_posture_sh_y + pre_posture_wr_p,3
+common27_top3,tree,delta_posture_sh_r + delta_posture_sh_y + pre_wrist_range_wr_p,3
+common27_top3,tree,delta_posture_sh_r + delta_posture_sh_y + transport_speed_med,3
+common27_top3,tree,delta_posture_sh_r + pre_posture_sh_p + pre_wrist_range_wr_y,3
+common27_top3,tree,delta_posture_sh_r + pre_wrist_range_wr_y + track_err_transport,3
+common27_top3,tree,delta_posture_sh_y + pre_posture_sh_p + transport_speed_med,3
+common27_top3,tree,carry_duration_s + delta_posture_sh_r + transport_speed_med,2
+common27_top3,tree,delta_posture_sh_p + pre_posture_sh_p + pre_wrist_range_wr_y,2
+common27_top3,tree,delta_posture_sh_r + delta_posture_sh_y + post_speed_ratio,2
+common27_top3,tree,delta_posture_sh_r + delta_posture_sh_y + pre_posture_sh_r,2
+common27_top3,tree,delta_posture_sh_r + delta_posture_sh_y + pre_speed_ratio,2
+common27_top3,tree,delta_posture_sh_r + delta_posture_sh_y + track_err_pre,2
+common27_top3,tree,delta_posture_sh_r + post_speed_ratio + transport_speed_med,2
+common27_top3,tree,delta_posture_sh_r + pre_wrist_range_wr_p + track_err_transport,2
+common27_top3,tree,delta_posture_sh_y + post_speed_ratio + pre_wrist_range_wr_p,2
+common27_top3,tree,pre_wrist_range_wr_y + track_err_transport + transport_speed_med,2
+common27_top3,tree,carry_duration_s + delta_posture_sh_r + delta_posture_sh_y,1
+common27_top3,tree,carry_duration_s + delta_posture_sh_y + pre_posture_sh_p,1
+common27_top3,tree,carry_duration_s + pre_posture_wr_y + track_err_transport,1
+common27_top3,tree,delta_posture_el_p + delta_posture_sh_y + pre_posture_wr_y,1
+common27_top3,tree,delta_posture_el_p + delta_posture_sh_y + track_err_transport,1
+common27_top3,tree,delta_posture_sh_p + delta_posture_sh_r + delta_posture_sh_y,1
+common27_top3,tree,delta_posture_sh_p + delta_posture_sh_y + pre_posture_sh_p,1
+common27_top3,tree,delta_posture_sh_p + post_speed_ratio + pre_posture_sh_p,1
+common27_top3,tree,delta_posture_sh_p + pre_posture_sh_p + track_err_transport,1
+common27_top3,tree,delta_posture_sh_r + delta_posture_sh_y + pre_wrist_range_wr_y,1
+common27_top3,tree,delta_posture_sh_r + delta_posture_sh_y + track_err_transport,1
+common27_top3,tree,delta_posture_sh_r + delta_posture_sh_y + transport_grip_sd,1
+common27_top3,tree,delta_posture_sh_r + delta_posture_wr_p + delta_posture_wr_r,1
+common27_top3,tree,delta_posture_sh_r + delta_posture_wr_p + post_speed_ratio,1
+common27_top3,tree,delta_posture_sh_r + delta_posture_wr_p + pre_posture_sh_p,1
+common27_top3,tree,delta_posture_sh_r + post_disp + post_speed_ratio,1
+common27_top3,tree,delta_posture_sh_r + post_disp + track_err_transport,1
+common27_top3,tree,delta_posture_sh_r + post_disp + transport_speed_med,1
+common27_top3,tree,delta_posture_sh_r + post_speed_ratio + pre_posture_sh_p,1
+common27_top3,tree,delta_posture_sh_r + pre_posture_sh_p + pre_wrist_range_wr_r,1
+common27_top3,tree,delta_posture_sh_r + pre_posture_sh_p + track_err_pre,1
+common27_top3,tree,delta_posture_sh_r + pre_posture_sh_p + transport_speed_med,1
+common27_top3,tree,delta_posture_sh_r + pre_speed_ratio + pre_wrist_range_wr_r,1
+common27_top3,tree,delta_posture_sh_r + pre_speed_ratio + transport_speed_med,1
+common27_top3,tree,delta_posture_sh_r + pre_wrist_range_wr_p + transport_speed_med,1
+common27_top3,tree,delta_posture_sh_r + pre_wrist_range_wr_r + transport_speed_med,1
+common27_top3,tree,delta_posture_sh_r + track_err_transport + transport_speed_med,1
+common27_top3,tree,delta_posture_sh_y + delta_posture_wr_p + track_err_transport,1
+common27_top3,tree,delta_posture_sh_y + delta_posture_wr_y + transport_speed_med,1
+common27_top3,tree,delta_posture_sh_y + post_disp + post_speed_ratio,1
+common27_top3,tree,delta_posture_sh_y + post_disp + pre_posture_sh_p,1
+common27_top3,tree,delta_posture_sh_y + post_speed_ratio + pre_posture_sh_p,1
+common27_top3,tree,delta_posture_sh_y + post_speed_ratio + pre_posture_sh_y,1
+common27_top3,tree,delta_posture_sh_y + pre_posture_sh_r + pre_wrist_range_wr_r,1
+common27_top3,tree,delta_posture_sh_y + pre_posture_sh_r + transport_grip_sd,1
+common27_top3,tree,delta_posture_sh_y + pre_posture_sh_y + transport_speed_med,1
+common27_top3,tree,delta_posture_sh_y + pre_speed_ratio + pre_wrist_range_wr_r,1
+common27_top3,tree,delta_posture_sh_y + pre_wrist_range_wr_y + transport_speed_med,1
+common27_top3,tree,delta_posture_sh_y + track_err_pre + transport_speed_med,1
+common27_top3,tree,delta_posture_sh_y + track_err_transport + transport_speed_med,1
+common27_top3,tree,delta_posture_wr_r + delta_posture_wr_y + pre_wrist_range_wr_y,1
+common27_top3,tree,delta_posture_wr_y + pre_wrist_range_wr_p + transport_speed_med,1
+common27_top3,tree,delta_posture_wr_y + transport_jerk_rms + transport_speed_med,1
+common27_top3,tree,post_reclose_max + pre_posture_sh_p + pre_wrist_range_wr_p,1
+common27_top3,tree,post_speed_ratio + pre_posture_sh_p + track_err_pre,1
+common27_top3,tree,post_speed_ratio + pre_wrist_range_wr_r + track_err_transport,1
+common27_top3,tree,pre_posture_sh_r + pre_wrist_range_wr_p + transport_speed_med,1
+common27_top3,tree,pre_wrist_range_wr_p + track_err_transport + transport_speed_med,1
+fixed13_top2,logreg-l2,delta_posture_sh_r + delta_posture_sh_y,14
+fixed13_top2,logreg-l2,delta_posture_sh_r + transport_grip_sd,12
+fixed13_top2,logreg-l2,delta_posture_sh_r + delta_posture_wr_y,9
+fixed13_top2,logreg-l2,delta_posture_sh_r + transport_speed_med,7
+fixed13_top2,logreg-l2,delta_posture_sh_r + delta_posture_wr_r,6
+fixed13_top2,logreg-l2,delta_posture_sh_y + delta_posture_wr_y,5
+fixed13_top2,logreg-l2,delta_posture_sh_y + transport_speed_med,4
+fixed13_top2,logreg-l2,delta_posture_sh_r + pre_speed_ratio,3
+fixed13_top2,logreg-l2,delta_posture_sh_y + delta_posture_wr_r,3
+fixed13_top2,logreg-l2,delta_posture_sh_y + track_err_transport,3
+fixed13_top2,logreg-l2,delta_posture_sh_y + transport_grip_sd,3
+fixed13_top2,logreg-l2,delta_posture_wr_r + transport_speed_med,3
+fixed13_top2,logreg-l2,delta_posture_wr_y + transport_grip_sd,3
+fixed13_top2,logreg-l2,delta_posture_wr_y + transport_speed_med,3
+fixed13_top2,logreg-l2,delta_posture_sh_r + pre_posture_sh_r,2
+fixed13_top2,logreg-l2,pre_speed_ratio + transport_speed_med,2
+fixed13_top2,logreg-l2,transport_grip_sd + transport_speed_med,2
+fixed13_top2,logreg-l2,delta_posture_sh_r + track_err_transport,1
+fixed13_top2,logreg-l2,delta_posture_sh_r + transport_jerk_rms,1
+fixed13_top2,logreg-l2,delta_posture_sh_y + pre_posture_sh_r,1
+fixed13_top2,logreg-l2,delta_posture_sh_y + pre_posture_wr_y,1
+fixed13_top2,logreg-l2,delta_posture_sh_y + pre_speed_ratio,1
+fixed13_top2,logreg-l2,delta_posture_wr_r + pre_posture_el_p,1
+fixed13_top2,logreg-l2,delta_posture_wr_r + transport_grip_sd,1
+fixed13_top2,logreg-l2,delta_posture_wr_y + pre_posture_wr_r,1
+fixed13_top2,logreg-l2,pre_posture_el_p + transport_grip_sd,1
+fixed13_top2,logreg-l2,pre_posture_el_p + transport_speed_med,1
+fixed13_top2,logreg-l2,pre_posture_sh_r + transport_grip_sd,1
+fixed13_top2,logreg-l2,pre_posture_sh_r + transport_speed_med,1
+fixed13_top2,logreg-l2,pre_posture_wr_r + pre_posture_wr_y,1
+fixed13_top2,logreg-l2,pre_posture_wr_y + transport_speed_med,1
+fixed13_top2,logreg-l2,track_err_transport + transport_grip_sd,1
+fixed13_top2,logreg-l2,track_err_transport + transport_speed_med,1
+fixed13_top2,tree,delta_posture_sh_r + delta_posture_sh_y,29
+fixed13_top2,tree,delta_posture_sh_r + transport_speed_med,12
+fixed13_top2,tree,delta_posture_sh_r + pre_posture_sh_r,10
+fixed13_top2,tree,delta_posture_sh_y + transport_speed_med,9
+fixed13_top2,tree,delta_posture_sh_r + track_err_transport,7
+fixed13_top2,tree,delta_posture_sh_y + pre_speed_ratio,6
+fixed13_top2,tree,delta_posture_sh_r + pre_posture_el_p,3
+fixed13_top2,tree,delta_posture_sh_y + pre_posture_sh_r,3
+fixed13_top2,tree,delta_posture_sh_y + pre_posture_wr_y,3
+fixed13_top2,tree,delta_posture_sh_y + track_err_transport,3
+fixed13_top2,tree,delta_posture_sh_r + delta_posture_wr_r,2
+fixed13_top2,tree,pre_speed_ratio + transport_speed_med,2
+fixed13_top2,tree,delta_posture_sh_r + delta_posture_wr_y,1
+fixed13_top2,tree,delta_posture_sh_r + pre_speed_ratio,1
+fixed13_top2,tree,delta_posture_sh_y + delta_posture_wr_r,1
+fixed13_top2,tree,delta_posture_sh_y + pre_posture_el_p,1
+fixed13_top2,tree,delta_posture_sh_y + transport_grip_sd,1
+fixed13_top2,tree,delta_posture_wr_y + transport_speed_med,1
+fixed13_top2,tree,pre_posture_sh_r + transport_grip_sd,1
+fixed13_top2,tree,pre_posture_sh_r + transport_jerk_rms,1
+fixed13_top2,tree,pre_posture_sh_r + transport_speed_med,1
+fixed13_top2,tree,pre_posture_wr_y + transport_speed_med,1
+fixed13_top2,tree,pre_speed_ratio + track_err_transport,1
+fixed13_top3,logreg-l2,delta_posture_sh_r + delta_posture_sh_y + transport_grip_sd,8
+fixed13_top3,logreg-l2,delta_posture_sh_r + delta_posture_sh_y + delta_posture_wr_y,7
+fixed13_top3,logreg-l2,delta_posture_sh_r + delta_posture_sh_y + delta_posture_wr_r,6
+fixed13_top3,logreg-l2,delta_posture_sh_r + delta_posture_sh_y + transport_speed_med,5
+fixed13_top3,logreg-l2,delta_posture_sh_r + delta_posture_sh_y + pre_speed_ratio,3
+fixed13_top3,logreg-l2,delta_posture_sh_r + delta_posture_wr_r + transport_grip_sd,3
+fixed13_top3,logreg-l2,delta_posture_sh_r + delta_posture_wr_y + transport_grip_sd,3
+fixed13_top3,logreg-l2,delta_posture_sh_r + delta_posture_wr_y + transport_speed_med,3
+fixed13_top3,logreg-l2,delta_posture_sh_r + pre_speed_ratio + transport_speed_med,3
+fixed13_top3,logreg-l2,delta_posture_sh_r + transport_grip_sd + transport_speed_med,3
+fixed13_top3,logreg-l2,delta_posture_wr_y + transport_grip_sd + transport_speed_med,3
+fixed13_top3,logreg-l2,delta_posture_sh_r + delta_posture_wr_r + pre_speed_ratio,2
+fixed13_top3,logreg-l2,delta_posture_sh_r + delta_posture_wr_r + transport_speed_med,2
+fixed13_top3,logreg-l2,delta_posture_sh_r + pre_posture_el_p + transport_grip_sd,2
+fixed13_top3,logreg-l2,delta_posture_sh_r + pre_posture_sh_r + transport_speed_med,2
+fixed13_top3,logreg-l2,delta_posture_sh_r + track_err_transport + transport_grip_sd,2
+fixed13_top3,logreg-l2,delta_posture_sh_y + delta_posture_wr_r + delta_posture_wr_y,2
+fixed13_top3,logreg-l2,delta_posture_sh_y + delta_posture_wr_r + pre_posture_el_p,2
+fixed13_top3,logreg-l2,delta_posture_sh_y + delta_posture_wr_y + transport_grip_sd,2
+fixed13_top3,logreg-l2,delta_posture_sh_y + pre_posture_sh_r + transport_speed_med,2
+fixed13_top3,logreg-l2,delta_posture_sh_y + transport_grip_sd + transport_speed_med,2
+fixed13_top3,logreg-l2,pre_posture_el_p + transport_grip_sd + transport_speed_med,2
+fixed13_top3,logreg-l2,delta_posture_sh_r + delta_posture_sh_y + pre_posture_sh_r,1
+fixed13_top3,logreg-l2,delta_posture_sh_r + delta_posture_sh_y + track_err_transport,1
+fixed13_top3,logreg-l2,delta_posture_sh_r + delta_posture_wr_r + delta_posture_wr_y,1
+fixed13_top3,logreg-l2,delta_posture_sh_r + delta_posture_wr_y + pre_posture_sh_r,1
+fixed13_top3,logreg-l2,delta_posture_sh_r + delta_posture_wr_y + pre_posture_wr_r,1
+fixed13_top3,logreg-l2,delta_posture_sh_r + delta_posture_wr_y + track_err_transport,1
+fixed13_top3,logreg-l2,delta_posture_sh_r + pre_posture_sh_r + transport_grip_sd,1
+fixed13_top3,logreg-l2,delta_posture_sh_r + track_err_transport + transport_speed_med,1
+fixed13_top3,logreg-l2,delta_posture_sh_r + transport_jerk_rms + transport_speed_med,1
+fixed13_top3,logreg-l2,delta_posture_sh_y + delta_posture_wr_r + track_err_transport,1
+fixed13_top3,logreg-l2,delta_posture_sh_y + delta_posture_wr_r + transport_speed_med,1
+fixed13_top3,logreg-l2,delta_posture_sh_y + delta_posture_wr_y + pre_posture_el_p,1
+fixed13_top3,logreg-l2,delta_posture_sh_y + delta_posture_wr_y + pre_speed_ratio,1
+fixed13_top3,logreg-l2,delta_posture_sh_y + delta_posture_wr_y + track_err_transport,1
+fixed13_top3,logreg-l2,delta_posture_sh_y + delta_posture_wr_y + transport_speed_med,1
+fixed13_top3,logreg-l2,delta_posture_sh_y + pre_posture_el_p + pre_posture_wr_y,1
+fixed13_top3,logreg-l2,delta_posture_sh_y + track_err_transport + transport_grip_sd,1
+fixed13_top3,logreg-l2,delta_posture_sh_y + track_err_transport + transport_speed_med,1
+fixed13_top3,logreg-l2,delta_posture_wr_r + delta_posture_wr_y + pre_posture_el_p,1
+fixed13_top3,logreg-l2,delta_posture_wr_r + delta_posture_wr_y + transport_speed_med,1
+fixed13_top3,logreg-l2,delta_posture_wr_r + track_err_transport + transport_speed_med,1
+fixed13_top3,logreg-l2,delta_posture_wr_r + transport_grip_sd + transport_speed_med,1
+fixed13_top3,logreg-l2,delta_posture_wr_y + pre_speed_ratio + transport_grip_sd,1
+fixed13_top3,logreg-l2,delta_posture_wr_y + track_err_transport + transport_speed_med,1
+fixed13_top3,logreg-l2,pre_posture_el_p + pre_posture_sh_r + transport_grip_sd,1
+fixed13_top3,logreg-l2,pre_posture_el_p + pre_speed_ratio + transport_speed_med,1
+fixed13_top3,logreg-l2,pre_posture_sh_r + transport_grip_sd + transport_speed_med,1
+fixed13_top3,logreg-l2,pre_posture_wr_r + pre_posture_wr_y + transport_jerk_rms,1
+fixed13_top3,logreg-l2,pre_posture_wr_y + track_err_transport + transport_grip_sd,1
+fixed13_top3,logreg-l2,pre_posture_wr_y + transport_grip_sd + transport_speed_med,1
+fixed13_top3,logreg-l2,pre_speed_ratio + transport_grip_sd + transport_speed_med,1
+fixed13_top3,tree,delta_posture_sh_r + delta_posture_sh_y + pre_posture_sh_r,14
+fixed13_top3,tree,delta_posture_sh_r + delta_posture_sh_y + track_err_transport,10
+fixed13_top3,tree,delta_posture_sh_r + delta_posture_sh_y + transport_speed_med,9
+fixed13_top3,tree,delta_posture_sh_y + pre_posture_sh_r + transport_speed_med,6
+fixed13_top3,tree,delta_posture_sh_r + pre_posture_el_p + pre_posture_sh_r,5
+fixed13_top3,tree,delta_posture_sh_r + track_err_transport + transport_speed_med,5
+fixed13_top3,tree,delta_posture_sh_r + delta_posture_sh_y + pre_posture_el_p,4
+fixed13_top3,tree,delta_posture_sh_r + delta_posture_sh_y + transport_grip_sd,4
+fixed13_top3,tree,delta_posture_sh_r + pre_posture_sh_r + transport_speed_med,4
+fixed13_top3,tree,delta_posture_sh_y + pre_posture_sh_r + pre_speed_ratio,4
+fixed13_top3,tree,delta_posture_sh_y + pre_posture_el_p + pre_posture_sh_r,3
+fixed13_top3,tree,delta_posture_sh_r + delta_posture_sh_y + pre_posture_wr_y,2
+fixed13_top3,tree,delta_posture_sh_r + delta_posture_sh_y + pre_speed_ratio,2
+fixed13_top3,tree,delta_posture_sh_r + pre_posture_sh_r + track_err_transport,2
+fixed13_top3,tree,delta_posture_sh_r + pre_speed_ratio + track_err_transport,2
+fixed13_top3,tree,delta_posture_sh_y + pre_speed_ratio + transport_speed_med,2
+fixed13_top3,tree,delta_posture_sh_r + delta_posture_sh_y + delta_posture_wr_r,1
+fixed13_top3,tree,delta_posture_sh_r + delta_posture_sh_y + delta_posture_wr_y,1
+fixed13_top3,tree,delta_posture_sh_r + delta_posture_wr_r + delta_posture_wr_y,1
+fixed13_top3,tree,delta_posture_sh_r + delta_posture_wr_r + track_err_transport,1
+fixed13_top3,tree,delta_posture_sh_r + delta_posture_wr_y + pre_posture_sh_r,1
+fixed13_top3,tree,delta_posture_sh_r + pre_posture_el_p + pre_posture_wr_y,1
+fixed13_top3,tree,delta_posture_sh_r + pre_posture_el_p + transport_grip_sd,1
+fixed13_top3,tree,delta_posture_sh_r + pre_posture_sh_r + pre_speed_ratio,1
+fixed13_top3,tree,delta_posture_sh_r + pre_posture_wr_y + transport_speed_med,1
+fixed13_top3,tree,delta_posture_sh_r + pre_speed_ratio + transport_speed_med,1
+fixed13_top3,tree,delta_posture_sh_y + delta_posture_wr_r + pre_posture_sh_r,1
+fixed13_top3,tree,delta_posture_sh_y + delta_posture_wr_y + transport_speed_med,1
+fixed13_top3,tree,delta_posture_sh_y + pre_posture_el_p + pre_posture_wr_y,1
+fixed13_top3,tree,delta_posture_sh_y + pre_posture_sh_r + pre_posture_wr_y,1
+fixed13_top3,tree,delta_posture_sh_y + pre_posture_sh_r + track_err_transport,1
+fixed13_top3,tree,delta_posture_sh_y + pre_posture_wr_r + transport_speed_med,1
+fixed13_top3,tree,delta_posture_sh_y + pre_posture_wr_y + transport_speed_med,1
+fixed13_top3,tree,delta_posture_sh_y + pre_speed_ratio + track_err_transport,1
+fixed13_top3,tree,delta_posture_sh_y + track_err_transport + transport_speed_med,1
+fixed13_top3,tree,pre_posture_el_p + pre_posture_sh_r + transport_grip_sd,1
+fixed13_top3,tree,pre_posture_el_p + pre_posture_sh_r + transport_jerk_rms,1
+fixed13_top3,tree,pre_posture_sh_r + pre_speed_ratio + transport_speed_med,1
+train_direction,logreg-l2,delta_posture_sh_p + delta_posture_sh_r + delta_posture_sh_y + delta_posture_wr_r + delta_posture_wr_y + post_speed_ratio + pre_posture_el_p + pre_posture_wr_y + pre_speed_ratio + track_err_transport + transport_grip_sd + transport_jerk_rms + transport_speed_med,3
+train_direction,logreg-l2,delta_posture_sh_p + delta_posture_sh_r + delta_posture_sh_y + delta_posture_wr_r + delta_posture_wr_y + pre_posture_el_p + pre_posture_wr_r + pre_posture_wr_y + track_err_transport + transport_grip_sd + transport_jerk_rms + transport_speed_med,3
+train_direction,logreg-l2,delta_posture_sh_p + delta_posture_sh_r + delta_posture_sh_y + delta_posture_wr_r + delta_posture_wr_y + post_speed_ratio + pre_posture_el_p + pre_posture_sh_r + pre_posture_wr_r + pre_posture_wr_y + pre_speed_ratio + track_err_transport + transport_grip_sd + transport_jerk_rms + transport_speed_med,2
+train_direction,logreg-l2,delta_posture_sh_p + delta_posture_sh_r + delta_posture_sh_y + delta_posture_wr_r + delta_posture_wr_y + post_speed_ratio + pre_posture_el_p + pre_posture_sh_r + pre_posture_wr_y + pre_speed_ratio + track_err_transport + transport_grip_sd + transport_jerk_rms + transport_speed_med,2
+train_direction,logreg-l2,delta_posture_sh_p + delta_posture_sh_r + delta_posture_sh_y + delta_posture_wr_r + delta_posture_wr_y + post_speed_ratio + pre_posture_el_p + pre_posture_wr_r + pre_posture_wr_y + pre_speed_ratio + track_err_transport + transport_grip_sd + transport_jerk_rms + transport_speed_med,2
+train_direction,logreg-l2,delta_posture_el_p + delta_posture_sh_r + delta_posture_sh_y + delta_posture_wr_r + delta_posture_wr_y + post_reclose_max + pre_posture_el_p + pre_posture_sh_r + pre_posture_wr_r + pre_posture_wr_y + pre_speed_ratio + transport_speed_med,1
+train_direction,logreg-l2,delta_posture_el_p + delta_posture_sh_r + delta_posture_sh_y + delta_posture_wr_r + delta_posture_wr_y + post_reclose_max + pre_posture_el_p + pre_posture_wr_r + pre_posture_wr_y + pre_speed_ratio + track_err_transport + transport_grip_sd + transport_speed_med,1
+train_direction,logreg-l2,delta_posture_el_p + delta_posture_sh_r + delta_posture_sh_y + delta_posture_wr_y + pre_posture_el_p + pre_posture_sh_r + pre_posture_wr_y + pre_speed_ratio + transport_grip_sd,1
+train_direction,logreg-l2,delta_posture_sh_p + delta_posture_sh_r + delta_posture_sh_y + delta_posture_wr_p + delta_posture_wr_r + delta_posture_wr_y + post_speed_ratio + pre_posture_el_p + pre_posture_wr_y + pre_speed_ratio + track_err_transport + transport_grip_sd + transport_jerk_rms + transport_speed_med,1
+train_direction,logreg-l2,delta_posture_sh_p + delta_posture_sh_r + delta_posture_sh_y + delta_posture_wr_p + delta_posture_wr_r + delta_posture_wr_y + pre_posture_wr_y + pre_speed_ratio + track_err_transport + transport_grip_sd + transport_jerk_rms + transport_speed_med,1
+train_direction,logreg-l2,delta_posture_sh_p + delta_posture_sh_r + delta_posture_sh_y + delta_posture_wr_r + delta_posture_wr_y + post_reclose_max + post_speed_ratio + pre_posture_el_p + pre_posture_sh_r + pre_posture_wr_r + pre_posture_wr_y + pre_speed_ratio + track_err_transport + transport_grip_sd + transport_jerk_rms + transport_speed_med,1
+train_direction,logreg-l2,delta_posture_sh_p + delta_posture_sh_r + delta_posture_sh_y + delta_posture_wr_r + delta_posture_wr_y + post_reclose_max + post_speed_ratio + pre_posture_el_p + pre_posture_wr_r + pre_posture_wr_y + pre_speed_ratio + track_err_transport + transport_grip_sd + transport_speed_med,1
+train_direction,logreg-l2,delta_posture_sh_p + delta_posture_sh_r + delta_posture_sh_y + delta_posture_wr_r + delta_posture_wr_y + post_reclose_max + post_speed_ratio + pre_posture_sh_p + pre_posture_sh_r + pre_posture_wr_y + pre_speed_ratio + track_err_transport + transport_grip_sd + transport_jerk_rms + transport_speed_med,1
+train_direction,logreg-l2,delta_posture_sh_p + delta_posture_sh_r + delta_posture_sh_y + delta_posture_wr_r + delta_posture_wr_y + post_reclose_max + pre_posture_el_p + pre_posture_sh_p + pre_posture_wr_r + pre_posture_wr_y + pre_speed_ratio + pre_wrist_range_wr_y + track_err_transport + transport_grip_sd + transport_speed_med,1
+train_direction,logreg-l2,delta_posture_sh_p + delta_posture_sh_r + delta_posture_sh_y + delta_posture_wr_r + delta_posture_wr_y + post_reclose_max + pre_posture_el_p + pre_posture_sh_r + pre_posture_sh_y + pre_posture_wr_r + pre_posture_wr_y + track_err_transport + transport_grip_sd + transport_jerk_rms + transport_speed_med,1
+train_direction,logreg-l2,delta_posture_sh_p + delta_posture_sh_r + delta_posture_sh_y + delta_posture_wr_r + delta_posture_wr_y + post_reclose_max + pre_posture_el_p + pre_posture_sh_r + pre_posture_wr_r + pre_posture_wr_y + pre_wrist_range_wr_y + track_err_transport + transport_grip_sd + transport_speed_med,1
+train_direction,logreg-l2,delta_posture_sh_p + delta_posture_sh_r + delta_posture_sh_y + delta_posture_wr_r + delta_posture_wr_y + post_reclose_max + pre_posture_el_p + pre_posture_sh_y + pre_posture_wr_r + pre_posture_wr_y + pre_speed_ratio + track_err_transport + transport_grip_sd + transport_speed_med,1
+train_direction,logreg-l2,delta_posture_sh_p + delta_posture_sh_r + delta_posture_sh_y + delta_posture_wr_r + delta_posture_wr_y + post_reclose_max + pre_posture_el_p + pre_posture_wr_r + pre_posture_wr_y + pre_wrist_range_wr_y + track_err_transport + transport_grip_sd + transport_jerk_rms + transport_speed_med,1
+train_direction,logreg-l2,delta_posture_sh_p + delta_posture_sh_r + delta_posture_sh_y + delta_posture_wr_r + delta_posture_wr_y + post_reclose_max + pre_posture_sh_r + pre_posture_wr_y + pre_speed_ratio + track_err_transport + transport_grip_sd + transport_jerk_rms + transport_speed_med,1
+train_direction,logreg-l2,delta_posture_sh_p + delta_posture_sh_r + delta_posture_sh_y + delta_posture_wr_r + delta_posture_wr_y + post_speed_ratio + pre_posture_el_p + pre_posture_sh_p + pre_posture_sh_r + pre_posture_wr_r + pre_posture_wr_y + pre_speed_ratio + track_err_transport + transport_grip_sd + transport_jerk_rms + transport_speed_med,1
+train_direction,logreg-l2,delta_posture_sh_p + delta_posture_sh_r + delta_posture_sh_y + delta_posture_wr_r + delta_posture_wr_y + post_speed_ratio + pre_posture_el_p + pre_posture_sh_y + pre_speed_ratio + pre_wrist_range_wr_y + track_err_transport + transport_grip_sd + transport_jerk_rms + transport_speed_med,1
+train_direction,logreg-l2,delta_posture_sh_p + delta_posture_sh_r + delta_posture_sh_y + delta_posture_wr_r + delta_posture_wr_y + post_speed_ratio + pre_posture_el_p + pre_posture_wr_p + pre_posture_wr_y + pre_speed_ratio + track_err_transport + transport_grip_sd + transport_jerk_rms + transport_speed_med,1
+train_direction,logreg-l2,delta_posture_sh_p + delta_posture_sh_r + delta_posture_sh_y + delta_posture_wr_r + delta_posture_wr_y + post_speed_ratio + pre_posture_el_p + pre_posture_wr_r + track_err_transport + transport_grip_sd + transport_jerk_rms + transport_speed_med,1
+train_direction,logreg-l2,delta_posture_sh_p + delta_posture_sh_r + delta_posture_sh_y + delta_posture_wr_r + delta_posture_wr_y + post_speed_ratio + pre_posture_el_p + pre_posture_wr_y + pre_speed_ratio + pre_wrist_range_wr_y + track_err_transport + transport_grip_sd + transport_jerk_rms + transport_speed_med,1
+train_direction,logreg-l2,delta_posture_sh_p + delta_posture_sh_r + delta_posture_sh_y + delta_posture_wr_r + delta_posture_wr_y + post_speed_ratio + pre_posture_el_p + pre_speed_ratio + pre_wrist_range_wr_r + track_err_transport + transport_grip_sd + transport_jerk_rms + transport_speed_med,1
+train_direction,logreg-l2,delta_posture_sh_p + delta_posture_sh_r + delta_posture_sh_y + delta_posture_wr_r + delta_posture_wr_y + pre_posture_el_p + pre_posture_sh_r + pre_posture_sh_y + pre_posture_wr_r + pre_posture_wr_y + pre_speed_ratio + track_err_transport + transport_grip_sd + transport_jerk_rms + transport_speed_med,1
+train_direction,logreg-l2,delta_posture_sh_p + delta_posture_sh_r + delta_posture_sh_y + delta_posture_wr_r + delta_posture_wr_y + pre_posture_el_p + pre_posture_sh_r + pre_posture_wr_r + pre_posture_wr_y + pre_speed_ratio + pre_wrist_range_wr_y + track_err_transport + transport_grip_sd + transport_jerk_rms + transport_speed_med,1
+train_direction,logreg-l2,delta_posture_sh_p + delta_posture_sh_r + delta_posture_sh_y + delta_posture_wr_r + delta_posture_wr_y + pre_posture_el_p + pre_posture_sh_r + pre_posture_wr_r + pre_posture_wr_y + pre_speed_ratio + track_err_transport + transport_grip_sd + transport_jerk_rms + transport_speed_med,1
+train_direction,logreg-l2,delta_posture_sh_p + delta_posture_sh_r + delta_posture_sh_y + delta_posture_wr_r + delta_posture_wr_y + pre_posture_el_p + pre_posture_sh_r + pre_posture_wr_y + pre_speed_ratio + track_err_transport + transport_grip_sd + transport_jerk_rms + transport_speed_med,1
+train_direction,logreg-l2,delta_posture_sh_p + delta_posture_sh_r + delta_posture_sh_y + delta_posture_wr_r + delta_posture_wr_y + pre_posture_el_p + pre_posture_wr_r + pre_posture_wr_y + pre_speed_ratio + pre_wrist_range_wr_r + track_err_transport + transport_grip_sd + transport_jerk_rms + transport_speed_med,1
+train_direction,logreg-l2,delta_posture_sh_p + delta_posture_sh_r + delta_posture_sh_y + delta_posture_wr_r + delta_posture_wr_y + pre_posture_el_p + pre_posture_wr_r + pre_posture_wr_y + pre_speed_ratio + pre_wrist_range_wr_y + track_err_transport + transport_grip_sd + transport_jerk_rms + transport_speed_med,1
+train_direction,logreg-l2,delta_posture_sh_p + delta_posture_sh_r + delta_posture_sh_y + delta_posture_wr_r + delta_posture_wr_y + pre_posture_el_p + pre_posture_wr_r + pre_posture_wr_y + pre_speed_ratio + track_err_transport + transport_grip_sd + transport_jerk_rms + transport_speed_med,1
+train_direction,logreg-l2,delta_posture_sh_p + delta_posture_sh_r + delta_posture_sh_y + delta_posture_wr_r + delta_posture_wr_y + pre_posture_el_p + pre_posture_wr_r + pre_posture_wr_y + pre_wrist_range_wr_y + track_err_transport + transport_grip_sd + transport_jerk_rms,1
+train_direction,logreg-l2,delta_posture_sh_p + delta_posture_sh_r + delta_posture_sh_y + delta_posture_wr_r + delta_posture_wr_y + pre_posture_el_p + pre_posture_wr_r + pre_posture_wr_y + pre_wrist_range_wr_y + track_err_transport + transport_grip_sd + transport_jerk_rms + transport_speed_med,1
+train_direction,logreg-l2,delta_posture_sh_p + delta_posture_sh_r + delta_posture_sh_y + delta_posture_wr_r + delta_posture_wr_y + pre_posture_sh_p + pre_posture_wr_p + pre_posture_wr_y + pre_wrist_range_wr_y + track_err_transport + transport_grip_sd + transport_jerk_rms + transport_speed_med,1
+train_direction,logreg-l2,delta_posture_sh_p + delta_posture_sh_r + delta_posture_sh_y + delta_posture_wr_r + delta_posture_wr_y + pre_posture_sh_r + pre_posture_sh_y + pre_posture_wr_r + pre_posture_wr_y + track_err_transport + transport_grip_sd + transport_jerk_rms + transport_speed_med,1
+train_direction,logreg-l2,delta_posture_sh_p + delta_posture_sh_r + delta_posture_sh_y + delta_posture_wr_r + delta_posture_wr_y + pre_posture_sh_r + pre_posture_wr_r + pre_posture_wr_y + pre_speed_ratio + track_err_transport + transport_grip_sd + transport_jerk_rms + transport_speed_med,1
+train_direction,logreg-l2,delta_posture_sh_p + delta_posture_sh_r + delta_posture_sh_y + delta_posture_wr_r + delta_posture_wr_y + pre_posture_wr_r + pre_posture_wr_y + pre_speed_ratio + track_err_transport + transport_grip_sd + transport_jerk_rms + transport_speed_med,1
+train_direction,logreg-l2,delta_posture_sh_p + delta_posture_sh_r + delta_posture_sh_y + delta_posture_wr_r + delta_posture_wr_y + pre_posture_wr_r + pre_posture_wr_y + pre_wrist_range_wr_p + track_err_transport + transport_grip_sd + transport_jerk_rms + transport_speed_med,1
+train_direction,logreg-l2,delta_posture_sh_p + delta_posture_sh_r + delta_posture_sh_y + delta_posture_wr_r + delta_posture_wr_y + pre_posture_wr_r + pre_posture_wr_y + track_err_transport + transport_grip_sd + transport_jerk_rms + transport_speed_med,1
+train_direction,logreg-l2,delta_posture_sh_p + delta_posture_sh_r + delta_posture_sh_y + delta_posture_wr_r + delta_posture_wr_y + pre_posture_wr_r + pre_posture_wr_y + transport_grip_sd,1
+train_direction,logreg-l2,delta_posture_sh_p + delta_posture_sh_r + delta_posture_sh_y + delta_posture_wr_r + delta_posture_wr_y + pre_posture_wr_y + pre_speed_ratio + pre_wrist_range_wr_y + track_err_transport + transport_grip_sd + transport_jerk_rms,1
+train_direction,logreg-l2,delta_posture_sh_p + delta_posture_sh_r + delta_posture_sh_y + delta_posture_wr_r + delta_posture_wr_y + pre_posture_wr_y + pre_wrist_range_wr_y + track_err_transport + transport_grip_sd + transport_jerk_rms + transport_speed_med,1
+train_direction,logreg-l2,delta_posture_sh_p + delta_posture_sh_r + delta_posture_sh_y + delta_posture_wr_r + delta_posture_wr_y + pre_posture_wr_y + track_err_transport + transport_grip_sd + transport_jerk_rms + transport_speed_med,1
+train_direction,logreg-l2,delta_posture_sh_p + delta_posture_sh_r + delta_posture_sh_y + delta_posture_wr_y + post_reclose_max + post_speed_ratio + pre_posture_sh_r + pre_posture_wr_y + pre_speed_ratio + pre_wrist_range_wr_y + track_err_transport + transport_grip_sd + transport_jerk_rms + transport_speed_med,1
+train_direction,logreg-l2,delta_posture_sh_p + delta_posture_sh_r + delta_posture_sh_y + delta_posture_wr_y + post_reclose_max + pre_posture_el_p + pre_posture_sh_r + pre_posture_sh_y + pre_posture_wr_r + pre_posture_wr_y + pre_speed_ratio + pre_wrist_range_wr_y + track_err_transport + transport_grip_sd + transport_speed_med,1
+train_direction,logreg-l2,delta_posture_sh_p + delta_posture_sh_r + delta_posture_sh_y + delta_posture_wr_y + post_reclose_max + pre_posture_sh_r + pre_posture_wr_y + pre_speed_ratio + track_err_transport + transport_grip_sd + transport_jerk_rms + transport_speed_med,1
+train_direction,logreg-l2,delta_posture_sh_p + delta_posture_sh_r + delta_posture_sh_y + delta_posture_wr_y + post_reclose_max + pre_posture_sh_r + pre_posture_wr_y + track_err_transport + transport_grip_sd + transport_jerk_rms + transport_speed_med,1
+train_direction,logreg-l2,delta_posture_sh_p + delta_posture_sh_r + delta_posture_sh_y + delta_posture_wr_y + post_speed_ratio + pre_posture_el_p + pre_posture_sh_r + pre_posture_wr_r + pre_posture_wr_y + pre_speed_ratio + track_err_transport + transport_grip_sd + transport_jerk_rms + transport_speed_med,1
+train_direction,logreg-l2,delta_posture_sh_p + delta_posture_sh_r + delta_posture_sh_y + delta_posture_wr_y + post_speed_ratio + pre_posture_el_p + pre_posture_sh_r + pre_posture_wr_y + track_err_transport + transport_grip_sd + transport_jerk_rms + transport_speed_med,1
+train_direction,logreg-l2,delta_posture_sh_p + delta_posture_sh_r + delta_posture_sh_y + delta_posture_wr_y + post_speed_ratio + pre_posture_el_p + pre_posture_wr_r + pre_posture_wr_y + pre_speed_ratio + track_err_transport + transport_grip_sd + transport_jerk_rms + transport_speed_med,1
+train_direction,logreg-l2,delta_posture_sh_p + delta_posture_sh_r + delta_posture_sh_y + delta_posture_wr_y + post_speed_ratio + pre_posture_el_p + pre_posture_wr_y + pre_speed_ratio + pre_wrist_range_wr_y + track_err_transport + transport_grip_sd + transport_jerk_rms,1
+train_direction,logreg-l2,delta_posture_sh_p + delta_posture_sh_r + delta_posture_sh_y + delta_posture_wr_y + post_speed_ratio + pre_posture_sh_r + pre_posture_wr_r + pre_posture_wr_y + pre_speed_ratio + track_err_transport + transport_grip_sd + transport_jerk_rms + transport_speed_med,1
+train_direction,logreg-l2,delta_posture_sh_p + delta_posture_sh_r + delta_posture_sh_y + delta_posture_wr_y + pre_posture_el_p + pre_posture_sh_p + pre_posture_sh_r + pre_posture_wr_y + pre_speed_ratio + track_err_transport + transport_grip_sd + transport_jerk_rms + transport_speed_med,1
+train_direction,logreg-l2,delta_posture_sh_p + delta_posture_sh_r + delta_posture_sh_y + delta_posture_wr_y + pre_posture_el_p + pre_posture_sh_r + pre_posture_wr_r + pre_posture_wr_y + pre_speed_ratio + track_err_transport + transport_grip_sd + transport_speed_med,1
+train_direction,logreg-l2,delta_posture_sh_p + delta_posture_sh_r + delta_posture_sh_y + delta_posture_wr_y + pre_posture_el_p + pre_posture_sh_r + pre_posture_wr_y + track_err_transport + transport_grip_sd + transport_jerk_rms + transport_speed_med,1
+train_direction,logreg-l2,delta_posture_sh_p + delta_posture_sh_r + delta_posture_sh_y + delta_posture_wr_y + pre_posture_el_p + pre_posture_wr_r + pre_posture_wr_y + track_err_transport + transport_grip_sd + transport_jerk_rms + transport_speed_med,1
+train_direction,logreg-l2,delta_posture_sh_p + delta_posture_sh_r + delta_posture_sh_y + delta_posture_wr_y + pre_posture_el_p + pre_posture_wr_y + track_err_transport + transport_grip_sd + transport_jerk_rms + transport_speed_med,1
+train_direction,logreg-l2,delta_posture_sh_p + delta_posture_sh_r + delta_posture_sh_y + delta_posture_wr_y + pre_posture_sh_r + pre_posture_wr_y + pre_speed_ratio + track_err_transport + transport_grip_sd + transport_jerk_rms + transport_speed_med,1
+train_direction,logreg-l2,delta_posture_sh_p + delta_posture_sh_r + delta_posture_sh_y + delta_posture_wr_y + pre_posture_wr_r + pre_posture_wr_y + pre_wrist_range_wr_y + track_err_transport + transport_grip_sd + transport_jerk_rms,1
+train_direction,logreg-l2,delta_posture_sh_p + delta_posture_sh_r + delta_posture_sh_y + delta_posture_wr_y + pre_posture_wr_r + pre_posture_wr_y + pre_wrist_range_wr_y + track_err_transport + transport_grip_sd + transport_jerk_rms + transport_speed_med,1
+train_direction,logreg-l2,delta_posture_sh_p + delta_posture_sh_r + delta_posture_sh_y + delta_posture_wr_y + pre_posture_wr_y + pre_speed_ratio + pre_wrist_range_wr_p + pre_wrist_range_wr_r + track_err_transport + transport_grip_sd + transport_speed_med,1
+train_direction,logreg-l2,delta_posture_sh_p + delta_posture_sh_r + delta_posture_sh_y + delta_posture_wr_y + pre_posture_wr_y + pre_speed_ratio + pre_wrist_range_wr_y + track_err_transport + transport_grip_sd + transport_jerk_rms + transport_speed_med,1
+train_direction,logreg-l2,delta_posture_sh_p + delta_posture_sh_r + delta_posture_sh_y + delta_posture_wr_y + pre_posture_wr_y + pre_speed_ratio + track_err_transport + transport_grip_sd + transport_jerk_rms + transport_speed_med,1
+train_direction,logreg-l2,delta_posture_sh_p + delta_posture_sh_r + delta_posture_sh_y + delta_posture_wr_y + pre_posture_wr_y + track_err_transport + transport_grip_sd + transport_jerk_rms + transport_speed_med,1
+train_direction,logreg-l2,delta_posture_sh_r + delta_posture_sh_y + delta_posture_wr_p + delta_posture_wr_r + delta_posture_wr_y + post_speed_ratio + pre_posture_el_p + pre_posture_sh_p + pre_posture_sh_r + pre_posture_wr_y + pre_speed_ratio + track_err_transport + transport_grip_sd + transport_jerk_rms + transport_speed_med,1
+train_direction,logreg-l2,delta_posture_sh_r + delta_posture_sh_y + delta_posture_wr_r + delta_posture_wr_y + post_reclose_max + pre_posture_el_p + pre_posture_sh_r + pre_posture_sh_y + pre_posture_wr_r + pre_posture_wr_y + pre_speed_ratio + track_err_transport + transport_grip_sd + transport_speed_med,1
+train_direction,logreg-l2,delta_posture_sh_r + delta_posture_sh_y + delta_posture_wr_r + delta_posture_wr_y + post_reclose_max + pre_posture_el_p + pre_posture_sh_r + pre_posture_wr_r + pre_posture_wr_y + track_err_transport + transport_speed_med,1
+train_direction,logreg-l2,delta_posture_sh_r + delta_posture_sh_y + delta_posture_wr_r + delta_posture_wr_y + post_reclose_max + pre_posture_el_p + pre_posture_wr_r + pre_posture_wr_y + pre_speed_ratio + pre_wrist_range_wr_y + track_err_transport + transport_grip_sd,1
+train_direction,logreg-l2,delta_posture_sh_r + delta_posture_sh_y + delta_posture_wr_r + delta_posture_wr_y + post_reclose_max + pre_posture_el_p + pre_posture_wr_r + pre_posture_wr_y + pre_wrist_range_wr_y + transport_grip_sd,1
+train_direction,logreg-l2,delta_posture_sh_r + delta_posture_sh_y + delta_posture_wr_r + delta_posture_wr_y + post_speed_ratio + pre_posture_el_p + pre_posture_sh_p + pre_posture_wr_r + pre_posture_wr_y + pre_speed_ratio + track_err_transport + transport_grip_sd + transport_speed_med,1
+train_direction,logreg-l2,delta_posture_sh_r + delta_posture_sh_y + delta_posture_wr_r + delta_posture_wr_y + post_speed_ratio + pre_posture_el_p + pre_posture_sh_r + pre_posture_wr_r + pre_posture_wr_y + pre_wrist_range_wr_r + track_err_transport + transport_grip_sd + transport_jerk_rms + transport_speed_med,1
+train_direction,logreg-l2,delta_posture_sh_r + delta_posture_sh_y + delta_posture_wr_r + delta_posture_wr_y + post_speed_ratio + pre_posture_el_p + pre_posture_wr_r + pre_posture_wr_y + pre_speed_ratio + pre_wrist_range_wr_r + track_err_transport + transport_grip_sd + transport_jerk_rms + transport_speed_med,1
+train_direction,logreg-l2,delta_posture_sh_r + delta_posture_sh_y + delta_posture_wr_r + delta_posture_wr_y + post_speed_ratio + pre_posture_el_p + pre_posture_wr_r + pre_posture_wr_y + pre_speed_ratio + track_err_transport + transport_grip_sd + transport_jerk_rms + transport_speed_med,1
+train_direction,logreg-l2,delta_posture_sh_r + delta_posture_sh_y + delta_posture_wr_r + delta_posture_wr_y + post_speed_ratio + pre_posture_el_p + pre_posture_wr_y + pre_speed_ratio + track_err_transport + transport_grip_sd + transport_jerk_rms + transport_speed_med,1
+train_direction,logreg-l2,delta_posture_sh_r + delta_posture_sh_y + delta_posture_wr_r + delta_posture_wr_y + pre_posture_el_p + pre_posture_sh_r + pre_posture_wr_r + pre_posture_wr_y + pre_speed_ratio + track_err_transport + transport_grip_sd + transport_jerk_rms + transport_speed_med,1
+train_direction,logreg-l2,delta_posture_sh_r + delta_posture_sh_y + delta_posture_wr_r + delta_posture_wr_y + pre_posture_el_p + pre_posture_sh_r + pre_posture_wr_y + pre_speed_ratio + track_err_transport + transport_speed_med,1
+train_direction,logreg-l2,delta_posture_sh_r + delta_posture_sh_y + delta_posture_wr_r + delta_posture_wr_y + pre_posture_el_p + pre_posture_sh_r + pre_posture_wr_y + pre_speed_ratio + transport_speed_med,1
+train_direction,logreg-l2,delta_posture_sh_r + delta_posture_sh_y + delta_posture_wr_r + delta_posture_wr_y + pre_posture_el_p + pre_posture_wr_y + track_err_transport + transport_grip_sd,1
+train_direction,logreg-l2,delta_posture_sh_r + delta_posture_sh_y + delta_posture_wr_r + delta_posture_wr_y + pre_posture_sh_r + pre_posture_wr_r + pre_speed_ratio + track_err_transport + transport_grip_sd + transport_jerk_rms + transport_speed_med,1
+train_direction,logreg-l2,delta_posture_sh_r + delta_posture_sh_y + delta_posture_wr_y + post_reclose_max + pre_posture_el_p + pre_posture_sh_r + pre_posture_wr_r + pre_posture_wr_y + pre_speed_ratio + track_err_transport + transport_speed_med,1
+train_direction,logreg-l2,delta_posture_sh_r + delta_posture_sh_y + delta_posture_wr_y + post_speed_ratio + pre_posture_el_p + pre_posture_sh_r + pre_posture_sh_y + pre_posture_wr_y + pre_speed_ratio + pre_wrist_range_wr_y + track_err_transport + transport_grip_sd + transport_jerk_rms + transport_speed_med,1
+train_direction,logreg-l2,delta_posture_sh_r + delta_posture_sh_y + delta_posture_wr_y + post_speed_ratio + pre_posture_el_p + pre_posture_wr_r + pre_posture_wr_y + pre_speed_ratio + pre_wrist_range_wr_y + track_err_transport + transport_grip_sd + transport_jerk_rms,1
+train_direction,logreg-l2,delta_posture_sh_r + delta_posture_sh_y + delta_posture_wr_y + post_speed_ratio + pre_posture_el_p + pre_posture_wr_r + pre_posture_wr_y + pre_speed_ratio + pre_wrist_range_wr_y + track_err_transport + transport_grip_sd + transport_speed_med,1
+train_direction,logreg-l2,delta_posture_sh_r + delta_posture_sh_y + delta_posture_wr_y + post_speed_ratio + pre_posture_el_p + pre_posture_wr_y + pre_speed_ratio + pre_wrist_range_wr_y + track_err_transport + transport_grip_sd + transport_jerk_rms + transport_speed_med,1
+train_direction,logreg-l2,delta_posture_sh_r + delta_posture_sh_y + delta_posture_wr_y + pre_posture_el_p + pre_posture_sh_p + pre_posture_sh_r + pre_posture_wr_r + pre_posture_wr_y + pre_speed_ratio + pre_wrist_range_wr_y + track_err_transport + transport_jerk_rms + transport_speed_med,1
+train_direction,logreg-l2,delta_posture_sh_r + delta_posture_sh_y + delta_posture_wr_y + pre_posture_el_p + pre_posture_sh_p + pre_posture_sh_r + pre_posture_wr_y + pre_speed_ratio + transport_grip_sd + transport_jerk_rms,1
+train_direction,logreg-l2,delta_posture_sh_r + delta_posture_sh_y + delta_posture_wr_y + pre_posture_el_p + pre_posture_sh_p + pre_posture_sh_y + pre_posture_wr_y + pre_wrist_range_wr_y + track_err_transport + transport_grip_sd + transport_jerk_rms + transport_speed_med,1
+train_direction,logreg-l2,delta_posture_sh_r + delta_posture_sh_y + delta_posture_wr_y + pre_posture_el_p + pre_posture_sh_r + pre_posture_wr_r + pre_speed_ratio + track_err_transport + transport_grip_sd + transport_jerk_rms + transport_speed_med,1
+train_direction,logreg-l2,delta_posture_sh_r + delta_posture_sh_y + delta_posture_wr_y + pre_posture_el_p + pre_posture_sh_r + pre_posture_wr_y + pre_wrist_range_wr_y + track_err_transport + transport_grip_sd + transport_jerk_rms + transport_speed_med,1
+train_direction,logreg-l2,delta_posture_sh_r + delta_posture_sh_y + delta_posture_wr_y + pre_posture_el_p + pre_posture_wr_y + pre_speed_ratio + pre_wrist_range_wr_y + track_err_transport + transport_grip_sd + transport_speed_med,1
+train_direction,logreg-l2,delta_posture_sh_r + delta_posture_sh_y + delta_posture_wr_y + pre_posture_sh_r + pre_posture_wr_y + pre_speed_ratio + track_err_transport + transport_grip_sd + transport_jerk_rms + transport_speed_med,1
+train_direction,logreg-l2,delta_posture_sh_r + delta_posture_sh_y + delta_posture_wr_y + pre_posture_wr_r + pre_posture_wr_y + pre_speed_ratio + pre_wrist_range_wr_y + track_err_transport + transport_jerk_rms + transport_speed_med,1
+train_direction,tree,delta_posture_sh_p + delta_posture_sh_r + delta_posture_sh_y + delta_posture_wr_r + delta_posture_wr_y + post_speed_ratio + pre_posture_el_p + pre_posture_wr_y + pre_speed_ratio + track_err_transport + transport_grip_sd + transport_jerk_rms + transport_speed_med,3
+train_direction,tree,delta_posture_sh_p + delta_posture_sh_r + delta_posture_sh_y + delta_posture_wr_r + delta_posture_wr_y + pre_posture_el_p + pre_posture_wr_r + pre_posture_wr_y + track_err_transport + transport_grip_sd + transport_jerk_rms + transport_speed_med,3
+train_direction,tree,delta_posture_sh_p + delta_posture_sh_r + delta_posture_sh_y + delta_posture_wr_r + delta_posture_wr_y + post_speed_ratio + pre_posture_el_p + pre_posture_sh_r + pre_posture_wr_r + pre_posture_wr_y + pre_speed_ratio + track_err_transport + transport_grip_sd + transport_jerk_rms + transport_speed_med,2
+train_direction,tree,delta_posture_sh_p + delta_posture_sh_r + delta_posture_sh_y + delta_posture_wr_r + delta_posture_wr_y + post_speed_ratio + pre_posture_el_p + pre_posture_sh_r + pre_posture_wr_y + pre_speed_ratio + track_err_transport + transport_grip_sd + transport_jerk_rms + transport_speed_med,2
+train_direction,tree,delta_posture_sh_p + delta_posture_sh_r + delta_posture_sh_y + delta_posture_wr_r + delta_posture_wr_y + post_speed_ratio + pre_posture_el_p + pre_posture_wr_r + pre_posture_wr_y + pre_speed_ratio + track_err_transport + transport_grip_sd + transport_jerk_rms + transport_speed_med,2
+train_direction,tree,delta_posture_el_p + delta_posture_sh_r + delta_posture_sh_y + delta_posture_wr_r + delta_posture_wr_y + post_reclose_max + pre_posture_el_p + pre_posture_sh_r + pre_posture_wr_r + pre_posture_wr_y + pre_speed_ratio + transport_speed_med,1
+train_direction,tree,delta_posture_el_p + delta_posture_sh_r + delta_posture_sh_y + delta_posture_wr_r + delta_posture_wr_y + post_reclose_max + pre_posture_el_p + pre_posture_wr_r + pre_posture_wr_y + pre_speed_ratio + track_err_transport + transport_grip_sd + transport_speed_med,1
+train_direction,tree,delta_posture_el_p + delta_posture_sh_r + delta_posture_sh_y + delta_posture_wr_y + pre_posture_el_p + pre_posture_sh_r + pre_posture_wr_y + pre_speed_ratio + transport_grip_sd,1
+train_direction,tree,delta_posture_sh_p + delta_posture_sh_r + delta_posture_sh_y + delta_posture_wr_p + delta_posture_wr_r + delta_posture_wr_y + post_speed_ratio + pre_posture_el_p + pre_posture_wr_y + pre_speed_ratio + track_err_transport + transport_grip_sd + transport_jerk_rms + transport_speed_med,1
+train_direction,tree,delta_posture_sh_p + delta_posture_sh_r + delta_posture_sh_y + delta_posture_wr_p + delta_posture_wr_r + delta_posture_wr_y + pre_posture_wr_y + pre_speed_ratio + track_err_transport + transport_grip_sd + transport_jerk_rms + transport_speed_med,1
+train_direction,tree,delta_posture_sh_p + delta_posture_sh_r + delta_posture_sh_y + delta_posture_wr_r + delta_posture_wr_y + post_reclose_max + post_speed_ratio + pre_posture_el_p + pre_posture_sh_r + pre_posture_wr_r + pre_posture_wr_y + pre_speed_ratio + track_err_transport + transport_grip_sd + transport_jerk_rms + transport_speed_med,1
+train_direction,tree,delta_posture_sh_p + delta_posture_sh_r + delta_posture_sh_y + delta_posture_wr_r + delta_posture_wr_y + post_reclose_max + post_speed_ratio + pre_posture_el_p + pre_posture_wr_r + pre_posture_wr_y + pre_speed_ratio + track_err_transport + transport_grip_sd + transport_speed_med,1
+train_direction,tree,delta_posture_sh_p + delta_posture_sh_r + delta_posture_sh_y + delta_posture_wr_r + delta_posture_wr_y + post_reclose_max + post_speed_ratio + pre_posture_sh_p + pre_posture_sh_r + pre_posture_wr_y + pre_speed_ratio + track_err_transport + transport_grip_sd + transport_jerk_rms + transport_speed_med,1
+train_direction,tree,delta_posture_sh_p + delta_posture_sh_r + delta_posture_sh_y + delta_posture_wr_r + delta_posture_wr_y + post_reclose_max + pre_posture_el_p + pre_posture_sh_p + pre_posture_wr_r + pre_posture_wr_y + pre_speed_ratio + pre_wrist_range_wr_y + track_err_transport + transport_grip_sd + transport_speed_med,1
+train_direction,tree,delta_posture_sh_p + delta_posture_sh_r + delta_posture_sh_y + delta_posture_wr_r + delta_posture_wr_y + post_reclose_max + pre_posture_el_p + pre_posture_sh_r + pre_posture_sh_y + pre_posture_wr_r + pre_posture_wr_y + track_err_transport + transport_grip_sd + transport_jerk_rms + transport_speed_med,1
+train_direction,tree,delta_posture_sh_p + delta_posture_sh_r + delta_posture_sh_y + delta_posture_wr_r + delta_posture_wr_y + post_reclose_max + pre_posture_el_p + pre_posture_sh_r + pre_posture_wr_r + pre_posture_wr_y + pre_wrist_range_wr_y + track_err_transport + transport_grip_sd + transport_speed_med,1
+train_direction,tree,delta_posture_sh_p + delta_posture_sh_r + delta_posture_sh_y + delta_posture_wr_r + delta_posture_wr_y + post_reclose_max + pre_posture_el_p + pre_posture_sh_y + pre_posture_wr_r + pre_posture_wr_y + pre_speed_ratio + track_err_transport + transport_grip_sd + transport_speed_med,1
+train_direction,tree,delta_posture_sh_p + delta_posture_sh_r + delta_posture_sh_y + delta_posture_wr_r + delta_posture_wr_y + post_reclose_max + pre_posture_el_p + pre_posture_wr_r + pre_posture_wr_y + pre_wrist_range_wr_y + track_err_transport + transport_grip_sd + transport_jerk_rms + transport_speed_med,1
+train_direction,tree,delta_posture_sh_p + delta_posture_sh_r + delta_posture_sh_y + delta_posture_wr_r + delta_posture_wr_y + post_reclose_max + pre_posture_sh_r + pre_posture_wr_y + pre_speed_ratio + track_err_transport + transport_grip_sd + transport_jerk_rms + transport_speed_med,1
+train_direction,tree,delta_posture_sh_p + delta_posture_sh_r + delta_posture_sh_y + delta_posture_wr_r + delta_posture_wr_y + post_speed_ratio + pre_posture_el_p + pre_posture_sh_p + pre_posture_sh_r + pre_posture_wr_r + pre_posture_wr_y + pre_speed_ratio + track_err_transport + transport_grip_sd + transport_jerk_rms + transport_speed_med,1
+train_direction,tree,delta_posture_sh_p + delta_posture_sh_r + delta_posture_sh_y + delta_posture_wr_r + delta_posture_wr_y + post_speed_ratio + pre_posture_el_p + pre_posture_sh_y + pre_speed_ratio + pre_wrist_range_wr_y + track_err_transport + transport_grip_sd + transport_jerk_rms + transport_speed_med,1
+train_direction,tree,delta_posture_sh_p + delta_posture_sh_r + delta_posture_sh_y + delta_posture_wr_r + delta_posture_wr_y + post_speed_ratio + pre_posture_el_p + pre_posture_wr_p + pre_posture_wr_y + pre_speed_ratio + track_err_transport + transport_grip_sd + transport_jerk_rms + transport_speed_med,1
+train_direction,tree,delta_posture_sh_p + delta_posture_sh_r + delta_posture_sh_y + delta_posture_wr_r + delta_posture_wr_y + post_speed_ratio + pre_posture_el_p + pre_posture_wr_r + track_err_transport + transport_grip_sd + transport_jerk_rms + transport_speed_med,1
+train_direction,tree,delta_posture_sh_p + delta_posture_sh_r + delta_posture_sh_y + delta_posture_wr_r + delta_posture_wr_y + post_speed_ratio + pre_posture_el_p + pre_posture_wr_y + pre_speed_ratio + pre_wrist_range_wr_y + track_err_transport + transport_grip_sd + transport_jerk_rms + transport_speed_med,1
+train_direction,tree,delta_posture_sh_p + delta_posture_sh_r + delta_posture_sh_y + delta_posture_wr_r + delta_posture_wr_y + post_speed_ratio + pre_posture_el_p + pre_speed_ratio + pre_wrist_range_wr_r + track_err_transport + transport_grip_sd + transport_jerk_rms + transport_speed_med,1
+train_direction,tree,delta_posture_sh_p + delta_posture_sh_r + delta_posture_sh_y + delta_posture_wr_r + delta_posture_wr_y + pre_posture_el_p + pre_posture_sh_r + pre_posture_sh_y + pre_posture_wr_r + pre_posture_wr_y + pre_speed_ratio + track_err_transport + transport_grip_sd + transport_jerk_rms + transport_speed_med,1
+train_direction,tree,delta_posture_sh_p + delta_posture_sh_r + delta_posture_sh_y + delta_posture_wr_r + delta_posture_wr_y + pre_posture_el_p + pre_posture_sh_r + pre_posture_wr_r + pre_posture_wr_y + pre_speed_ratio + pre_wrist_range_wr_y + track_err_transport + transport_grip_sd + transport_jerk_rms + transport_speed_med,1
+train_direction,tree,delta_posture_sh_p + delta_posture_sh_r + delta_posture_sh_y + delta_posture_wr_r + delta_posture_wr_y + pre_posture_el_p + pre_posture_sh_r + pre_posture_wr_r + pre_posture_wr_y + pre_speed_ratio + track_err_transport + transport_grip_sd + transport_jerk_rms + transport_speed_med,1
+train_direction,tree,delta_posture_sh_p + delta_posture_sh_r + delta_posture_sh_y + delta_posture_wr_r + delta_posture_wr_y + pre_posture_el_p + pre_posture_sh_r + pre_posture_wr_y + pre_speed_ratio + track_err_transport + transport_grip_sd + transport_jerk_rms + transport_speed_med,1
+train_direction,tree,delta_posture_sh_p + delta_posture_sh_r + delta_posture_sh_y + delta_posture_wr_r + delta_posture_wr_y + pre_posture_el_p + pre_posture_wr_r + pre_posture_wr_y + pre_speed_ratio + pre_wrist_range_wr_r + track_err_transport + transport_grip_sd + transport_jerk_rms + transport_speed_med,1
+train_direction,tree,delta_posture_sh_p + delta_posture_sh_r + delta_posture_sh_y + delta_posture_wr_r + delta_posture_wr_y + pre_posture_el_p + pre_posture_wr_r + pre_posture_wr_y + pre_speed_ratio + pre_wrist_range_wr_y + track_err_transport + transport_grip_sd + transport_jerk_rms + transport_speed_med,1
+train_direction,tree,delta_posture_sh_p + delta_posture_sh_r + delta_posture_sh_y + delta_posture_wr_r + delta_posture_wr_y + pre_posture_el_p + pre_posture_wr_r + pre_posture_wr_y + pre_speed_ratio + track_err_transport + transport_grip_sd + transport_jerk_rms + transport_speed_med,1
+train_direction,tree,delta_posture_sh_p + delta_posture_sh_r + delta_posture_sh_y + delta_posture_wr_r + delta_posture_wr_y + pre_posture_el_p + pre_posture_wr_r + pre_posture_wr_y + pre_wrist_range_wr_y + track_err_transport + transport_grip_sd + transport_jerk_rms,1
+train_direction,tree,delta_posture_sh_p + delta_posture_sh_r + delta_posture_sh_y + delta_posture_wr_r + delta_posture_wr_y + pre_posture_el_p + pre_posture_wr_r + pre_posture_wr_y + pre_wrist_range_wr_y + track_err_transport + transport_grip_sd + transport_jerk_rms + transport_speed_med,1
+train_direction,tree,delta_posture_sh_p + delta_posture_sh_r + delta_posture_sh_y + delta_posture_wr_r + delta_posture_wr_y + pre_posture_sh_p + pre_posture_wr_p + pre_posture_wr_y + pre_wrist_range_wr_y + track_err_transport + transport_grip_sd + transport_jerk_rms + transport_speed_med,1
+train_direction,tree,delta_posture_sh_p + delta_posture_sh_r + delta_posture_sh_y + delta_posture_wr_r + delta_posture_wr_y + pre_posture_sh_r + pre_posture_sh_y + pre_posture_wr_r + pre_posture_wr_y + track_err_transport + transport_grip_sd + transport_jerk_rms + transport_speed_med,1
+train_direction,tree,delta_posture_sh_p + delta_posture_sh_r + delta_posture_sh_y + delta_posture_wr_r + delta_posture_wr_y + pre_posture_sh_r + pre_posture_wr_r + pre_posture_wr_y + pre_speed_ratio + track_err_transport + transport_grip_sd + transport_jerk_rms + transport_speed_med,1
+train_direction,tree,delta_posture_sh_p + delta_posture_sh_r + delta_posture_sh_y + delta_posture_wr_r + delta_posture_wr_y + pre_posture_wr_r + pre_posture_wr_y + pre_speed_ratio + track_err_transport + transport_grip_sd + transport_jerk_rms + transport_speed_med,1
+train_direction,tree,delta_posture_sh_p + delta_posture_sh_r + delta_posture_sh_y + delta_posture_wr_r + delta_posture_wr_y + pre_posture_wr_r + pre_posture_wr_y + pre_wrist_range_wr_p + track_err_transport + transport_grip_sd + transport_jerk_rms + transport_speed_med,1
+train_direction,tree,delta_posture_sh_p + delta_posture_sh_r + delta_posture_sh_y + delta_posture_wr_r + delta_posture_wr_y + pre_posture_wr_r + pre_posture_wr_y + track_err_transport + transport_grip_sd + transport_jerk_rms + transport_speed_med,1
+train_direction,tree,delta_posture_sh_p + delta_posture_sh_r + delta_posture_sh_y + delta_posture_wr_r + delta_posture_wr_y + pre_posture_wr_r + pre_posture_wr_y + transport_grip_sd,1
+train_direction,tree,delta_posture_sh_p + delta_posture_sh_r + delta_posture_sh_y + delta_posture_wr_r + delta_posture_wr_y + pre_posture_wr_y + pre_speed_ratio + pre_wrist_range_wr_y + track_err_transport + transport_grip_sd + transport_jerk_rms,1
+train_direction,tree,delta_posture_sh_p + delta_posture_sh_r + delta_posture_sh_y + delta_posture_wr_r + delta_posture_wr_y + pre_posture_wr_y + pre_wrist_range_wr_y + track_err_transport + transport_grip_sd + transport_jerk_rms + transport_speed_med,1
+train_direction,tree,delta_posture_sh_p + delta_posture_sh_r + delta_posture_sh_y + delta_posture_wr_r + delta_posture_wr_y + pre_posture_wr_y + track_err_transport + transport_grip_sd + transport_jerk_rms + transport_speed_med,1
+train_direction,tree,delta_posture_sh_p + delta_posture_sh_r + delta_posture_sh_y + delta_posture_wr_y + post_reclose_max + post_speed_ratio + pre_posture_sh_r + pre_posture_wr_y + pre_speed_ratio + pre_wrist_range_wr_y + track_err_transport + transport_grip_sd + transport_jerk_rms + transport_speed_med,1
+train_direction,tree,delta_posture_sh_p + delta_posture_sh_r + delta_posture_sh_y + delta_posture_wr_y + post_reclose_max + pre_posture_el_p + pre_posture_sh_r + pre_posture_sh_y + pre_posture_wr_r + pre_posture_wr_y + pre_speed_ratio + pre_wrist_range_wr_y + track_err_transport + transport_grip_sd + transport_speed_med,1
+train_direction,tree,delta_posture_sh_p + delta_posture_sh_r + delta_posture_sh_y + delta_posture_wr_y + post_reclose_max + pre_posture_sh_r + pre_posture_wr_y + pre_speed_ratio + track_err_transport + transport_grip_sd + transport_jerk_rms + transport_speed_med,1
+train_direction,tree,delta_posture_sh_p + delta_posture_sh_r + delta_posture_sh_y + delta_posture_wr_y + post_reclose_max + pre_posture_sh_r + pre_posture_wr_y + track_err_transport + transport_grip_sd + transport_jerk_rms + transport_speed_med,1
+train_direction,tree,delta_posture_sh_p + delta_posture_sh_r + delta_posture_sh_y + delta_posture_wr_y + post_speed_ratio + pre_posture_el_p + pre_posture_sh_r + pre_posture_wr_r + pre_posture_wr_y + pre_speed_ratio + track_err_transport + transport_grip_sd + transport_jerk_rms + transport_speed_med,1
+train_direction,tree,delta_posture_sh_p + delta_posture_sh_r + delta_posture_sh_y + delta_posture_wr_y + post_speed_ratio + pre_posture_el_p + pre_posture_sh_r + pre_posture_wr_y + track_err_transport + transport_grip_sd + transport_jerk_rms + transport_speed_med,1
+train_direction,tree,delta_posture_sh_p + delta_posture_sh_r + delta_posture_sh_y + delta_posture_wr_y + post_speed_ratio + pre_posture_el_p + pre_posture_wr_r + pre_posture_wr_y + pre_speed_ratio + track_err_transport + transport_grip_sd + transport_jerk_rms + transport_speed_med,1
+train_direction,tree,delta_posture_sh_p + delta_posture_sh_r + delta_posture_sh_y + delta_posture_wr_y + post_speed_ratio + pre_posture_el_p + pre_posture_wr_y + pre_speed_ratio + pre_wrist_range_wr_y + track_err_transport + transport_grip_sd + transport_jerk_rms,1
+train_direction,tree,delta_posture_sh_p + delta_posture_sh_r + delta_posture_sh_y + delta_posture_wr_y + post_speed_ratio + pre_posture_sh_r + pre_posture_wr_r + pre_posture_wr_y + pre_speed_ratio + track_err_transport + transport_grip_sd + transport_jerk_rms + transport_speed_med,1
+train_direction,tree,delta_posture_sh_p + delta_posture_sh_r + delta_posture_sh_y + delta_posture_wr_y + pre_posture_el_p + pre_posture_sh_p + pre_posture_sh_r + pre_posture_wr_y + pre_speed_ratio + track_err_transport + transport_grip_sd + transport_jerk_rms + transport_speed_med,1
+train_direction,tree,delta_posture_sh_p + delta_posture_sh_r + delta_posture_sh_y + delta_posture_wr_y + pre_posture_el_p + pre_posture_sh_r + pre_posture_wr_r + pre_posture_wr_y + pre_speed_ratio + track_err_transport + transport_grip_sd + transport_speed_med,1
+train_direction,tree,delta_posture_sh_p + delta_posture_sh_r + delta_posture_sh_y + delta_posture_wr_y + pre_posture_el_p + pre_posture_sh_r + pre_posture_wr_y + track_err_transport + transport_grip_sd + transport_jerk_rms + transport_speed_med,1
+train_direction,tree,delta_posture_sh_p + delta_posture_sh_r + delta_posture_sh_y + delta_posture_wr_y + pre_posture_el_p + pre_posture_wr_r + pre_posture_wr_y + track_err_transport + transport_grip_sd + transport_jerk_rms + transport_speed_med,1
+train_direction,tree,delta_posture_sh_p + delta_posture_sh_r + delta_posture_sh_y + delta_posture_wr_y + pre_posture_el_p + pre_posture_wr_y + track_err_transport + transport_grip_sd + transport_jerk_rms + transport_speed_med,1
+train_direction,tree,delta_posture_sh_p + delta_posture_sh_r + delta_posture_sh_y + delta_posture_wr_y + pre_posture_sh_r + pre_posture_wr_y + pre_speed_ratio + track_err_transport + transport_grip_sd + transport_jerk_rms + transport_speed_med,1
+train_direction,tree,delta_posture_sh_p + delta_posture_sh_r + delta_posture_sh_y + delta_posture_wr_y + pre_posture_wr_r + pre_posture_wr_y + pre_wrist_range_wr_y + track_err_transport + transport_grip_sd + transport_jerk_rms,1
+train_direction,tree,delta_posture_sh_p + delta_posture_sh_r + delta_posture_sh_y + delta_posture_wr_y + pre_posture_wr_r + pre_posture_wr_y + pre_wrist_range_wr_y + track_err_transport + transport_grip_sd + transport_jerk_rms + transport_speed_med,1
+train_direction,tree,delta_posture_sh_p + delta_posture_sh_r + delta_posture_sh_y + delta_posture_wr_y + pre_posture_wr_y + pre_speed_ratio + pre_wrist_range_wr_p + pre_wrist_range_wr_r + track_err_transport + transport_grip_sd + transport_speed_med,1
+train_direction,tree,delta_posture_sh_p + delta_posture_sh_r + delta_posture_sh_y + delta_posture_wr_y + pre_posture_wr_y + pre_speed_ratio + pre_wrist_range_wr_y + track_err_transport + transport_grip_sd + transport_jerk_rms + transport_speed_med,1
+train_direction,tree,delta_posture_sh_p + delta_posture_sh_r + delta_posture_sh_y + delta_posture_wr_y + pre_posture_wr_y + pre_speed_ratio + track_err_transport + transport_grip_sd + transport_jerk_rms + transport_speed_med,1
+train_direction,tree,delta_posture_sh_p + delta_posture_sh_r + delta_posture_sh_y + delta_posture_wr_y + pre_posture_wr_y + track_err_transport + transport_grip_sd + transport_jerk_rms + transport_speed_med,1
+train_direction,tree,delta_posture_sh_r + delta_posture_sh_y + delta_posture_wr_p + delta_posture_wr_r + delta_posture_wr_y + post_speed_ratio + pre_posture_el_p + pre_posture_sh_p + pre_posture_sh_r + pre_posture_wr_y + pre_speed_ratio + track_err_transport + transport_grip_sd + transport_jerk_rms + transport_speed_med,1
+train_direction,tree,delta_posture_sh_r + delta_posture_sh_y + delta_posture_wr_r + delta_posture_wr_y + post_reclose_max + pre_posture_el_p + pre_posture_sh_r + pre_posture_sh_y + pre_posture_wr_r + pre_posture_wr_y + pre_speed_ratio + track_err_transport + transport_grip_sd + transport_speed_med,1
+train_direction,tree,delta_posture_sh_r + delta_posture_sh_y + delta_posture_wr_r + delta_posture_wr_y + post_reclose_max + pre_posture_el_p + pre_posture_sh_r + pre_posture_wr_r + pre_posture_wr_y + track_err_transport + transport_speed_med,1
+train_direction,tree,delta_posture_sh_r + delta_posture_sh_y + delta_posture_wr_r + delta_posture_wr_y + post_reclose_max + pre_posture_el_p + pre_posture_wr_r + pre_posture_wr_y + pre_speed_ratio + pre_wrist_range_wr_y + track_err_transport + transport_grip_sd,1
+train_direction,tree,delta_posture_sh_r + delta_posture_sh_y + delta_posture_wr_r + delta_posture_wr_y + post_reclose_max + pre_posture_el_p + pre_posture_wr_r + pre_posture_wr_y + pre_wrist_range_wr_y + transport_grip_sd,1
+train_direction,tree,delta_posture_sh_r + delta_posture_sh_y + delta_posture_wr_r + delta_posture_wr_y + post_speed_ratio + pre_posture_el_p + pre_posture_sh_p + pre_posture_wr_r + pre_posture_wr_y + pre_speed_ratio + track_err_transport + transport_grip_sd + transport_speed_med,1
+train_direction,tree,delta_posture_sh_r + delta_posture_sh_y + delta_posture_wr_r + delta_posture_wr_y + post_speed_ratio + pre_posture_el_p + pre_posture_sh_r + pre_posture_wr_r + pre_posture_wr_y + pre_wrist_range_wr_r + track_err_transport + transport_grip_sd + transport_jerk_rms + transport_speed_med,1
+train_direction,tree,delta_posture_sh_r + delta_posture_sh_y + delta_posture_wr_r + delta_posture_wr_y + post_speed_ratio + pre_posture_el_p + pre_posture_wr_r + pre_posture_wr_y + pre_speed_ratio + pre_wrist_range_wr_r + track_err_transport + transport_grip_sd + transport_jerk_rms + transport_speed_med,1
+train_direction,tree,delta_posture_sh_r + delta_posture_sh_y + delta_posture_wr_r + delta_posture_wr_y + post_speed_ratio + pre_posture_el_p + pre_posture_wr_r + pre_posture_wr_y + pre_speed_ratio + track_err_transport + transport_grip_sd + transport_jerk_rms + transport_speed_med,1
+train_direction,tree,delta_posture_sh_r + delta_posture_sh_y + delta_posture_wr_r + delta_posture_wr_y + post_speed_ratio + pre_posture_el_p + pre_posture_wr_y + pre_speed_ratio + track_err_transport + transport_grip_sd + transport_jerk_rms + transport_speed_med,1
+train_direction,tree,delta_posture_sh_r + delta_posture_sh_y + delta_posture_wr_r + delta_posture_wr_y + pre_posture_el_p + pre_posture_sh_r + pre_posture_wr_r + pre_posture_wr_y + pre_speed_ratio + track_err_transport + transport_grip_sd + transport_jerk_rms + transport_speed_med,1
+train_direction,tree,delta_posture_sh_r + delta_posture_sh_y + delta_posture_wr_r + delta_posture_wr_y + pre_posture_el_p + pre_posture_sh_r + pre_posture_wr_y + pre_speed_ratio + track_err_transport + transport_speed_med,1
+train_direction,tree,delta_posture_sh_r + delta_posture_sh_y + delta_posture_wr_r + delta_posture_wr_y + pre_posture_el_p + pre_posture_sh_r + pre_posture_wr_y + pre_speed_ratio + transport_speed_med,1
+train_direction,tree,delta_posture_sh_r + delta_posture_sh_y + delta_posture_wr_r + delta_posture_wr_y + pre_posture_el_p + pre_posture_wr_y + track_err_transport + transport_grip_sd,1
+train_direction,tree,delta_posture_sh_r + delta_posture_sh_y + delta_posture_wr_r + delta_posture_wr_y + pre_posture_sh_r + pre_posture_wr_r + pre_speed_ratio + track_err_transport + transport_grip_sd + transport_jerk_rms + transport_speed_med,1
+train_direction,tree,delta_posture_sh_r + delta_posture_sh_y + delta_posture_wr_y + post_reclose_max + pre_posture_el_p + pre_posture_sh_r + pre_posture_wr_r + pre_posture_wr_y + pre_speed_ratio + track_err_transport + transport_speed_med,1
+train_direction,tree,delta_posture_sh_r + delta_posture_sh_y + delta_posture_wr_y + post_speed_ratio + pre_posture_el_p + pre_posture_sh_r + pre_posture_sh_y + pre_posture_wr_y + pre_speed_ratio + pre_wrist_range_wr_y + track_err_transport + transport_grip_sd + transport_jerk_rms + transport_speed_med,1
+train_direction,tree,delta_posture_sh_r + delta_posture_sh_y + delta_posture_wr_y + post_speed_ratio + pre_posture_el_p + pre_posture_wr_r + pre_posture_wr_y + pre_speed_ratio + pre_wrist_range_wr_y + track_err_transport + transport_grip_sd + transport_jerk_rms,1
+train_direction,tree,delta_posture_sh_r + delta_posture_sh_y + delta_posture_wr_y + post_speed_ratio + pre_posture_el_p + pre_posture_wr_r + pre_posture_wr_y + pre_speed_ratio + pre_wrist_range_wr_y + track_err_transport + transport_grip_sd + transport_speed_med,1
+train_direction,tree,delta_posture_sh_r + delta_posture_sh_y + delta_posture_wr_y + post_speed_ratio + pre_posture_el_p + pre_posture_wr_y + pre_speed_ratio + pre_wrist_range_wr_y + track_err_transport + transport_grip_sd + transport_jerk_rms + transport_speed_med,1
+train_direction,tree,delta_posture_sh_r + delta_posture_sh_y + delta_posture_wr_y + pre_posture_el_p + pre_posture_sh_p + pre_posture_sh_r + pre_posture_wr_r + pre_posture_wr_y + pre_speed_ratio + pre_wrist_range_wr_y + track_err_transport + transport_jerk_rms + transport_speed_med,1
+train_direction,tree,delta_posture_sh_r + delta_posture_sh_y + delta_posture_wr_y + pre_posture_el_p + pre_posture_sh_p + pre_posture_sh_r + pre_posture_wr_y + pre_speed_ratio + transport_grip_sd + transport_jerk_rms,1
+train_direction,tree,delta_posture_sh_r + delta_posture_sh_y + delta_posture_wr_y + pre_posture_el_p + pre_posture_sh_p + pre_posture_sh_y + pre_posture_wr_y + pre_wrist_range_wr_y + track_err_transport + transport_grip_sd + transport_jerk_rms + transport_speed_med,1
+train_direction,tree,delta_posture_sh_r + delta_posture_sh_y + delta_posture_wr_y + pre_posture_el_p + pre_posture_sh_r + pre_posture_wr_r + pre_speed_ratio + track_err_transport + transport_grip_sd + transport_jerk_rms + transport_speed_med,1
+train_direction,tree,delta_posture_sh_r + delta_posture_sh_y + delta_posture_wr_y + pre_posture_el_p + pre_posture_sh_r + pre_posture_wr_y + pre_wrist_range_wr_y + track_err_transport + transport_grip_sd + transport_jerk_rms + transport_speed_med,1
+train_direction,tree,delta_posture_sh_r + delta_posture_sh_y + delta_posture_wr_y + pre_posture_el_p + pre_posture_wr_y + pre_speed_ratio + pre_wrist_range_wr_y + track_err_transport + transport_grip_sd + transport_speed_med,1
+train_direction,tree,delta_posture_sh_r + delta_posture_sh_y + delta_posture_wr_y + pre_posture_sh_r + pre_posture_wr_y + pre_speed_ratio + track_err_transport + transport_grip_sd + transport_jerk_rms + transport_speed_med,1
+train_direction,tree,delta_posture_sh_r + delta_posture_sh_y + delta_posture_wr_y + pre_posture_wr_r + pre_posture_wr_y + pre_speed_ratio + pre_wrist_range_wr_y + track_err_transport + transport_jerk_rms + transport_speed_med,1
