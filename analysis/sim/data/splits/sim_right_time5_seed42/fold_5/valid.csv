@@ -1,0 +1,9 @@
+episode_id,episode_index,label,path,status
+episode_000007,7,1,success/episode_000007.csv,판정
+episode_000011,11,0,fail/episode_000011.csv,미판정
+episode_000012,12,1,success/episode_000012.csv,판정
+episode_000016,16,0,fail/episode_000016.csv,판정
+episode_000030,30,1,success/episode_000030.csv,판정
+episode_000042,42,0,fail/episode_000042.csv,판정
+episode_000046,46,0,fail/episode_000046.csv,판정
+episode_000051,51,0,fail/episode_000051.csv,미판정
