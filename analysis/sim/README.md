@@ -1,5 +1,15 @@
 # Sim exp04~07 재실행
 
+## exp09 · Real과 Sim 작업 손의 특징 영향도
+
+Real 왼손과 Sim 오른손의 65개 특징을 같은 시간창으로 측정했다. 각 환경의 개발 에피소드에서 별도로 학습한 모델의 표준화 계수, 성공·실패 평균 차이, 검증 균형 정확도 기준 순열 중요도를 비교한다. 보고서 후반에는 기존 Sim 고정 시험 9개에서 오판을 이끈 특징을 에피소드별로 정리했다.
+
+[한국어 결과보고서](runs/20261206_142046_095466/real_sim_report.md) · [통합 요약 그림](runs/20261206_142046_095466/real_sim_overview.png) · [전체 65개 통합 그림](runs/20261206_142046_095466/real_sim_all_features.png)
+
+아래 가상환경 설치 후 `analysis/sim`에서 `..\..\.venv-sim\Scripts\python.exe -E -s -B -X utf8 -m src.experiment.run_real_sim_influence`로 재실행한다. 보관한 결과를 검증하려면 같은 명령 뒤에 `--verify runs/20261206_142046_095466`을 붙인다.
+
+## exp04~07 실행 환경과 절차
+
 저장소 루트에서 Windows PowerShell과 64비트 Python 3.10을 사용한다. 최초 실험 환경은 Python 3.10.11이며, 한국어 산점도는 Windows의 맑은 고딕을 사용한다. 가상환경과 패키지 설치 후 마지막 줄을 실행할 때마다 새 배치 두 개를 만든다.
 
 ```powershell
