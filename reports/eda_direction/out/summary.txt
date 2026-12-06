@@ -1,0 +1,17 @@
+n_features: 27
+pearson_r: 0.12354685199098422
+spearman_r: 0.0824175824175823
+same_sign: 13
+both_sig: 1
+both_sig_flip: 1
+sig_real_only: 5
+sig_sim_only: 3
+cliff_pearson_r: 0.12866556300224175
+cliff_same_sign: 13
+verdict_counts: {'방향 미정': 21, '한쪽만 확정': 5, '확정 반전': 1}
+cliff_sign_agree_with_d_real: 27
+cliff_sign_agree_with_d_sim: 25
+null_r_95pct: (np.float64(-0.45), np.float64(0.471))
+perm_p_two_sided: 0.619
+events_missing: {'real': 0, 'sim': 0}
+arm_detected: {('real', 'left'): 48, ('sim', 'right'): 43}

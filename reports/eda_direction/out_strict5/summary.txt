@@ -1,0 +1,19 @@
+A real vs 세민 기준값 최대 절대차: {'approach_track_err_std': 1.8735013540549517e-16, 'novel_finger_sync_at_grasplift_mean': 1.9081958235744878e-16, 'novel_lift_closure_slope': 1.8431436932253575e-16, 'carry_right_vy_mean': 4.776994771971133e-16, 'novel_post_release_omega_max': 5.395683899678261e-14}
+A 결측: {'approach_track_err_std': {'real': 0, 'sim': 0}, 'novel_finger_sync_at_grasplift_mean': {'real': 0, 'sim': 0}, 'novel_lift_closure_slope': {'real': 0, 'sim': 2}, 'carry_right_vy_mean': {'real': 0, 'sim': 0}, 'novel_post_release_omega_max': {'real': 0, 'sim': 0}}
+B 입력: analysis\sim\runs\20261204_181235_344010\sim_episode_features.csv
+
+[A]
+                               feature  d_real  d_lo_real  d_hi_real  cliff_real  d_sim  d_lo_sim  d_hi_sim  cliff_sim             판정
+0               approach_track_err_std   -1.28      -1.84      -0.82       -0.63   0.02     -0.58      0.68       0.03  한쪽만 확정(부호 반대)
+1  novel_finger_sync_at_grasplift_mean    1.26       0.66       2.04        0.64  -0.60     -1.02     -0.09      -0.18  한쪽만 확정(부호 반대)
+2             novel_lift_closure_slope    1.03       0.54       1.61        0.57  -0.08     -0.68      0.54      -0.02  한쪽만 확정(부호 반대)
+3                  carry_right_vy_mean   -1.04      -1.78      -0.41       -0.54   0.21     -0.41      0.70       0.00  한쪽만 확정(부호 반대)
+4         novel_post_release_omega_max    1.22       0.71       1.90        0.62  -0.63     -1.32     -0.06      -0.39          확정 반전
+
+[B]
+                               feature  d_real  d_lo_real  d_hi_real  cliff_real  d_sim  d_lo_sim  d_hi_sim  cliff_sim             판정
+0               approach_track_err_std   -1.28      -1.86      -0.85       -0.63   0.00     -0.62      0.69       0.00  한쪽만 확정(부호 반대)
+1  novel_finger_sync_at_grasplift_mean    1.26       0.66       2.04        0.64  -0.50     -0.90     -0.03      -0.16  한쪽만 확정(부호 반대)
+2             novel_lift_closure_slope    1.03       0.54       1.65        0.57  -0.41     -1.17      0.21      -0.22  한쪽만 확정(부호 반대)
+3                  carry_right_vy_mean   -1.04      -1.82      -0.48       -0.54  -0.12     -0.76      0.44      -0.16  한쪽만 확정(부호 같음)
+4         novel_post_release_omega_max    1.22       0.70       1.87        0.62  -0.63     -1.30     -0.05      -0.39          확정 반전
