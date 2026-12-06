@@ -1,0 +1,2 @@
+model,n,accuracy,balanced_accuracy,macro_f1,failure_recall,success_recall,roc_auc_success,fail_as_fail,fail_as_success,success_as_fail,success_as_success,total,abstained,coverage,all_episode_correct_fraction
+logreg-l1,38,0.5789473684210527,0.5710144927536231,0.5681818181818181,0.6086956521739131,0.5333333333333333,0.6333333333333334,14,9,7,8,43,5,0.8837209302325582,0.5116279069767442

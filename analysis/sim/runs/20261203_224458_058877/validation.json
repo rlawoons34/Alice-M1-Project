@@ -1,0 +1,71 @@
+{
+  "passed": true,
+  "total": 43,
+  "labels": {
+    "0": 26,
+    "1": 17
+  },
+  "models": {
+    "lda": {
+      "oof_rows": 43,
+      "unique_ids": 43,
+      "named_folds_verified": 5,
+      "inner_folds_verified": 15,
+      "confusion": [
+        [
+          15,
+          8
+        ],
+        [
+          6,
+          9
+        ]
+      ],
+      "point_count": 38,
+      "plotted_errors": 14,
+      "pairs": 10,
+      "pdf_pages_per_file": 2
+    },
+    "logreg-l1": {
+      "oof_rows": 43,
+      "unique_ids": 43,
+      "named_folds_verified": 5,
+      "inner_folds_verified": 15,
+      "confusion": [
+        [
+          14,
+          9
+        ],
+        [
+          7,
+          8
+        ]
+      ],
+      "point_count": 38,
+      "plotted_errors": 16,
+      "pairs": 10,
+      "pdf_pages_per_file": 2
+    },
+    "logreg-l2": {
+      "oof_rows": 43,
+      "unique_ids": 43,
+      "named_folds_verified": 5,
+      "inner_folds_verified": 15,
+      "confusion": [
+        [
+          17,
+          6
+        ],
+        [
+          8,
+          7
+        ]
+      ],
+      "point_count": 38,
+      "plotted_errors": 14,
+      "pairs": 10,
+      "pdf_pages_per_file": 2
+    }
+  },
+  "disagreement_count": 6
+}

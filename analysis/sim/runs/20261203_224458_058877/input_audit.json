@@ -1,0 +1,374 @@
+{
+  "header": [
+    "observation.state.l_sh_p",
+    "observation.state.l_sh_r",
+    "observation.state.l_sh_y",
+    "observation.state.l_el_p",
+    "observation.state.l_wr_y",
+    "observation.state.l_wr_p",
+    "observation.state.l_wr_r",
+    "observation.state.left_thumb",
+    "observation.state.left_thumb_aux",
+    "observation.state.left_index",
+    "observation.state.left_middle",
+    "observation.state.left_ring",
+    "observation.state.left_pinky",
+    "observation.state.r_sh_p",
+    "observation.state.r_sh_r",
+    "observation.state.r_sh_y",
+    "observation.state.r_el_p",
+    "observation.state.r_wr_y",
+    "observation.state.r_wr_p",
+    "observation.state.r_wr_r",
+    "observation.state.right_thumb",
+    "observation.state.right_thumb_aux",
+    "observation.state.right_index",
+    "observation.state.right_middle",
+    "observation.state.right_ring",
+    "observation.state.right_pinky",
+    "action.l_sh_p",
+    "action.l_sh_r",
+    "action.l_sh_y",
+    "action.l_el_p",
+    "action.l_wr_y",
+    "action.l_wr_p",
+    "action.l_wr_r",
+    "action.left_thumb",
+    "action.left_thumb_aux",
+    "action.left_index",
+    "action.left_middle",
+    "action.left_ring",
+    "action.left_pinky",
+    "action.r_sh_p",
+    "action.r_sh_r",
+    "action.r_sh_y",
+    "action.r_el_p",
+    "action.r_wr_y",
+    "action.r_wr_p",
+    "action.r_wr_r",
+    "action.right_thumb",
+    "action.right_thumb_aux",
+    "action.right_index",
+    "action.right_middle",
+    "action.right_ring",
+    "action.right_pinky",
+    "timestamp",
+    "frame_index",
+    "episode_index",
+    "index",
+    "task_index"
+  ],
+  "identical_headers": 43,
+  "unique_episode_indices": 43,
+  "unique_csv_hashes": 43,
+  "total_frames": 8343,
+  "all_finite": true,
+  "all_timestamps_strictly_increasing": true,
+  "dt_min_median_max_s": [
+    0.10604453870625363,
+    0.10741138560687347,
+    0.10741138560688057
+  ],
+  "missing_frame_indices": 0,
+  "duplicate_frame_indices": 0,
+  "chain": [
+    {
+      "name": "r_sh_p",
+      "joint_type": "revolute",
+      "parent_link": "torso_link",
+      "child_link": "right_arm_link_1",
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "origin_xyz": [
+        0.0,
+        -0.24,
+        0.0
+      ],
+      "origin_rpy": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "lower": -3.141592653589793,
+      "upper": 3.141592653589793,
+      "velocity": 13.3,
+      "effort": 120.0,
+      "mimic_joint": null,
+      "mimic_multiplier": null,
+      "mimic_offset": null
+    },
+    {
+      "name": "r_sh_r",
+      "joint_type": "revolute",
+      "parent_link": "right_arm_link_1",
+      "child_link": "right_arm_link_2",
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "origin_xyz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "origin_rpy": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "lower": -3.141592653589793,
+      "upper": 0.2617993877991494,
+      "velocity": 13.3,
+      "effort": 120.0,
+      "mimic_joint": null,
+      "mimic_multiplier": null,
+      "mimic_offset": null
+    },
+    {
+      "name": "r_sh_y",
+      "joint_type": "revolute",
+      "parent_link": "right_arm_link_2",
+      "child_link": "right_arm_link_3",
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "origin_xyz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "origin_rpy": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "lower": -1.3962634015954636,
+      "upper": 1.3962634015954636,
+      "velocity": 16.02,
+      "effort": 60.0,
+      "mimic_joint": null,
+      "mimic_multiplier": null,
+      "mimic_offset": null
+    },
+    {
+      "name": "r_el_p",
+      "joint_type": "revolute",
+      "parent_link": "right_arm_link_3",
+      "child_link": "right_arm_link_4",
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "origin_xyz": [
+        0.0,
+        0.0,
+        -0.26
+      ],
+      "origin_rpy": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "lower": -2.0943951023931953,
+      "upper": 0.0,
+      "velocity": 16.02,
+      "effort": 60.0,
+      "mimic_joint": null,
+      "mimic_multiplier": null,
+      "mimic_offset": null
+    },
+    {
+      "name": "r_wr_y",
+      "joint_type": "revolute",
+      "parent_link": "right_arm_link_4",
+      "child_link": "right_arm_link_5",
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "origin_xyz": [
+        0.0,
+        0.0,
+        -0.255
+      ],
+      "origin_rpy": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "lower": -1.3962634015954636,
+      "upper": 1.3962634015954636,
+      "velocity": 8.69,
+      "effort": 34.0,
+      "mimic_joint": null,
+      "mimic_multiplier": null,
+      "mimic_offset": null
+    },
+    {
+      "name": "r_wr_p",
+      "joint_type": "revolute",
+      "parent_link": "right_arm_link_5",
+      "child_link": "right_arm_link_6",
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "origin_xyz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "origin_rpy": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "lower": -0.6981317007977318,
+      "upper": 0.6981317007977318,
+      "velocity": 8.69,
+      "effort": 34.0,
+      "mimic_joint": null,
+      "mimic_multiplier": null,
+      "mimic_offset": null
+    },
+    {
+      "name": "r_wr_r",
+      "joint_type": "revolute",
+      "parent_link": "right_arm_link_6",
+      "child_link": "right_arm_link_7",
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "origin_xyz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "origin_rpy": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "lower": -0.3490658503988659,
+      "upper": 1.5707963267948966,
+      "velocity": 8.69,
+      "effort": 34.0,
+      "mimic_joint": null,
+      "mimic_multiplier": null,
+      "mimic_offset": null
+    },
+    {
+      "name": "r_hand",
+      "joint_type": "fixed",
+      "parent_link": "right_arm_link_7",
+      "child_link": "right_base_link",
+      "axis": null,
+      "origin_xyz": [
+        0.0,
+        0.0,
+        -0.077
+      ],
+      "origin_rpy": [
+        0.0,
+        3.1416,
+        -1.5708
+      ],
+      "lower": null,
+      "upper": null,
+      "velocity": null,
+      "effort": null,
+      "mimic_joint": null,
+      "mimic_multiplier": null,
+      "mimic_offset": null
+    }
+  ],
+  "units": "시간 s, URDF origin xyz m·rpy rad, 회전축 단위벡터·관절각 rad. CSV 자체 단위 메타데이터 부재. 별도 센서 보정 미검증.",
+  "arm_ranges_rad": {
+    "state": {
+      "r_sh_p": {
+        "min": -0.7615,
+        "max": -0.0816,
+        "outside_urdf_limits": 0
+      },
+      "r_sh_r": {
+        "min": -0.3997,
+        "max": 0.1619,
+        "outside_urdf_limits": 0
+      },
+      "r_sh_y": {
+        "min": -0.0621,
+        "max": 0.5093,
+        "outside_urdf_limits": 0
+      },
+      "r_el_p": {
+        "min": -1.4616,
+        "max": -0.129,
+        "outside_urdf_limits": 0
+      },
+      "r_wr_y": {
+        "min": 0.0452,
+        "max": 0.821,
+        "outside_urdf_limits": 0
+      },
+      "r_wr_p": {
+        "min": -0.2096,
+        "max": 0.3487,
+        "outside_urdf_limits": 0
+      },
+      "r_wr_r": {
+        "min": -0.3111,
+        "max": 0.11,
+        "outside_urdf_limits": 0
+      }
+    },
+    "action": {
+      "r_sh_p": {
+        "min": -1.1813815,
+        "max": -0.035223916,
+        "outside_urdf_limits": 0
+      },
+      "r_sh_r": {
+        "min": -0.4477395,
+        "max": 0.17453292,
+        "outside_urdf_limits": 0
+      },
+      "r_sh_y": {
+        "min": -0.35047764,
+        "max": 0.59785336,
+        "outside_urdf_limits": 0
+      },
+      "r_el_p": {
+        "min": -1.3962634,
+        "max": -0.028284507,
+        "outside_urdf_limits": 0
+      },
+      "r_wr_y": {
+        "min": 0.009449423,
+        "max": 1.254685,
+        "outside_urdf_limits": 0
+      },
+      "r_wr_p": {
+        "min": -0.5764062,
+        "max": 0.5740531,
+        "outside_urdf_limits": 0
+      },
+      "r_wr_r": {
+        "min": -0.2617994,
+        "max": 0.28237882,
+        "outside_urdf_limits": 0
+      }
+    }
+  },
+  "units_check": "URDF 해석과 범위 대조, CSV 수집기 단위 표기 없음."
+}

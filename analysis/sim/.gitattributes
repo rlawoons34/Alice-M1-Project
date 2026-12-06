@@ -1,0 +1,6 @@
+src/** -text
+experiments/** -text
+data/splits/** -text
+runs/** -text
+references/** -text
+assets/** -text

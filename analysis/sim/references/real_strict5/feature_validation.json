@@ -1,0 +1,19 @@
+{
+  "extracted_rows": 40,
+  "reference_rows": 40,
+  "missing_from_extraction": [],
+  "missing_from_reference": [],
+  "extracted_duplicate_rows": 0,
+  "reference_duplicate_rows": 0,
+  "atol": 1e-09,
+  "rtol": 0,
+  "max_absolute_difference": {
+    "approach_track_err_std": 9.020562075079397e-17,
+    "novel_finger_sync_at_grasplift_mean": 9.71445146547012e-17,
+    "novel_lift_closure_slope": 1.0473392986209973e-16,
+    "carry_right_vy_mean": 4.776994771971133e-16,
+    "novel_post_release_omega_max": 4.340972026284362e-14
+  },
+  "values_compared": 200,
+  "passed": true
+}

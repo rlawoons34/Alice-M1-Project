@@ -1,0 +1,603 @@
+{
+  "parameters": {
+    "name": "KMeansClassifier",
+    "k": [
+      2,
+      3
+    ],
+    "n_init": 10,
+    "random_state": 42,
+    "max_iter": 300,
+    "tol": 0.0001
+  },
+  "fold_selection": [
+    {
+      "stage": "exp07",
+      "tag": "edit_right_thumb_aux_pre_sd",
+      "k": 3,
+      "feature_order": [
+        "right_thumb_aux_pre_sd"
+      ],
+      "train_ids": [
+        "episode_000003",
+        "episode_000004",
+        "episode_000007",
+        "episode_000009",
+        "episode_000011",
+        "episode_000013",
+        "episode_000014",
+        "episode_000017",
+        "episode_000018",
+        "episode_000023",
+        "episode_000024",
+        "episode_000025",
+        "episode_000029",
+        "episode_000030",
+        "episode_000034",
+        "episode_000035",
+        "episode_000036",
+        "episode_000038",
+        "episode_000041",
+        "episode_000042",
+        "episode_000046",
+        "episode_000047",
+        "episode_000048",
+        "episode_000049",
+        "episode_000050",
+        "episode_000052",
+        "episode_000055"
+      ],
+      "median": [
+        0.11650919088776829
+      ],
+      "scale": [
+        0.04458354366267208
+      ],
+      "mean": [
+        0.08983370436326978
+      ],
+      "cluster_train_counts_fail_success": [
+        [
+          5,
+          9
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          8,
+          0
+        ]
+      ],
+      "cluster_labels": [
+        1,
+        0,
+        0
+      ],
+      "centers_standardized": [
+        [
+          0.7998013341838845
+        ],
+        [
+          -1.7907060273385575
+        ],
+        [
+          -0.2804610677352017
+        ]
+      ],
+      "centers_raw_units": [
+        [
+          0.12549168206732036
+        ],
+        [
+          0.009997684006411128
+        ],
+        [
+          0.07732975610421777
+        ]
+      ],
+      "inner_ba": 0.7944444444444444,
+      "inner_f1": 0.769155844155844,
+      "rationale": "pair_056에서 상대 특징 제거. 단독 신호의 설명력 확인"
+    },
+    {
+      "stage": "exp07",
+      "tag": "edit_right_thumb_aux_pre_track",
+      "k": 2,
+      "feature_order": [
+        "right_thumb_aux_pre_track"
+      ],
+      "train_ids": [
+        "episode_000003",
+        "episode_000004",
+        "episode_000006",
+        "episode_000007",
+        "episode_000011",
+        "episode_000013",
+        "episode_000014",
+        "episode_000015",
+        "episode_000016",
+        "episode_000017",
+        "episode_000021",
+        "episode_000023",
+        "episode_000024",
+        "episode_000025",
+        "episode_000029",
+        "episode_000034",
+        "episode_000035",
+        "episode_000036",
+        "episode_000038",
+        "episode_000040",
+        "episode_000042",
+        "episode_000046",
+        "episode_000048",
+        "episode_000050",
+        "episode_000051",
+        "episode_000052",
+        "episode_000053"
+      ],
+      "median": [
+        0.22234743941705
+      ],
+      "scale": [
+        0.1311235457133559
+      ],
+      "mean": [
+        0.20210143718732765
+      ],
+      "cluster_train_counts_fail_success": [
+        [
+          6,
+          9
+        ],
+        [
+          11,
+          1
+        ]
+      ],
+      "cluster_labels": [
+        1,
+        0
+      ],
+      "centers_standardized": [
+        [
+          0.8078613987795834
+        ],
+        [
+          -1.0098267484744796
+        ]
+      ],
+      "centers_raw_units": [
+        [
+          0.308031088240258
+        ],
+        [
+          0.06968937337116465
+        ]
+      ],
+      "inner_ba": 0.7666666666666666,
+      "inner_f1": 0.7305555555555555,
+      "rationale": "pair_042에서 상대 특징 제거. 단독 신호의 설명력 확인"
+    },
+    {
+      "stage": "exp07",
+      "tag": "edit_right_thumb_aux_pre_track",
+      "k": 2,
+      "feature_order": [
+        "right_thumb_aux_pre_track"
+      ],
+      "train_ids": [
+        "episode_000003",
+        "episode_000004",
+        "episode_000006",
+        "episode_000009",
+        "episode_000011",
+        "episode_000013",
+        "episode_000015",
+        "episode_000016",
+        "episode_000017",
+        "episode_000018",
+        "episode_000021",
+        "episode_000023",
+        "episode_000024",
+        "episode_000025",
+        "episode_000030",
+        "episode_000034",
+        "episode_000038",
+        "episode_000040",
+        "episode_000041",
+        "episode_000042",
+        "episode_000046",
+        "episode_000047",
+        "episode_000048",
+        "episode_000049",
+        "episode_000051",
+        "episode_000053",
+        "episode_000055"
+      ],
+      "median": [
+        0.13465860986680878
+      ],
+      "scale": [
+        0.11779393601421015
+      ],
+      "mean": [
+        0.17614299112308757
+      ],
+      "cluster_train_counts_fail_success": [
+        [
+          14,
+          2
+        ],
+        [
+          3,
+          8
+        ]
+      ],
+      "cluster_labels": [
+        0,
+        1
+      ],
+      "centers_standardized": [
+        [
+          -0.7143305347958877
+        ],
+        [
+          1.039026232430382
+        ]
+      ],
+      "centers_raw_units": [
+        [
+          0.09199918581434426
+        ],
+        [
+          0.29853398066307785
+        ]
+      ],
+      "inner_ba": 0.8055555555555555,
+      "inner_f1": 0.803846153846154,
+      "rationale": "pair_042에서 상대 특징 제거. 단독 신호의 설명력 확인"
+    },
+    {
+      "stage": "exp07",
+      "tag": "edit_grasp_palm_jerk_mean+lift_hand_closure_mean+carry_palm_acc_std",
+      "k": 3,
+      "feature_order": [
+        "grasp_palm_jerk_mean",
+        "lift_hand_closure_mean",
+        "carry_palm_acc_std"
+      ],
+      "train_ids": [
+        "episode_000003",
+        "episode_000006",
+        "episode_000007",
+        "episode_000009",
+        "episode_000011",
+        "episode_000014",
+        "episode_000015",
+        "episode_000016",
+        "episode_000018",
+        "episode_000021",
+        "episode_000023",
+        "episode_000024",
+        "episode_000029",
+        "episode_000030",
+        "episode_000035",
+        "episode_000036",
+        "episode_000040",
+        "episode_000041",
+        "episode_000042",
+        "episode_000046",
+        "episode_000047",
+        "episode_000049",
+        "episode_000050",
+        "episode_000051",
+        "episode_000052",
+        "episode_000053",
+        "episode_000055"
+      ],
+      "median": [
+        0.24552576508359605,
+        0.6838296296296298,
+        0.05902145086953299
+      ],
+      "scale": [
+        0.330834571362835,
+        0.07485157812631447,
+        0.018595118232759455
+      ],
+      "mean": [
+        0.4262551677814279,
+        0.6748430401758285,
+        0.060294708774303124
+      ],
+      "cluster_train_counts_fail_success": [
+        [
+          7,
+          0
+        ],
+        [
+          7,
+          5
+        ],
+        [
+          2,
+          6
+        ]
+      ],
+      "cluster_labels": [
+        0,
+        0,
+        1
+      ],
+      "centers_standardized": [
+        [
+          1.445428707349785,
+          0.46956278357170333,
+          0.5489509425692563
+        ],
+        [
+          -0.7220627233177157,
+          0.24052451015350426,
+          0.4824581421372075
+        ],
+        [
+          -0.18165603395448904,
+          -0.7716542008554959,
+          -1.2040192879539118
+        ]
+      ],
+      "centers_raw_units": [
+        [
+          0.9044529546130307,
+          0.7099905555555556,
+          0.07050251645536319
+        ],
+        [
+          0.1873718562155301,
+          0.6928466793388771,
+          0.06926607496970197
+        ],
+        [
+          0.3661570716526219,
+          0.6170835054739946,
+          0.03790582776027728
+        ]
+      ],
+      "inner_ba": 0.8166666666666668,
+      "inner_f1": 0.8110389610389611,
+      "rationale": "pair_015에 lift_hand_closure_mean 추가. 기존 쌍에 보완 정보가 있는지 평가"
+    },
+    {
+      "stage": "exp07",
+      "tag": "edit_grasp_palm_jerk_std+right_pinky_post_retrace+release_palm_vnorm",
+      "k": 3,
+      "feature_order": [
+        "grasp_palm_jerk_std",
+        "right_pinky_post_retrace",
+        "release_palm_vnorm"
+      ],
+      "train_ids": [
+        "episode_000004",
+        "episode_000006",
+        "episode_000007",
+        "episode_000009",
+        "episode_000013",
+        "episode_000014",
+        "episode_000015",
+        "episode_000016",
+        "episode_000017",
+        "episode_000018",
+        "episode_000021",
+        "episode_000025",
+        "episode_000029",
+        "episode_000030",
+        "episode_000034",
+        "episode_000035",
+        "episode_000036",
+        "episode_000038",
+        "episode_000040",
+        "episode_000041",
+        "episode_000047",
+        "episode_000048",
+        "episode_000049",
+        "episode_000050",
+        "episode_000051",
+        "episode_000052",
+        "episode_000053",
+        "episode_000055"
+      ],
+      "median": [
+        0.16945101800999895,
+        0.0,
+        0.02229697130971271
+      ],
+      "scale": [
+        0.21313637551117603,
+        0.00020733866607311422,
+        0.009837662964453707
+      ],
+      "mean": [
+        0.236012631136235,
+        0.00010685714285715159,
+        0.025166296280466936
+      ],
+      "cluster_train_counts_fail_success": [
+        [
+          7,
+          11
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          4,
+          0
+        ]
+      ],
+      "cluster_labels": [
+        1,
+        0,
+        0
+      ],
+      "centers_standardized": [
+        [
+          -0.22500979516778014,
+          -0.515374893072126,
+          -0.2863854804748709
+        ],
+        [
+          0.25962404924518095,
+          1.8897079412643385,
+          -0.4905505919301123
+        ],
+        [
+          0.6231080043872397,
+          -0.5153748930719402,
+          2.0245605500320867
+        ]
+      ],
+      "centers_raw_units": [
+        [
+          0.1880548589396622,
+          3.1035287187397564e-18,
+          0.022348932445642018
+        ],
+        [
+          0.29134795998788793,
+          0.0004986666666666705,
+          0.020340424890045228
+        ],
+        [
+          0.36881961274333325,
+          4.163336342344337e-17,
+          0.04508324062281162
+        ]
+      ],
+      "inner_ba": 0.8222222222222223,
+      "inner_f1": 0.7833333333333333,
+      "rationale": "pair_134에 release_palm_vnorm 추가. 기존 쌍에 보완 정보가 있는지 평가"
+    }
+  ],
+  "dev_refit": {
+    "stage": "exp07",
+    "tag": "edit_right_pinky_pre_track+right_thumb_at_release+release_palm_vnorm",
+    "k": 3,
+    "feature_order": [
+      "right_pinky_pre_track",
+      "right_thumb_at_release",
+      "release_palm_vnorm"
+    ],
+    "train_ids": [
+      "episode_000003",
+      "episode_000004",
+      "episode_000006",
+      "episode_000007",
+      "episode_000009",
+      "episode_000011",
+      "episode_000013",
+      "episode_000014",
+      "episode_000015",
+      "episode_000016",
+      "episode_000017",
+      "episode_000018",
+      "episode_000021",
+      "episode_000023",
+      "episode_000024",
+      "episode_000025",
+      "episode_000029",
+      "episode_000030",
+      "episode_000034",
+      "episode_000035",
+      "episode_000036",
+      "episode_000038",
+      "episode_000040",
+      "episode_000041",
+      "episode_000042",
+      "episode_000046",
+      "episode_000047",
+      "episode_000048",
+      "episode_000049",
+      "episode_000050",
+      "episode_000051",
+      "episode_000052",
+      "episode_000053",
+      "episode_000055"
+    ],
+    "median": [
+      0.5762973625593752,
+      0.00285,
+      0.02217045696600138
+    ],
+    "scale": [
+      0.12048304674710096,
+      0.0041422416745001,
+      0.009796501210539318
+    ],
+    "mean": [
+      0.5298201485610803,
+      0.004164705882352941,
+      0.024753291157275824
+    ],
+    "cluster_train_counts_fail_success": [
+      [
+        0,
+        4
+      ],
+      [
+        13,
+        8
+      ],
+      [
+        8,
+        1
+      ]
+    ],
+    "cluster_labels": [
+      1,
+      0,
+      0
+    ],
+    "centers_standardized": [
+      [
+        -0.5293170839712199,
+        2.3562831154280643,
+        -0.6035370744224183
+      ],
+      [
+        0.6306791861162465,
+        -0.11218705205292576,
+        0.33493560915802395
+      ],
+      [
+        -1.2363327302840348,
+        -0.7854671520667573,
+        -0.5132777216254253
+      ]
+    ],
+    "centers_raw_units": [
+      [
+        0.4660464135889366,
+        0.013925,
+        0.018840739477091244
+      ],
+      [
+        0.6058062984243476,
+        0.0037,
+        0.02803448825784513
+      ],
+      [
+        0.38086301442329795,
+        0.0009111111111111112,
+        0.019724965336029483
+      ]
+    ],
+    "inner_ba": 0.7869047619047619,
+    "inner_f1": 0.773803538509421,
+    "rationale": "pair_047에 right_thumb_at_release 추가. 기존 쌍에 보완 정보가 있는지 평가"
+  },
+  "shared_fold_evidence": "../../fold_N/sim_fold_evidence.json",
+  "evidence_template": true
+}

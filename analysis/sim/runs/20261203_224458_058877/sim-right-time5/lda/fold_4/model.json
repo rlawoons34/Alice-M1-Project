@@ -1,0 +1,294 @@
+{
+  "fold": 4,
+  "train_ids": [
+    "episode_000003",
+    "episode_000004",
+    "episode_000006",
+    "episode_000007",
+    "episode_000011",
+    "episode_000012",
+    "episode_000013",
+    "episode_000014",
+    "episode_000015",
+    "episode_000016",
+    "episode_000017",
+    "episode_000018",
+    "episode_000022",
+    "episode_000023",
+    "episode_000024",
+    "episode_000025",
+    "episode_000026",
+    "episode_000027",
+    "episode_000029",
+    "episode_000030",
+    "episode_000031",
+    "episode_000033",
+    "episode_000035",
+    "episode_000036",
+    "episode_000037",
+    "episode_000038",
+    "episode_000042",
+    "episode_000045",
+    "episode_000046",
+    "episode_000047",
+    "episode_000049",
+    "episode_000050",
+    "episode_000051",
+    "episode_000052",
+    "episode_000053"
+  ],
+  "valid_ids": [
+    "episode_000009",
+    "episode_000019",
+    "episode_000021",
+    "episode_000034",
+    "episode_000040",
+    "episode_000041",
+    "episode_000048",
+    "episode_000055"
+  ],
+  "fit_ids": [
+    "episode_000004",
+    "episode_000006",
+    "episode_000007",
+    "episode_000012",
+    "episode_000013",
+    "episode_000015",
+    "episode_000016",
+    "episode_000017",
+    "episode_000018",
+    "episode_000022",
+    "episode_000023",
+    "episode_000024",
+    "episode_000025",
+    "episode_000026",
+    "episode_000027",
+    "episode_000029",
+    "episode_000030",
+    "episode_000031",
+    "episode_000033",
+    "episode_000035",
+    "episode_000036",
+    "episode_000037",
+    "episode_000038",
+    "episode_000042",
+    "episode_000045",
+    "episode_000046",
+    "episode_000047",
+    "episode_000049",
+    "episode_000050",
+    "episode_000052",
+    "episode_000053"
+  ],
+  "inner_splits": [
+    {
+      "train": [
+        "episode_000004",
+        "episode_000006",
+        "episode_000012",
+        "episode_000013",
+        "episode_000015",
+        "episode_000016",
+        "episode_000017",
+        "episode_000018",
+        "episode_000022",
+        "episode_000023",
+        "episode_000029",
+        "episode_000030",
+        "episode_000033",
+        "episode_000035",
+        "episode_000036",
+        "episode_000037",
+        "episode_000038",
+        "episode_000042",
+        "episode_000052",
+        "episode_000053"
+      ],
+      "valid": [
+        "episode_000007",
+        "episode_000024",
+        "episode_000025",
+        "episode_000026",
+        "episode_000027",
+        "episode_000031",
+        "episode_000045",
+        "episode_000046",
+        "episode_000047",
+        "episode_000049",
+        "episode_000050"
+      ]
+    },
+    {
+      "train": [
+        "episode_000004",
+        "episode_000006",
+        "episode_000007",
+        "episode_000016",
+        "episode_000017",
+        "episode_000024",
+        "episode_000025",
+        "episode_000026",
+        "episode_000027",
+        "episode_000029",
+        "episode_000030",
+        "episode_000031",
+        "episode_000035",
+        "episode_000036",
+        "episode_000037",
+        "episode_000042",
+        "episode_000045",
+        "episode_000046",
+        "episode_000047",
+        "episode_000049",
+        "episode_000050"
+      ],
+      "valid": [
+        "episode_000012",
+        "episode_000013",
+        "episode_000015",
+        "episode_000018",
+        "episode_000022",
+        "episode_000023",
+        "episode_000033",
+        "episode_000038",
+        "episode_000052",
+        "episode_000053"
+      ]
+    },
+    {
+      "train": [
+        "episode_000007",
+        "episode_000012",
+        "episode_000013",
+        "episode_000015",
+        "episode_000018",
+        "episode_000022",
+        "episode_000023",
+        "episode_000024",
+        "episode_000025",
+        "episode_000026",
+        "episode_000027",
+        "episode_000031",
+        "episode_000033",
+        "episode_000038",
+        "episode_000045",
+        "episode_000046",
+        "episode_000047",
+        "episode_000049",
+        "episode_000050",
+        "episode_000052",
+        "episode_000053"
+      ],
+      "valid": [
+        "episode_000004",
+        "episode_000006",
+        "episode_000016",
+        "episode_000017",
+        "episode_000029",
+        "episode_000030",
+        "episode_000035",
+        "episode_000036",
+        "episode_000037",
+        "episode_000042"
+      ]
+    }
+  ],
+  "inner_candidates": [
+    {
+      "parameters": {
+        "shrinkage": null
+      },
+      "fold_balanced_accuracy": [
+        0.5166666666666667,
+        0.3333333333333333,
+        0.5833333333333333
+      ],
+      "mean_balanced_accuracy": 0.4777777777777778,
+      "mean_fraction": "43/90"
+    },
+    {
+      "parameters": {
+        "shrinkage": "auto"
+      },
+      "fold_balanced_accuracy": [
+        0.5,
+        0.5416666666666666,
+        0.5833333333333333
+      ],
+      "mean_balanced_accuracy": 0.5416666666666666,
+      "mean_fraction": "13/24"
+    }
+  ],
+  "selected": {
+    "shrinkage": "auto"
+  },
+  "classifier": "LinearDiscriminantAnalysis",
+  "parameters": {
+    "covariance_estimator": null,
+    "n_components": null,
+    "priors": null,
+    "shrinkage": "auto",
+    "solver": "lsqr",
+    "store_covariance": false,
+    "tol": 0.0001
+  },
+  "class_order": [
+    0,
+    1
+  ],
+  "feature_order": [
+    "approach_right_arm_tracking_norm_std_rad",
+    "grasplift_right_four_finger_spread_mean_rad",
+    "lift_right_hand_closure_slope_rad_s",
+    "carry_right_palm_signed_vy_mean_m_s",
+    "postrelease_right_palm_omega_max_040s_rad_s"
+  ],
+  "scaler_parameters": {
+    "copy": true,
+    "with_mean": true,
+    "with_std": true
+  },
+  "scaler_mean": [
+    0.3299410143932496,
+    0.15655989543814092,
+    0.09107169789621074,
+    0.06619419535046842,
+    0.23169665528355954
+  ],
+  "scaler_scale": [
+    0.05130725212246036,
+    0.05269559291382949,
+    0.0426384813076948,
+    0.012228879599522739,
+    0.1147263182931435
+  ],
+  "standardized_coef": [
+    [
+      0.15666480288366824,
+      -0.34180613648204516,
+      -0.5328079934343413,
+      -0.4483993778418892,
+      -0.6055966371336602
+    ]
+  ],
+  "intercept": [
+    -0.40086916366894965
+  ],
+  "metrics": {
+    "n": 7,
+    "accuracy": 0.5714285714285714,
+    "balanced_accuracy": 0.7,
+    "macro_f1": 0.5714285714285714,
+    "failure_recall": 0.4,
+    "success_recall": 1.0,
+    "roc_auc_success": 0.8,
+    "fail_as_fail": 2,
+    "fail_as_success": 3,
+    "success_as_fail": 0,
+    "success_as_success": 2,
+    "total": 8,
+    "abstained": 1,
+    "coverage": 0.875,
+    "all_episode_correct_fraction": 0.5
+  }
+}

@@ -1,0 +1,219 @@
+{
+  "experiment_name": "exp02__5feat_strict5__logreg-l2_vs_linear-svm_vs_rbf-svm_vs_knn_vs_tree__nested-cv5",
+  "question": "세민님 Strict5를 고정했을 때 선형·비선형 분류기가 개발 에피소드의 실패를 얼마나 탐지하는가?",
+  "feature_groups": {
+    "strict5": [
+      "approach_track_err_std",
+      "novel_finger_sync_at_grasplift_mean",
+      "novel_lift_closure_slope",
+      "carry_right_vy_mean",
+      "novel_post_release_omega_max"
+    ]
+  },
+  "feature_source": {
+    "repository": "diagolden-k/Alice-M1-pick-place-analysis",
+    "commit": "cfde2472cf6ed25186b88eff22c2540b08371680",
+    "reference_files": [
+      "viz/outputs/episode_phase_features.csv",
+      "ml/outputs/novel_physics_features/novel_physics_features.csv"
+    ],
+    "reference_dev_csv": "tests/fixtures/strict5_development_reference.csv",
+    "coordinates": "torso_link → left_base_link, +Y 왼쪽. 프레임별 손 닫힘은 왼손 6개 측정각 절댓값 평균.",
+    "segmentation": "김세민/viz/phases.py의 estimate_phases가 손바닥 XYZ, 손 닫힘, timestamp로 phase를 추정한다. 놓기 후 각속도는 별도 손 닫힘 임계치로 정렬한다.",
+    "limitation": "원 선별 G4가 48개의 라벨을 사용했다. 현재 결과는 고정된 Strict5에 조건부인 분류기 비교다."
+  },
+  "feature_definitions": {
+    "approach_track_err_std": {
+      "definition_ko": "접근 중 팔 명령·실측 오차 크기의 시간 표준편차",
+      "source": "action, state",
+      "joints": [
+        "l_sh_p",
+        "l_sh_r",
+        "l_sh_y",
+        "l_el_p",
+        "l_wr_y",
+        "l_wr_p",
+        "l_wr_r"
+      ],
+      "window": "approach",
+      "formula": "std_t(norm2(action_t - state_t)), ddof=0",
+      "unit": "rad",
+      "axis": "Approach tracking error SD"
+    },
+    "novel_finger_sync_at_grasplift_mean": {
+      "definition_ko": "잡기와 들기 동안 네 손가락 굽힘각 절댓값의 손가락 간 표준편차를 시간 평균",
+      "source": "state",
+      "joints": [
+        "l_hand_index",
+        "l_hand_middle",
+        "l_hand_pinky",
+        "l_hand_ring"
+      ],
+      "window": "grasp 또는 lift",
+      "formula": "mean_t(std_f(abs(q_f,t))), ddof=0",
+      "unit": "rad",
+      "axis": "Grasp-lift finger spread"
+    },
+    "novel_lift_closure_slope": {
+      "definition_ko": "들기 구간에서 손 닫힘을 프레임 순서에 선형회귀한 기울기",
+      "source": "state",
+      "joints": [
+        "l_hand_index",
+        "l_hand_middle",
+        "l_hand_pinky",
+        "l_hand_ring",
+        "l_hand_thumb_y",
+        "l_hand_thumb_p"
+      ],
+      "window": "lift, 최소 3프레임",
+      "formula": "slope(mean_f(abs(q_f,t)) ~ frame)",
+      "unit": "rad/frame",
+      "axis": "Lift hand closure slope"
+    },
+    "carry_right_vy_mean": {
+      "definition_ko": "오른쪽으로 운반하는 구간의 손바닥 Y방향 평균속도",
+      "source": "state",
+      "joints": [
+        "l_sh_p",
+        "l_sh_r",
+        "l_sh_y",
+        "l_el_p",
+        "l_wr_y",
+        "l_wr_p",
+        "l_wr_r"
+      ],
+      "window": "carry_right",
+      "formula": "mean_t(gradient(palm_y, timestamp))",
+      "unit": "m/s",
+      "axis": "Carry palm Y velocity"
+    },
+    "novel_post_release_omega_max": {
+      "definition_ko": "손 열림 감지 직후 손바닥 회전속도 크기의 최댓값",
+      "source": "state",
+      "joints": [
+        "l_sh_p",
+        "l_sh_r",
+        "l_sh_y",
+        "l_el_p",
+        "l_wr_y",
+        "l_wr_p",
+        "l_wr_r",
+        "l_hand_index",
+        "l_hand_middle",
+        "l_hand_pinky",
+        "l_hand_ring",
+        "l_hand_thumb_y",
+        "l_hand_thumb_p"
+      ],
+      "window": "손 닫힘이 에피소드 범위의 55% 이상에 도달한 뒤 25% 이하가 되는 첫 프레임부터 최대 12프레임. 미검출 시 마지막 프레임(원본 정의).",
+      "formula": "max_t(norm2(vee((D-D.T)/2)/dt)), D=R_t @ R_previous.T",
+      "unit": "rad/s",
+      "axis": "Post-release peak angular speed"
+    }
+  },
+  "models": {
+    "logreg-l2": {
+      "name": "logistic_regression",
+      "parameters": {
+        "penalty": "l2",
+        "solver": "lbfgs",
+        "max_iter": 2000
+      },
+      "grid": {
+        "C": [
+          0.1,
+          1,
+          10
+        ]
+      }
+    },
+    "linear-svm": {
+      "name": "linear_svm",
+      "parameters": {},
+      "grid": {
+        "C": [
+          0.1,
+          1,
+          10
+        ]
+      }
+    },
+    "rbf-svm": {
+      "name": "rbf_svm",
+      "parameters": {
+        "kernel": "rbf"
+      },
+      "grid": {
+        "C": [
+          0.1,
+          1,
+          10
+        ],
+        "gamma": [
+          "scale",
+          0.05,
+          0.5
+        ]
+      }
+    },
+    "knn": {
+      "name": "knn",
+      "parameters": {
+        "weights": "uniform",
+        "p": 2,
+        "algorithm": "brute"
+      },
+      "grid": {
+        "n_neighbors": [
+          3,
+          5,
+          7
+        ]
+      }
+    },
+    "tree": {
+      "name": "decision_tree",
+      "parameters": {
+        "min_samples_leaf": 3,
+        "ccp_alpha": 0
+      },
+      "grid": {
+        "max_depth": [
+          2,
+          3
+        ]
+      }
+    }
+  },
+  "analysis": {
+    "dataset_root": "../dataset/26_2_machinelearning_1st_data",
+    "urdf": "../urdf_alice_m1/alice_m1_urdf/alice_m1.urdf",
+    "split_dir": "data/splits",
+    "split_source_commit": "a9b63db7494f40fcb0f49265f8788a7800ac6efd",
+    "unit": "episode",
+    "labels": {
+      "fail": 0,
+      "success": 1
+    },
+    "development": 40,
+    "excluded_holdout": 8,
+    "reason": "고정 test 에피소드는 특징 추출·학습·평가에서 제외",
+    "outer_folds": 5,
+    "outer_seed": 42,
+    "repeats": 1,
+    "inner_folds": 3,
+    "inner_seed": 42,
+    "selection": "각 외부 train에서 stratified 3-fold의 mean balanced_accuracy 최대. 동점이면 grid의 첫 조합.",
+    "score": "balanced_accuracy",
+    "preprocessing": "StandardScaler를 각 학습 부분에만 fit. 현재 데이터의 5개 입력은 유한해야 하며 결측 시 중단.",
+    "augmentation": false,
+    "weights": "class_weight=None (해당 모델); kNN uniform",
+    "metrics": "OOF 합산 및 fold별 정확도, 균형정확도, macro F1, 실패/성공 재현율과 혼동행렬. ROC AUC(성공 방향 점수, SVM은 decision_function)."
+  },
+  "visualization": {
+    "source": "oof_predictions.csv",
+    "pairs": "5개 특징의 10개 쌍, 실제 라벨·OOF 오분류 표시",
+    "comparison": "모델별 실패 재현율과 성공 재현율"
+  },
+  "output_root": "output_v2"
+}

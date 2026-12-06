@@ -1,0 +1,23 @@
+{
+  "raw": "../sim_test_features.csv",
+  "predictions": "../sim_test_predictions.csv",
+  "development_oof": "../sim_oof_predictions.csv",
+  "page_index": "sim_cluster_page_index.csv",
+  "plotted_points": "sim_cluster_plot_points.csv",
+  "cluster_pdf": "sim_cluster_plots.pdf",
+  "cluster_id_scope": "stage and training fold",
+  "holdout_feature_pairs": [
+    [
+      "right_pinky_pre_track",
+      "right_thumb_at_release"
+    ],
+    [
+      "right_pinky_pre_track",
+      "release_palm_vnorm"
+    ],
+    [
+      "right_thumb_at_release",
+      "release_palm_vnorm"
+    ]
+  ]
+}
