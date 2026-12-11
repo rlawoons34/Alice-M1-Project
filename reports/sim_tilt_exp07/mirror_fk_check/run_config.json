@@ -1,0 +1,74 @@
+{
+  "script": "src/analysis/mirror_fk_check.py",
+  "created": "2026-12-11T22:38:27",
+  "reflect": [
+    [
+      1.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      -1.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "sign_rule": "a' = S·v → λ=-1, a' = -S·v → λ=+1 (robot/mirror.py)",
+  "signs": {
+    "left": [
+      1,
+      -1,
+      -1,
+      1,
+      -1,
+      1,
+      -1
+    ],
+    "right": [
+      1,
+      -1,
+      -1,
+      1,
+      -1,
+      1,
+      -1
+    ]
+  },
+  "joints": [
+    "sh_p",
+    "sh_r",
+    "sh_y",
+    "el_p",
+    "wr_y",
+    "wr_p",
+    "wr_r"
+  ],
+  "matches_build_mirrored_data_FLIP": true,
+  "random": {
+    "n": 5000,
+    "seed": 0,
+    "range": "[-pi, pi] 균등"
+  },
+  "data": {
+    "real": {
+      "orig": "dataset/26_2_machinelearning_1st_data_real",
+      "mirrored": "data/mirrored/real_1st_mirrored_right",
+      "working_arm_orig": "left"
+    },
+    "sim": {
+      "orig": "dataset/26_2_machinelearning_2nd_data_sim",
+      "mirrored": "data/mirrored/sim_2nd_mirrored_left",
+      "working_arm_orig": "right"
+    }
+  },
+  "error_defs": {
+    "position": "‖p_dst(Λq) − S·p_src(q)‖ [m]",
+    "orientation": "2·arcsin(‖R_dst − M‖_F / 2√2), M = S·R_src·S [deg]"
+  },
+  "elapsed_s": 20.8
+}

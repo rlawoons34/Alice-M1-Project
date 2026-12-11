@@ -1,0 +1,133 @@
+{
+  "script": "src/analysis/preprocess_domain_leakage_check.py",
+  "created": "2026-12-11T22:39:20",
+  "settings": {
+    "common": {
+      "fc_hz": 3.0,
+      "butter_order": 2,
+      "grid_hz": 10.0,
+      "sg_window_s": 0.7,
+      "sg_order": 3
+    },
+    "native": {
+      "fc_hz": null,
+      "butter_order": 2,
+      "grid_hz": null,
+      "sg_window_s": null,
+      "sg_order": 3
+    }
+  },
+  "features": {
+    "pre1s_palm_speed_mean": [
+      "pre",
+      "m/s",
+      "놓기 직전 1 s 손바닥 속력 평균"
+    ],
+    "pre1s_palm_vz_mean": [
+      "pre",
+      "m/s",
+      "놓기 직전 1 s 손바닥 z속도 평균"
+    ],
+    "pre1s_palm_acc_rms": [
+      "pre",
+      "m/s²",
+      "놓기 직전 1 s 손바닥 가속도 크기 RMS"
+    ],
+    "pre1s_palm_omega_mean": [
+      "pre",
+      "rad/s",
+      "놓기 직전 1 s 손바닥 각속도 크기 평균"
+    ],
+    "transport_speed_peak": [
+      "pre",
+      "m/s",
+      "운반(잡기~놓기) 손바닥 최고 속력"
+    ],
+    "transport_jerk_p95": [
+      "pre",
+      "m/s³",
+      "운반 jerk 크기 95백분위"
+    ],
+    "transport_ldlj_v": [
+      "pre",
+      "-",
+      "운반 속력의 LDLJ-V (2 s 이상)"
+    ],
+    "transport_sparc_fc3": [
+      "pre",
+      "-",
+      "운반 속력의 SPARC, fc 3 Hz (2 s 이상)"
+    ],
+    "release_finger_open_rate_peak": [
+      "during",
+      "rad/s",
+      "놓기 ±0.5 s 손 닫힘 감소 속도 최댓값"
+    ],
+    "release_palm_height_rel": [
+      "during",
+      "m",
+      "놓은 높이 − 잡은 높이 (미분 없음, 대조)"
+    ]
+  },
+  "data": {
+    "real_orig": {
+      "domain": "real",
+      "version": "orig",
+      "root": "dataset/26_2_machinelearning_1st_data_real"
+    },
+    "sim_orig": {
+      "domain": "sim",
+      "version": "orig",
+      "root": "dataset/26_2_machinelearning_2nd_data_sim"
+    },
+    "real_mir": {
+      "domain": "real",
+      "version": "mir",
+      "root": "data/mirrored/real_1st_mirrored_right"
+    },
+    "sim_mir": {
+      "domain": "sim",
+      "version": "mir",
+      "root": "data/mirrored/sim_2nd_mirrored_left"
+    }
+  },
+  "subsample_dt_s": 0.10741138560687435,
+  "criteria": {
+    "rate_rho_min": 0.9,
+    "rate_rel_err_max": 0.25,
+    "domain_separation_flag": 0.6
+  },
+  "domain_rule_dt_s": 0.07,
+  "results": {
+    "rate_passed": [
+      "pre1s_palm_speed_mean",
+      "pre1s_palm_vz_mean",
+      "pre1s_palm_acc_rms",
+      "pre1s_palm_omega_mean",
+      "transport_speed_peak",
+      "transport_jerk_p95",
+      "transport_ldlj_v",
+      "transport_sparc_fc3",
+      "release_palm_height_rel"
+    ],
+    "domain_flagged": [
+      "pre1s_palm_speed_mean",
+      "pre1s_palm_vz_mean",
+      "pre1s_palm_acc_rms",
+      "transport_jerk_p95",
+      "transport_ldlj_v",
+      "transport_sparc_fc3",
+      "release_finger_open_rate_peak",
+      "release_palm_height_rel"
+    ],
+    "candidate_pool": [
+      "pre1s_palm_omega_mean",
+      "transport_speed_peak"
+    ]
+  },
+  "timing_ms": {
+    "median": 21.94355000028736,
+    "max": 41.29010000178823
+  },
+  "elapsed_s": 17.5
+}

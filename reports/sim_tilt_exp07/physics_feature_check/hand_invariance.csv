@@ -1,0 +1,3 @@
+﻿domain,max_abs_diff,nan_same,hand_detected_orig,hand_detected_mir
+real,0.0,True,left,right
+sim,1.4210854715202004e-14,True,right,left

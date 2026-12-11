@@ -29,3 +29,5 @@ outputs/
 output/
 *.joblib
 *.pkl
+# Mirrored copies of the raw CSVs (rebuild with src/dataset_split/build_mirrored_data.py)
+data/mirrored/
