@@ -1,0 +1,12 @@
+﻿model,feature,n_outer,n_positive,n_negative,n_same_sign_max,coef_median,coef_p05,coef_p95,final_model_coef,direction
+logistic_regression_l2__tilt_omega,release_object_tilt_deg,60,0,60,60,-0.0705996142893709,-1.018737063484903,-0.044341724758419555,-0.06654021569190431,클수록 실패 쪽
+logistic_regression_l2__tilt_omega,release_palm_omegaxy_mean_rad_s,60,0,60,60,-0.0550129829688672,-0.523469160648339,-0.020655606160419705,-0.03680163233266927,클수록 실패 쪽
+shrinkage_lda__tilt_omega,release_object_tilt_deg,60,0,60,60,-0.7701291505810328,-1.3477725529632467,-0.5038555606915441,-0.8124789346496353,클수록 실패 쪽
+shrinkage_lda__tilt_omega,release_palm_omegaxy_mean_rad_s,60,0,60,60,-0.48025356578443823,-0.7056358391995957,-0.2842827979863588,-0.4902757971747551,클수록 실패 쪽
+logistic_regression_l2__tilt_omega_impact,release_object_tilt_deg,60,0,60,60,-0.7288714314390093,-1.4338935025531234,-0.05006958911576948,-0.8598227907524757,클수록 실패 쪽
+logistic_regression_l2__tilt_omega_impact,release_palm_omegaxy_mean_rad_s,60,0,60,60,-0.2641509201993466,-0.5790954612254423,-0.020463525540824385,-0.3766940378662057,클수록 실패 쪽
+logistic_regression_l2__tilt_omega_impact,release_impact_speed_m_s,60,52,8,52,0.17532454274161316,-0.019574611368942937,0.631807893556706,0.2935336014335336,클수록 성공 쪽
+logistic_regression_l1__pool4,release_object_tilt_deg,60,0,59,59,-0.8858755118511865,-1.5860873163679188,-0.5438047341999496,-1.0371460573405578,클수록 실패 쪽
+logistic_regression_l1__pool4,release_palm_omegaxy_mean_rad_s,60,0,59,59,-0.358300352018314,-0.6756438354635927,-0.13747673394329568,-0.40839700201621915,클수록 실패 쪽
+logistic_regression_l1__pool4,release_impact_speed_m_s,60,46,0,46,0.38536744134089246,0.0,0.7989164974785966,0.4046926023897317,클수록 성공 쪽
+logistic_regression_l1__pool4,release_drop_height_m,60,5,0,5,0.0,0.0,0.04828735864231131,0.0,0

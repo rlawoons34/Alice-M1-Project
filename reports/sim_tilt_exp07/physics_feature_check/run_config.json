@@ -1,0 +1,110 @@
+{
+  "script": "src/analysis/physics_feature_check.py",
+  "created": "2026-12-11T22:37:46",
+  "objects": {
+    "real": {
+      "name": "tumbler",
+      "width_m": 0.07,
+      "height_m": 0.2,
+      "alpha_rad": 0.3366748193867272,
+      "alpha_deg": 19.290046219188735,
+      "R_m": 0.10594810050208546,
+      "p_rad_s": 8.333329380843512,
+      "theta_dot_max_rad_s": 2.7923902141497092,
+      "housner_r": 0.6994025327255321
+    },
+    "sim": {
+      "name": "cube",
+      "width_m": 0.05,
+      "height_m": 0.05,
+      "alpha_rad": 0.7853981633974483,
+      "alpha_deg": 45.0,
+      "R_m": 0.03535533905932738,
+      "p_rad_s": 14.4257244429249,
+      "theta_dot_max_rad_s": 11.040971488342946,
+      "housner_r": 0.06249999999999989
+    }
+  },
+  "object_dimensions_file": "data/reference/object_dimensions.json",
+  "features": {
+    "release_object_tilt_deg": {
+      "tag": "pre",
+      "unit": "deg",
+      "definition": "∠(R(t_o)R(t_g)ᵀ e_z, e_z)",
+      "fail_side": "high"
+    },
+    "release_palm_omegaxy_mean_rad_s": {
+      "tag": "pre",
+      "unit": "rad/s",
+      "definition": "[t_o−0.3 s, t_o] 손바닥 각속도 수평 성분 크기 평균",
+      "fail_side": "high"
+    },
+    "release_drop_height_m": {
+      "tag": "pre",
+      "unit": "m",
+      "definition": "z(t_o) − z(t_g), 손바닥 FK",
+      "fail_side": "high"
+    },
+    "release_impact_speed_m_s": {
+      "tag": "pre",
+      "unit": "m/s",
+      "definition": "√(max(−v_z(t_o),0)² + 2g·max(H,0))",
+      "fail_side": "high"
+    },
+    "release_finger_async_s": {
+      "tag": "during",
+      "unit": "s",
+      "definition": "손가락 4개가 t_o 값의 절반까지 열린 시각의 표준편차",
+      "fail_side": "high"
+    },
+    "release_object_tilt_ratio": {
+      "tag": "pre",
+      "unit": "-",
+      "definition": "θ₀ / α",
+      "fail_side": "high"
+    },
+    "release_palm_omegaxy_ratio": {
+      "tag": "pre",
+      "unit": "-",
+      "definition": "|ω_xy| / θ̇_max, θ̇_max = 2p·sin(α/2)",
+      "fail_side": "high"
+    },
+    "release_impact_speed_ratio": {
+      "tag": "pre",
+      "unit": "-",
+      "definition": "v / (pR) = v / √(3gR/4)",
+      "fail_side": "high"
+    },
+    "release_finger_async_ratio": {
+      "tag": "during",
+      "unit": "-",
+      "definition": "p · σ_t",
+      "fail_side": "high"
+    },
+    "release_topple_margin_S": {
+      "tag": "pre",
+      "unit": "-",
+      "definition": "S = 1 − |ω_xy| / (2p·sin((α−θ₀)/2)), θ₀ ≥ α면 −1, 하한 −1",
+      "fail_side": "low"
+    }
+  },
+  "constants": {
+    "open_start": 0.9,
+    "post_s": 1.5,
+    "omega_win_s": 0.3,
+    "min_span_rad": 0.2,
+    "S_floor": -1.0
+  },
+  "bootstrap": {
+    "n": 2000,
+    "seed": 0,
+    "stratified": true
+  },
+  "rate_criteria": {
+    "rho_min": 0.9,
+    "rel_err_max": 0.25
+  },
+  "subsample_dt_s": 0.10741138560687435,
+  "labels": "교수 제공 원래 라벨(sim 재판정 전)",
+  "elapsed_s": 218.9
+}

@@ -1,0 +1,17 @@
+﻿direction,src,dst,type,xyz_mirror,R0_mirror,axis_src,axis_dst,S_axis_src,relation,sign
+left→right,l_sh_p,r_sh_p,revolute,True,True,"[0.0, 1.0, 0.0]","[0.0, 1.0, 0.0]","[0.0, -1.0, 0.0]",a' = -S·v,1.0
+left→right,l_sh_r,r_sh_r,revolute,True,True,"[1.0, 0.0, 0.0]","[1.0, 0.0, 0.0]","[1.0, 0.0, 0.0]",a' = S·v,-1.0
+left→right,l_sh_y,r_sh_y,revolute,True,True,"[0.0, 0.0, 1.0]","[0.0, 0.0, 1.0]","[0.0, 0.0, 1.0]",a' = S·v,-1.0
+left→right,l_el_p,r_el_p,revolute,True,True,"[0.0, 1.0, 0.0]","[0.0, 1.0, 0.0]","[0.0, -1.0, 0.0]",a' = -S·v,1.0
+left→right,l_wr_y,r_wr_y,revolute,True,True,"[0.0, 0.0, 1.0]","[0.0, 0.0, 1.0]","[0.0, 0.0, 1.0]",a' = S·v,-1.0
+left→right,l_wr_p,r_wr_p,revolute,True,True,"[0.0, 1.0, 0.0]","[0.0, 1.0, 0.0]","[0.0, -1.0, 0.0]",a' = -S·v,1.0
+left→right,l_wr_r,r_wr_r,revolute,True,True,"[1.0, 0.0, 0.0]","[1.0, 0.0, 0.0]","[1.0, 0.0, 0.0]",a' = S·v,-1.0
+left→right,l_hand,r_hand,fixed,True,True,,,,,
+right→left,r_sh_p,l_sh_p,revolute,True,True,"[0.0, 1.0, 0.0]","[0.0, 1.0, 0.0]","[0.0, -1.0, 0.0]",a' = -S·v,1.0
+right→left,r_sh_r,l_sh_r,revolute,True,True,"[1.0, 0.0, 0.0]","[1.0, 0.0, 0.0]","[1.0, 0.0, 0.0]",a' = S·v,-1.0
+right→left,r_sh_y,l_sh_y,revolute,True,True,"[0.0, 0.0, 1.0]","[0.0, 0.0, 1.0]","[0.0, 0.0, 1.0]",a' = S·v,-1.0
+right→left,r_el_p,l_el_p,revolute,True,True,"[0.0, 1.0, 0.0]","[0.0, 1.0, 0.0]","[0.0, -1.0, 0.0]",a' = -S·v,1.0
+right→left,r_wr_y,l_wr_y,revolute,True,True,"[0.0, 0.0, 1.0]","[0.0, 0.0, 1.0]","[0.0, 0.0, 1.0]",a' = S·v,-1.0
+right→left,r_wr_p,l_wr_p,revolute,True,True,"[0.0, 1.0, 0.0]","[0.0, 1.0, 0.0]","[0.0, -1.0, 0.0]",a' = -S·v,1.0
+right→left,r_wr_r,l_wr_r,revolute,True,True,"[1.0, 0.0, 0.0]","[1.0, 0.0, 0.0]","[1.0, 0.0, 0.0]",a' = S·v,-1.0
+right→left,r_hand,l_hand,fixed,True,True,,,,,

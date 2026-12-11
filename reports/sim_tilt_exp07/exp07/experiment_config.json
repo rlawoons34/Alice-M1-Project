@@ -1,0 +1,774 @@
+{
+  "run_id": "run_20261211_223407_937345",
+  "config_file": "experiments/claude/exp07__4feat_physics-pre-sim__logreg-l2_vs_shrink-lda_vs_logreg-l1__repeated-nested-cv.json",
+  "scheme": "repeated_nested_cv",
+  "started": "2026-12-11T22:34:07.937345+09:00",
+  "finished": "2026-12-11T22:36:04.284821+09:00",
+  "elapsed_seconds": 116.35,
+  "what_was_analyzed": {
+    "features": {
+      "release_object_tilt_deg": {
+        "tag": "pre",
+        "unit": "deg",
+        "definition": "∠(R(t_o)R(t_g)ᵀ e_z, e_z)",
+        "plain": "잡은 뒤 놓기 시작할 때까지 손이 기운 각도 = 쥔 물체가 기운 각도의 대리값",
+        "module": "features.physics"
+      },
+      "release_palm_omegaxy_mean_rad_s": {
+        "tag": "pre",
+        "unit": "rad/s",
+        "definition": "[t_o−0.3 s, t_o] 손바닥 각속도 수평 성분 크기 평균",
+        "plain": "놓기 직전 손이 물체를 넘어뜨리는 방향(수평축 둘레)으로 돈 빠르기",
+        "module": "features.physics"
+      },
+      "release_impact_speed_m_s": {
+        "tag": "pre",
+        "unit": "m/s",
+        "definition": "√(max(−v_z(t_o),0)² + 2g·max(H,0))",
+        "plain": "그 높이에서 떨어지며 내려가던 속도까지 더한 예상 착지 속도",
+        "module": "features.physics"
+      },
+      "release_drop_height_m": {
+        "tag": "pre",
+        "unit": "m",
+        "definition": "z(t_o) − z(t_g), 손바닥 FK",
+        "plain": "잡을 때보다 얼마나 높은 곳에서 놓기 시작했나",
+        "module": "features.physics"
+      }
+    },
+    "models": [
+      {
+        "key": "logistic_regression_l2__tilt_omega",
+        "name": "logistic_regression",
+        "parameters": {
+          "penalty": "l2",
+          "class_weight": "balanced",
+          "max_iter": 1000
+        },
+        "grid": {
+          "C": [
+            0.01,
+            0.1,
+            1,
+            10
+          ]
+        },
+        "feature_names": [
+          "release_object_tilt_deg",
+          "release_palm_omegaxy_mean_rad_s"
+        ],
+        "permutation_importance": true
+      },
+      {
+        "key": "shrinkage_lda__tilt_omega",
+        "name": "shrinkage_lda",
+        "parameters": {
+          "solver": "lsqr",
+          "shrinkage": "auto",
+          "priors": [
+            0.5,
+            0.5
+          ]
+        },
+        "feature_names": [
+          "release_object_tilt_deg",
+          "release_palm_omegaxy_mean_rad_s"
+        ]
+      },
+      {
+        "key": "logistic_regression_l2__tilt_omega_impact",
+        "name": "logistic_regression",
+        "parameters": {
+          "penalty": "l2",
+          "class_weight": "balanced",
+          "max_iter": 1000
+        },
+        "grid": {
+          "C": [
+            0.01,
+            0.1,
+            1,
+            10
+          ]
+        },
+        "feature_names": [
+          "release_object_tilt_deg",
+          "release_palm_omegaxy_mean_rad_s",
+          "release_impact_speed_m_s"
+        ]
+      },
+      {
+        "key": "logistic_regression_l1__pool4",
+        "name": "logistic_regression",
+        "parameters": {
+          "penalty": "l1",
+          "solver": "liblinear",
+          "class_weight": "balanced",
+          "max_iter": 1000
+        },
+        "grid": {
+          "C": [
+            0.01,
+            0.1,
+            1,
+            10
+          ]
+        },
+        "feature_names": [
+          "release_object_tilt_deg",
+          "release_palm_omegaxy_mean_rad_s",
+          "release_impact_speed_m_s",
+          "release_drop_height_m"
+        ]
+      }
+    ],
+    "model_features": {
+      "logistic_regression_l2__tilt_omega": [
+        "release_object_tilt_deg",
+        "release_palm_omegaxy_mean_rad_s"
+      ],
+      "shrinkage_lda__tilt_omega": [
+        "release_object_tilt_deg",
+        "release_palm_omegaxy_mean_rad_s"
+      ],
+      "logistic_regression_l2__tilt_omega_impact": [
+        "release_object_tilt_deg",
+        "release_palm_omegaxy_mean_rad_s",
+        "release_impact_speed_m_s"
+      ],
+      "logistic_regression_l1__pool4": [
+        "release_object_tilt_deg",
+        "release_palm_omegaxy_mean_rad_s",
+        "release_impact_speed_m_s",
+        "release_drop_height_m"
+      ]
+    },
+    "comparisons": [
+      "single__release_object_tilt_deg",
+      "single__release_palm_omegaxy_mean_rad_s",
+      "single__release_impact_speed_m_s",
+      "single__release_drop_height_m",
+      "baseline__majority_class",
+      "baseline__episode_number(diagnostic)"
+    ],
+    "evaluation": {
+      "scheme": "반복 중첩 교차검증(repeated nested CV)",
+      "outer": "43개 전체를 층화 6-fold × 10회(seed 0). 반복마다 모든 에피소드가 Test 1번. 바깥 평가 60번",
+      "inner": "바깥 학습 부분 안에서 5-fold GridSearchCV(AUC 기준). grid가 있는 모델만",
+      "primary": "반복마다 바깥 Test 예측 43개를 모아 계산한 AUC의 중앙값과 5~95%",
+      "spread": "바깥 Test(7~8개) 하나하나의 정확도 분포 = Test 구성에 따른 흔들림",
+      "failure_types": "없음 (분할·해석용, 모델 입력 아님)",
+      "scene": "data/annotations/sim_scene.csv (장면×라벨별 정답률, 해석 전용·모델 입력 아님)",
+      "order_bias_check": "43개를 에피소드 번호 순 앞 21/뒤 22로 나눈 앞→뒤, 뒤→앞",
+      "threshold": "model.predict 고정(로지스틱 확률 0.5 = decision 0, SVM decision 0)",
+      "permutation_importance": "models[].permutation_importance=true인 모델만: 바깥 Test마다 특징 하나의 열을 10번 섞어 AUC 감소 평균(재학습 없음, 난수 = [seed, 바깥 평가 번호]). 대상: ['logistic_regression_l2__tilt_omega']"
+    }
+  },
+  "data": {
+    "dataset": {
+      "domain": "sim",
+      "data_root": "dataset/26_2_machinelearning_2nd_data_sim",
+      "manifest": "data/manifests/sim_2nd.csv",
+      "arm_setting": "auto",
+      "configured_in_json": true
+    },
+    "episode_meta": "features/episode_meta.csv",
+    "arm_counts": {
+      "right": 43
+    },
+    "fps_loader_values": [
+      9.31,
+      9.37,
+      9.43
+    ],
+    "thumb_mapping_assumption": "2차(sim) 형식의 엄지 대응은 가정: thumb_aux → thumb_y, thumb → thumb_p (값 범위만 보고 정함). Strict5 값은 두 엄지의 대응 순서와 무관(손 닫힘 = 6관절 |각도| 평균)",
+    "mirror": "오른팔 에피소드는 FK 손바닥 y 부호를 바꾼 작업 팔 기준 좌표로 구간 분할·vy 계산(가정: 좌우 거울)",
+    "scene_counts": {
+      "A_fail": 9,
+      "A_success": 9,
+      "B_fail": 17,
+      "B_success": 8
+    },
+    "total": 43,
+    "counts": {
+      "fail": 26,
+      "success": 17
+    },
+    "failure_type_counts": {
+      "unlabeled_failure": 26
+    },
+    "skipped": []
+  },
+  "input_config": {
+    "experiment_name": "exp07__4feat_physics-pre-sim__logreg-l2_vs_shrink-lda_vs_logreg-l1__repeated-nested-cv",
+    "description": "sim 전용 모델(분기 설계의 sim 쪽). 놓기 시작 순간 손이 물체에 준 초기조건(강체 로킹 이론: 잡은 뒤 기울기 θ0, 수평 각속도 |ω_xy|)으로 sim 43개의 실패를 가를 수 있는지 반복 중첩 교차검증으로 본다. 주 모델은 기울기 + 각속도 2개 L2 로지스틱. 비교: 같은 2개 축소 LDA, 착지 속도를 더한 3개, fold 안에서 L1이 4개 후보 중 고르는 모델(특징을 미리 고른 낙관 편향 점검). 장면 A/B는 결과를 나눠 볼 때만 쓴다.",
+    "created": "2026-12-11",
+    "author": "김재훈 (구현: Claude)",
+    "dataset": {
+      "domain": "sim",
+      "data_root": "dataset/26_2_machinelearning_2nd_data_sim",
+      "manifest": "data/manifests/sim_2nd.csv",
+      "arm": "auto",
+      "note": "sim 43개(성공 17 / 실패 26) 전부. physics 특징은 다시 잡은 ep 3·11도 계산된다(preprocess가 손바닥 이동이 가장 긴 잡기-놓기 주기를 고름) → 평가 표본 43개 예상. 작업 손은 physics가 CSV에서 스스로 판별하고 오른손이면 왼팔로 거울 변환한다(arm 설정은 다른 특징용). 저장소 이식(2026-12-11): data_root만 저장소 경로로 바꿨고 나머지는 CLAUDE 원본과 같다."
+    },
+    "preregistration": {
+      "작성 시점": "2026-12-11, 이 실험의 첫 실행 전. 중첩 교차검증 결과는 아직 보지 않았다.",
+      "사전에 본 것(낙관 편향 원인)": "physics_feature_check(run_20261211_212636_907848)에서 sim 43개 전체 단변량 방향 AUC를 봤다: 기울기 0.71 [0.55, 0.87], 각속도 0.63, 놓은 높이·착지 속도 0.53, 여유도 S 0.70, 비동기 0.56. 장면 B 구분 AUC는 기울기 0.54, 각속도 0.47, 높이·착지 속도 0.25. 추가로 기울기를 재는 시점과 장면을 바꿔 봤다: t_o−0.5 s 0.68, 놓기 완료 t_r 0.50, 장면 A 0.85, 장면 B 0.60. 따라서 기울기를 주 특징으로 고른 데 43개 라벨이 쓰였고, 고정 특징 모델의 점수는 낙관적이다. 이를 재려고 fold 안에서 고르는 L1 모델을 함께 돌린다.",
+      "특징 선택 근거": "기울기 θ0와 각속도 |ω_xy|는 강체 로킹 이론(Housner 1963)이 넘어짐을 정하는 두 초기조건이라 짝으로 넣는다(각속도는 이론 때문에 넣고 단변량 성적 때문에 넣지 않는다). 착지 속도는 세 번째 물리 경로(낙하 충격)지만 장면 B와 강하게 겹쳐(구분 AUC 0.25) 비교 모델에만 넣는다. 놓은 높이는 착지 속도와 거의 같은 정보라 L1 후보에만 넣는다. 여유도 S는 가정 치수에 의존해 빼고, 비동기는 during 태그라 뺀다. 모두 pre 태그. 정의는 src/features/physics.py 그대로이며 바꾸지 않는다(t_o = 닫힘이 꼭대기 대비 90% 아래로 내려가기 직전).",
+      "단일 기울기 예측": "single__release_object_tilt_deg의 AUC 중앙값은 0.60~0.72 사이일 것이다(전체 데이터 단변량 0.71보다 같거나 조금 낮음).",
+      "각속도 추가 예측": "logistic_regression_l2__tilt_omega − single 기울기의 AUC 차이 구간은 0을 포함할 것이다.",
+      "착지 속도 추가 예측": "tilt_omega_impact − tilt_omega 차이 구간은 0을 포함하고, 장면 B 실패 정답률이 오르는 대신 장면 B 성공 정답률이 내려갈 것이다.",
+      "fold 안 선택 예측": "logistic_regression_l1__pool4의 AUC는 tilt_omega보다 같거나 낮을 것이다(차이 중앙값 ≤ 0). 이 차이가 고정 특징 모델의 낙관 편향 크기의 대략적인 지표다.",
+      "모델 예측": "shrinkage_lda − logistic_l2(같은 2특징) 차이 구간은 0을 포함할 것이다.",
+      "계수 방향 예측": "기울기 계수는 '클수록 실패'(성공 점수에 음수) 방향으로 바깥 평가 60번 중 54번 이상 같을 것이다. 각속도도 '클수록 실패' 방향이지만 안정성(54/60)은 예측하지 않는다.",
+      "기준선 예측": "tilt_omega의 AUC 구간은 에피소드 번호 기준선 구간과 겹칠 것이다(번호 기준선을 확실히 넘는다고 예측하지 않는다).",
+      "장면 예측": "기울기 모델의 정답률은 장면 A가 장면 B보다 높을 것이다.",
+      "판정 규칙": "주 지표는 반복별 43개 합산 AUC 중앙값 [5%, 95%]. 기준 모델은 L2 로지스틱 tilt_omega. ① tilt_omega − single 기울기 차이 구간이 0을 포함하면 더 단순한 기울기 단일 모델을 sim 모델로 고른다. ② LDA − L2 차이 구간이 0을 포함하면 L2를 유지한다. ③ 3특징은 tilt_omega 대비 차이 구간 전체가 0보다 클 때만 고른다. ④ 결과를 보고 특징 정의·t_o·모델·임계값·표본을 바꾸지 않는다. 장면 라벨은 해석에만 쓴다."
+    },
+    "feature_names": [
+      "release_object_tilt_deg",
+      "release_palm_omegaxy_mean_rad_s",
+      "release_impact_speed_m_s",
+      "release_drop_height_m"
+    ],
+    "feature_config": {
+      "source": "state",
+      "module": "src/features/physics.py (공통 전처리 src/features/preprocess.py 위에서 계산)",
+      "preprocess": "환경 판별(timestamp 간격 중앙값 ≥ 0.07 s → sim) → 작업 손 판별(손가락 4개 표준편차 평균) → 오른손이면 URDF 축으로 정한 부호(sh_r·sh_y·wr_y·wr_r 반전)로 왼팔 거울 → 2차 Butterworth 3 Hz 영위상 필터 → 10 Hz 격자 → 왼팔 FK(torso_link) → Savitzky–Golay 미분(3차, 0.7 s)",
+      "events": "t_g = 잡기(손 닫힘이 min+0.55·범위 이상 진입), t_r = 놓기(min+0.25·범위 이하), 재파지면 손바닥 이동이 가장 긴 주기. t_o = [t_g, t_r]에서 닫힘 ≥ 바닥 + 0.9·(꼭대기 − 바닥)인 마지막 격자(꼭대기 = [t_g, t_r] 최대, 바닥 = [t_r, t_r+1.5 s] 최소)",
+      "release_object_tilt_deg": "arccos(ΔR[2,2]), ΔR = R(t_o)·R(t_g)ᵀ. 잡은 뒤 손바닥 수직축이 기운 각(수직축 둘레 회전 제외). 가정: 물체가 손과 함께 강체로 돈다",
+      "release_palm_omegaxy_mean_rad_s": "[t_o − 0.3 s, t_o] 손바닥 각속도의 수평(x, y) 성분 크기 평균",
+      "release_impact_speed_m_s": "√(max(−v_z(t_o), 0)² + 2g·max(H, 0)), H = z(t_o) − z(t_g)",
+      "release_drop_height_m": "H = z(t_o) − z(t_g)",
+      "object_dimensions": "이 실험의 특징은 물체 치수를 쓰지 않는다(원시 단위). 무차원값은 같은 도메인 안에서 표준화하면 원시값과 같다",
+      "tags": "4개 모두 pre"
+    },
+    "split": {
+      "scheme": "repeated_nested_cv",
+      "outer_n_splits": 6,
+      "outer_n_repeats": 10,
+      "inner_n_splits": 5,
+      "seed": 0,
+      "source": "에피소드 목록은 dataset.manifest(data/manifests/sim_2nd.csv)에서 읽는다. 고정 분할은 쓰지 않는다"
+    },
+    "models": [
+      {
+        "key": "logistic_regression_l2__tilt_omega",
+        "name": "logistic_regression",
+        "parameters": {
+          "penalty": "l2",
+          "class_weight": "balanced",
+          "max_iter": 1000
+        },
+        "grid": {
+          "C": [
+            0.01,
+            0.1,
+            1,
+            10
+          ]
+        },
+        "feature_names": [
+          "release_object_tilt_deg",
+          "release_palm_omegaxy_mean_rad_s"
+        ],
+        "permutation_importance": true
+      },
+      {
+        "key": "shrinkage_lda__tilt_omega",
+        "name": "shrinkage_lda",
+        "parameters": {
+          "solver": "lsqr",
+          "shrinkage": "auto",
+          "priors": [
+            0.5,
+            0.5
+          ]
+        },
+        "feature_names": [
+          "release_object_tilt_deg",
+          "release_palm_omegaxy_mean_rad_s"
+        ]
+      },
+      {
+        "key": "logistic_regression_l2__tilt_omega_impact",
+        "name": "logistic_regression",
+        "parameters": {
+          "penalty": "l2",
+          "class_weight": "balanced",
+          "max_iter": 1000
+        },
+        "grid": {
+          "C": [
+            0.01,
+            0.1,
+            1,
+            10
+          ]
+        },
+        "feature_names": [
+          "release_object_tilt_deg",
+          "release_palm_omegaxy_mean_rad_s",
+          "release_impact_speed_m_s"
+        ]
+      },
+      {
+        "key": "logistic_regression_l1__pool4",
+        "name": "logistic_regression",
+        "parameters": {
+          "penalty": "l1",
+          "solver": "liblinear",
+          "class_weight": "balanced",
+          "max_iter": 1000
+        },
+        "grid": {
+          "C": [
+            0.01,
+            0.1,
+            1,
+            10
+          ]
+        },
+        "feature_names": [
+          "release_object_tilt_deg",
+          "release_palm_omegaxy_mean_rad_s",
+          "release_impact_speed_m_s",
+          "release_drop_height_m"
+        ]
+      }
+    ],
+    "baselines": {
+      "majority_class": true,
+      "episode_number_logistic": {
+        "key": "episode_number",
+        "name": "logistic_regression",
+        "parameters": {
+          "penalty": "l2",
+          "C": 1.0,
+          "class_weight": "balanced"
+        }
+      },
+      "single_feature_logistic": {
+        "key": "single",
+        "name": "logistic_regression",
+        "parameters": {
+          "penalty": "l2",
+          "C": 1.0,
+          "class_weight": "balanced"
+        }
+      }
+    },
+    "annotations": {
+      "scene": "data/annotations/sim_scene.csv"
+    },
+    "notes": "한계: ① 기울기는 43개 전체 단변량 결과를 보고 주 특징으로 골랐다(사전 등록 '사전에 본 것'). 고정 특징 모델의 AUC는 낙관적이며, L1 pool4가 이 편향을 일부만 잰다(후보 4개도 같은 표를 보고 정했다). ② 기울기는 재는 시점에 민감하다(t_r에서 재면 0.50). ③ '손이 기운 만큼 큐브가 기울었다'는 가정은 영상으로 확인하지 않았다(data/annotations/sim_video_observation.csv로 확인 예정). ④ sim 라벨은 원래 라벨(재판정 전)이다. ⑤ 실패가 뒤쪽 번호와 장면 B에 몰려 있다(장면 A 성공 9/실패 9, 장면 B 성공 8/실패 17). 번호 기준선·앞뒤 절반 검증과 함께 읽는다."
+  },
+  "resolved_models": [
+    {
+      "key": "logistic_regression_l2__tilt_omega",
+      "kind": "model",
+      "features": [
+        "release_object_tilt_deg",
+        "release_palm_omegaxy_mean_rad_s"
+      ],
+      "spec": {
+        "key": "logistic_regression_l2__tilt_omega",
+        "name": "logistic_regression",
+        "parameters": {
+          "penalty": "l2",
+          "class_weight": "balanced",
+          "max_iter": 1000
+        },
+        "grid": {
+          "C": [
+            0.01,
+            0.1,
+            1,
+            10
+          ]
+        },
+        "feature_names": [
+          "release_object_tilt_deg",
+          "release_palm_omegaxy_mean_rad_s"
+        ],
+        "permutation_importance": true,
+        "inner_cv": 5
+      },
+      "final_model_chosen_params": {
+        "C": 0.01
+      },
+      "note": "model.joblib = 43개 전체로 학습한 최종 모델(데모용 후보). 성능은 바깥 루프 추정치를 본다."
+    },
+    {
+      "key": "shrinkage_lda__tilt_omega",
+      "kind": "model",
+      "features": [
+        "release_object_tilt_deg",
+        "release_palm_omegaxy_mean_rad_s"
+      ],
+      "spec": {
+        "key": "shrinkage_lda__tilt_omega",
+        "name": "shrinkage_lda",
+        "parameters": {
+          "solver": "lsqr",
+          "shrinkage": "auto",
+          "priors": [
+            0.5,
+            0.5
+          ]
+        },
+        "feature_names": [
+          "release_object_tilt_deg",
+          "release_palm_omegaxy_mean_rad_s"
+        ]
+      },
+      "final_model_chosen_params": {},
+      "note": "model.joblib = 43개 전체로 학습한 최종 모델(데모용 후보). 성능은 바깥 루프 추정치를 본다."
+    },
+    {
+      "key": "logistic_regression_l2__tilt_omega_impact",
+      "kind": "model",
+      "features": [
+        "release_object_tilt_deg",
+        "release_palm_omegaxy_mean_rad_s",
+        "release_impact_speed_m_s"
+      ],
+      "spec": {
+        "key": "logistic_regression_l2__tilt_omega_impact",
+        "name": "logistic_regression",
+        "parameters": {
+          "penalty": "l2",
+          "class_weight": "balanced",
+          "max_iter": 1000
+        },
+        "grid": {
+          "C": [
+            0.01,
+            0.1,
+            1,
+            10
+          ]
+        },
+        "feature_names": [
+          "release_object_tilt_deg",
+          "release_palm_omegaxy_mean_rad_s",
+          "release_impact_speed_m_s"
+        ],
+        "inner_cv": 5
+      },
+      "final_model_chosen_params": {
+        "C": 1
+      },
+      "note": "model.joblib = 43개 전체로 학습한 최종 모델(데모용 후보). 성능은 바깥 루프 추정치를 본다."
+    },
+    {
+      "key": "logistic_regression_l1__pool4",
+      "kind": "model",
+      "features": [
+        "release_object_tilt_deg",
+        "release_palm_omegaxy_mean_rad_s",
+        "release_impact_speed_m_s",
+        "release_drop_height_m"
+      ],
+      "spec": {
+        "key": "logistic_regression_l1__pool4",
+        "name": "logistic_regression",
+        "parameters": {
+          "penalty": "l1",
+          "solver": "liblinear",
+          "class_weight": "balanced",
+          "max_iter": 1000
+        },
+        "grid": {
+          "C": [
+            0.01,
+            0.1,
+            1,
+            10
+          ]
+        },
+        "feature_names": [
+          "release_object_tilt_deg",
+          "release_palm_omegaxy_mean_rad_s",
+          "release_impact_speed_m_s",
+          "release_drop_height_m"
+        ],
+        "inner_cv": 5
+      },
+      "final_model_chosen_params": {
+        "C": 10
+      },
+      "note": "model.joblib = 43개 전체로 학습한 최종 모델(데모용 후보). 성능은 바깥 루프 추정치를 본다."
+    },
+    {
+      "key": "single__release_object_tilt_deg",
+      "kind": "single_feature",
+      "features": [
+        "release_object_tilt_deg"
+      ],
+      "spec": {
+        "key": "single",
+        "name": "logistic_regression",
+        "parameters": {
+          "penalty": "l2",
+          "C": 1.0,
+          "class_weight": "balanced"
+        }
+      },
+      "final_model_chosen_params": {},
+      "note": "model.joblib = 43개 전체로 학습한 최종 모델(데모용 후보). 성능은 바깥 루프 추정치를 본다."
+    },
+    {
+      "key": "single__release_palm_omegaxy_mean_rad_s",
+      "kind": "single_feature",
+      "features": [
+        "release_palm_omegaxy_mean_rad_s"
+      ],
+      "spec": {
+        "key": "single",
+        "name": "logistic_regression",
+        "parameters": {
+          "penalty": "l2",
+          "C": 1.0,
+          "class_weight": "balanced"
+        }
+      },
+      "final_model_chosen_params": {},
+      "note": "model.joblib = 43개 전체로 학습한 최종 모델(데모용 후보). 성능은 바깥 루프 추정치를 본다."
+    },
+    {
+      "key": "single__release_impact_speed_m_s",
+      "kind": "single_feature",
+      "features": [
+        "release_impact_speed_m_s"
+      ],
+      "spec": {
+        "key": "single",
+        "name": "logistic_regression",
+        "parameters": {
+          "penalty": "l2",
+          "C": 1.0,
+          "class_weight": "balanced"
+        }
+      },
+      "final_model_chosen_params": {},
+      "note": "model.joblib = 43개 전체로 학습한 최종 모델(데모용 후보). 성능은 바깥 루프 추정치를 본다."
+    },
+    {
+      "key": "single__release_drop_height_m",
+      "kind": "single_feature",
+      "features": [
+        "release_drop_height_m"
+      ],
+      "spec": {
+        "key": "single",
+        "name": "logistic_regression",
+        "parameters": {
+          "penalty": "l2",
+          "C": 1.0,
+          "class_weight": "balanced"
+        }
+      },
+      "final_model_chosen_params": {},
+      "note": "model.joblib = 43개 전체로 학습한 최종 모델(데모용 후보). 성능은 바깥 루프 추정치를 본다."
+    },
+    {
+      "key": "baseline__majority_class",
+      "kind": "baseline",
+      "features": [
+        "release_object_tilt_deg"
+      ],
+      "spec": "majority",
+      "final_model_chosen_params": {},
+      "note": "model.joblib = 43개 전체로 학습한 최종 모델(데모용 후보). 성능은 바깥 루프 추정치를 본다."
+    },
+    {
+      "key": "baseline__episode_number(diagnostic)",
+      "kind": "baseline",
+      "features": [
+        "ep_no"
+      ],
+      "spec": {
+        "key": "episode_number",
+        "name": "logistic_regression",
+        "parameters": {
+          "penalty": "l2",
+          "C": 1.0,
+          "class_weight": "balanced"
+        }
+      },
+      "final_model_chosen_params": {},
+      "note": "model.joblib = 43개 전체로 학습한 최종 모델(데모용 후보). 성능은 바깥 루프 추정치를 본다."
+    }
+  ],
+  "environment": {
+    "python": "3.13.14",
+    "numpy": "2.2.6",
+    "pandas": "2.3.3",
+    "scikit_learn": "1.7.2",
+    "scipy": "1.16.3",
+    "platform": "Windows-11-10.0.26300-SP0"
+  },
+  "outputs": [
+    "baseline__episode_number(diagnostic)/coefficient_sign_stability.csv",
+    "baseline__episode_number(diagnostic)/coefficient_zero_summary.csv",
+    "baseline__episode_number(diagnostic)/episode_test_error_rate.csv",
+    "baseline__episode_number(diagnostic)/failure_type_results.csv",
+    "baseline__episode_number(diagnostic)/half_split_metrics.csv",
+    "baseline__episode_number(diagnostic)/model.joblib",
+    "baseline__episode_number(diagnostic)/model_config.json",
+    "baseline__episode_number(diagnostic)/outer_coefficients.csv",
+    "baseline__episode_number(diagnostic)/outer_metrics.csv",
+    "baseline__episode_number(diagnostic)/outer_test_assignments.csv",
+    "baseline__episode_number(diagnostic)/repeat_pooled_metrics.csv",
+    "baseline__episode_number(diagnostic)/scene_results.csv",
+    "baseline__majority_class/episode_test_error_rate.csv",
+    "baseline__majority_class/failure_type_results.csv",
+    "baseline__majority_class/half_split_metrics.csv",
+    "baseline__majority_class/model.joblib",
+    "baseline__majority_class/model_config.json",
+    "baseline__majority_class/outer_metrics.csv",
+    "baseline__majority_class/outer_test_assignments.csv",
+    "baseline__majority_class/repeat_pooled_metrics.csv",
+    "baseline__majority_class/scene_results.csv",
+    "coefficient_sign_stability.csv",
+    "coefficient_zero_summary.csv",
+    "comparison.md",
+    "failure_type_results.csv",
+    "features/all_features.csv",
+    "features/episode_meta.csv",
+    "features/feature_diagnostics.csv",
+    "features/reference_checks.csv",
+    "figures/00_feature_explainer_episode_timeline.png",
+    "figures/01_scatter_decision_boundary__logistic_regression_l2__tilt_omega.png",
+    "figures/01_scatter_decision_boundary__shrinkage_lda__tilt_omega.png",
+    "figures/02_feature_by_label.png",
+    "figures/03_feature_vs_episode_order_bias.png",
+    "figures/04_roc_outer_test_repeat1.png",
+    "figures/05_repeated_nested_cv_auc.png",
+    "figures/06_outer_test_accuracy_spread.png",
+    "figures/07_failure_type_results.png",
+    "figures/08_pairwise_labels__logistic_regression_l1__pool4.pdf",
+    "figures/08_pairwise_labels__logistic_regression_l2__tilt_omega_impact.pdf",
+    "figures/08_pairwise_oof_errors__logistic_regression_l1__pool4.pdf",
+    "figures/08_pairwise_oof_errors__logistic_regression_l1__pool4.png",
+    "figures/08_pairwise_oof_errors__logistic_regression_l2__tilt_omega_impact.pdf",
+    "figures/08_pairwise_oof_errors__logistic_regression_l2__tilt_omega_impact.png",
+    "figures/09_coefficient_stability.png",
+    "figures/10_permutation_importance.png",
+    "figures/11_scene_results.png",
+    "logistic_regression_l1__pool4/chosen_hyperparameters_by_outer_fold.csv",
+    "logistic_regression_l1__pool4/coefficient_sign_stability.csv",
+    "logistic_regression_l1__pool4/coefficient_zero_summary.csv",
+    "logistic_regression_l1__pool4/episode_test_error_rate.csv",
+    "logistic_regression_l1__pool4/failure_type_results.csv",
+    "logistic_regression_l1__pool4/half_split_metrics.csv",
+    "logistic_regression_l1__pool4/model.joblib",
+    "logistic_regression_l1__pool4/model_config.json",
+    "logistic_regression_l1__pool4/outer_coefficients.csv",
+    "logistic_regression_l1__pool4/outer_metrics.csv",
+    "logistic_regression_l1__pool4/outer_test_assignments.csv",
+    "logistic_regression_l1__pool4/repeat_pooled_metrics.csv",
+    "logistic_regression_l1__pool4/scatter/pair_index.csv",
+    "logistic_regression_l1__pool4/scatter/scatter_points.csv",
+    "logistic_regression_l1__pool4/scatter/source.json",
+    "logistic_regression_l1__pool4/scene_results.csv",
+    "logistic_regression_l2__tilt_omega/chosen_hyperparameters_by_outer_fold.csv",
+    "logistic_regression_l2__tilt_omega/coefficient_sign_stability.csv",
+    "logistic_regression_l2__tilt_omega/coefficient_zero_summary.csv",
+    "logistic_regression_l2__tilt_omega/episode_test_error_rate.csv",
+    "logistic_regression_l2__tilt_omega/failure_type_results.csv",
+    "logistic_regression_l2__tilt_omega/half_split_metrics.csv",
+    "logistic_regression_l2__tilt_omega/model.joblib",
+    "logistic_regression_l2__tilt_omega/model_config.json",
+    "logistic_regression_l2__tilt_omega/outer_coefficients.csv",
+    "logistic_regression_l2__tilt_omega/outer_metrics.csv",
+    "logistic_regression_l2__tilt_omega/outer_test_assignments.csv",
+    "logistic_regression_l2__tilt_omega/permutation_importance_by_outer_fold.csv",
+    "logistic_regression_l2__tilt_omega/repeat_pooled_metrics.csv",
+    "logistic_regression_l2__tilt_omega/scene_results.csv",
+    "logistic_regression_l2__tilt_omega_impact/chosen_hyperparameters_by_outer_fold.csv",
+    "logistic_regression_l2__tilt_omega_impact/coefficient_sign_stability.csv",
+    "logistic_regression_l2__tilt_omega_impact/coefficient_zero_summary.csv",
+    "logistic_regression_l2__tilt_omega_impact/episode_test_error_rate.csv",
+    "logistic_regression_l2__tilt_omega_impact/failure_type_results.csv",
+    "logistic_regression_l2__tilt_omega_impact/half_split_metrics.csv",
+    "logistic_regression_l2__tilt_omega_impact/model.joblib",
+    "logistic_regression_l2__tilt_omega_impact/model_config.json",
+    "logistic_regression_l2__tilt_omega_impact/outer_coefficients.csv",
+    "logistic_regression_l2__tilt_omega_impact/outer_metrics.csv",
+    "logistic_regression_l2__tilt_omega_impact/outer_test_assignments.csv",
+    "logistic_regression_l2__tilt_omega_impact/repeat_pooled_metrics.csv",
+    "logistic_regression_l2__tilt_omega_impact/scatter/pair_index.csv",
+    "logistic_regression_l2__tilt_omega_impact/scatter/scatter_points.csv",
+    "logistic_regression_l2__tilt_omega_impact/scatter/source.json",
+    "logistic_regression_l2__tilt_omega_impact/scene_results.csv",
+    "outer_splits.csv",
+    "permutation_importance.csv",
+    "repeated_cv_auc_differences.csv",
+    "scene_results.csv",
+    "shrinkage_lda__tilt_omega/coefficient_sign_stability.csv",
+    "shrinkage_lda__tilt_omega/coefficient_zero_summary.csv",
+    "shrinkage_lda__tilt_omega/episode_test_error_rate.csv",
+    "shrinkage_lda__tilt_omega/failure_type_results.csv",
+    "shrinkage_lda__tilt_omega/half_split_metrics.csv",
+    "shrinkage_lda__tilt_omega/model.joblib",
+    "shrinkage_lda__tilt_omega/model_config.json",
+    "shrinkage_lda__tilt_omega/outer_coefficients.csv",
+    "shrinkage_lda__tilt_omega/outer_metrics.csv",
+    "shrinkage_lda__tilt_omega/outer_test_assignments.csv",
+    "shrinkage_lda__tilt_omega/repeat_pooled_metrics.csv",
+    "shrinkage_lda__tilt_omega/scene_results.csv",
+    "single__release_drop_height_m/coefficient_sign_stability.csv",
+    "single__release_drop_height_m/coefficient_zero_summary.csv",
+    "single__release_drop_height_m/episode_test_error_rate.csv",
+    "single__release_drop_height_m/failure_type_results.csv",
+    "single__release_drop_height_m/half_split_metrics.csv",
+    "single__release_drop_height_m/model.joblib",
+    "single__release_drop_height_m/model_config.json",
+    "single__release_drop_height_m/outer_coefficients.csv",
+    "single__release_drop_height_m/outer_metrics.csv",
+    "single__release_drop_height_m/outer_test_assignments.csv",
+    "single__release_drop_height_m/repeat_pooled_metrics.csv",
+    "single__release_drop_height_m/scene_results.csv",
+    "single__release_impact_speed_m_s/coefficient_sign_stability.csv",
+    "single__release_impact_speed_m_s/coefficient_zero_summary.csv",
+    "single__release_impact_speed_m_s/episode_test_error_rate.csv",
+    "single__release_impact_speed_m_s/failure_type_results.csv",
+    "single__release_impact_speed_m_s/half_split_metrics.csv",
+    "single__release_impact_speed_m_s/model.joblib",
+    "single__release_impact_speed_m_s/model_config.json",
+    "single__release_impact_speed_m_s/outer_coefficients.csv",
+    "single__release_impact_speed_m_s/outer_metrics.csv",
+    "single__release_impact_speed_m_s/outer_test_assignments.csv",
+    "single__release_impact_speed_m_s/repeat_pooled_metrics.csv",
+    "single__release_impact_speed_m_s/scene_results.csv",
+    "single__release_object_tilt_deg/coefficient_sign_stability.csv",
+    "single__release_object_tilt_deg/coefficient_zero_summary.csv",
+    "single__release_object_tilt_deg/episode_test_error_rate.csv",
+    "single__release_object_tilt_deg/failure_type_results.csv",
+    "single__release_object_tilt_deg/half_split_metrics.csv",
+    "single__release_object_tilt_deg/model.joblib",
+    "single__release_object_tilt_deg/model_config.json",
+    "single__release_object_tilt_deg/outer_coefficients.csv",
+    "single__release_object_tilt_deg/outer_metrics.csv",
+    "single__release_object_tilt_deg/outer_test_assignments.csv",
+    "single__release_object_tilt_deg/repeat_pooled_metrics.csv",
+    "single__release_object_tilt_deg/scene_results.csv",
+    "single__release_palm_omegaxy_mean_rad_s/coefficient_sign_stability.csv",
+    "single__release_palm_omegaxy_mean_rad_s/coefficient_zero_summary.csv",
+    "single__release_palm_omegaxy_mean_rad_s/episode_test_error_rate.csv",
+    "single__release_palm_omegaxy_mean_rad_s/failure_type_results.csv",
+    "single__release_palm_omegaxy_mean_rad_s/half_split_metrics.csv",
+    "single__release_palm_omegaxy_mean_rad_s/model.joblib",
+    "single__release_palm_omegaxy_mean_rad_s/model_config.json",
+    "single__release_palm_omegaxy_mean_rad_s/outer_coefficients.csv",
+    "single__release_palm_omegaxy_mean_rad_s/outer_metrics.csv",
+    "single__release_palm_omegaxy_mean_rad_s/outer_test_assignments.csv",
+    "single__release_palm_omegaxy_mean_rad_s/repeat_pooled_metrics.csv",
+    "single__release_palm_omegaxy_mean_rad_s/scene_results.csv",
+    "summary.csv",
+    "experiment_config.json",
+    "exp07__4feat_physics-pre-sim__logreg-l2_vs_shrink-lda_vs_logreg-l1__repeated-nested-cv__run.json"
+  ]
+}

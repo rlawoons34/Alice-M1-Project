@@ -2,7 +2,7 @@
 
 한양대학교 ERICA 기계학습 팀프로젝트. Alice M1 로봇이 물체를 집어 상자에 놓을 때 기록한 관절 로그로 동작의 성공·실패를 예측하고, 수행 품질을 0~100점으로 설명하는 방법을 연구한다.
 
-이 저장소에는 원본 CSV와 실험 개요, [Real exp03 실행 방법](#real-exp03-실행), [Sim exp04~07 코드·고정 분할·산점도·보고서와 재실행 방법](analysis/sim/README.md)이 있다. 수행 품질 점수 코드는 이식 중이다.
+이 저장소에는 원본 CSV와 실험 개요, [Real exp03 실행 방법](#real-exp03-실행), [Sim exp04~07 코드·고정 분할·산점도·보고서와 재실행 방법](analysis/sim/README.md)이 있다. [CLAUDE Sim 전용 모델 exp07(놓기 직전 손 기울기)의 결과·코드 안내](reports/sim_tilt_exp07/README.md)도 있다. 수행 품질 점수 코드는 이식 중이다.
 
 ## 데이터
 

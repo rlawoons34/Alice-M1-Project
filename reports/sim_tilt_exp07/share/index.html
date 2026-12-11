@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sim 전용 모델 회의 전 공유</title>
+<meta name="claude:search" content="A one-page team brief on a classifier for simulated robot pick-and-place episodes. It shows the main finding, an episode-by-episode dot chart of hand tilt for successes and failures, model scores with intervals, the processing steps, the papers behind each idea, caveats and tasks for the next meeting. Styled like a sports-report page with a sky-blue band and orange highlights.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600&family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 회의 전 팀 브리핑. 결론 먼저, 숫자는 결과 파일 그대로, 한계도 같은 크기로.
+   IDEA: 경기 기록지 — 위 띠에 결과, 아래에 기록표와 해설.
+   PICTURE: 에피소드 43개를 기울기 축 위에 찍은 점 그림(성공 줄 / 실패 줄).
+   COLOUR and TYPE: 하늘색 띠 #4fb3e8, 잉크 #10223a, 강조 주황 #ff7a1a. Outfit(숫자) + Noto Sans KR.
+   LAYOUT: 띠(결론+핵심 수치) → 점 그림 → 점수 표 → 방법 → 논문 → 주의 → 회의 안건 → 파일. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1726);--ink:light-dark(#10223a,#e6eef7);--mute:light-dark(#4d5e73,#9fb2c7);--line:light-dark(#d9e3ee,#22344b);--sky:light-dark(#4fb3e8,#1d5f86);--skyink:light-dark(#0b2236,#eaf6ff);--or:#ff7a1a;--ok:light-dark(#1f6fb2,#6db7ef);--card:light-dark(#f4f8fc,#102238)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}.wrap{max-width:1180px;margin:0 auto}
+.top{background:var(--sky);color:var(--skyink)}
+h1{font:700 clamp(28px,4.2vw,44px)/1.12 "Noto Sans KR",sans-serif;margin:0 0 12px;text-wrap:balance}
+h2{font:700 24px/1.25 "Noto Sans KR",sans-serif;margin:0 0 14px;text-wrap:balance}
+.lede{max-width:70ch;margin:0 0 22px;font-size:17px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:12px}
+.stat{background:light-dark(rgba(255,255,255,.55),rgba(0,0,0,.22));border-radius:10px;padding:14px 16px}
+.stat b{display:block;font:600 clamp(30px,4vw,40px)/1 Outfit,sans-serif}.stat span{font-size:14px}
+.stat.hot b{color:light-dark(#b34700,#ffb27a)}
+.fig{position:relative;min-height:300px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.note{font-size:14px;color:var(--mute);margin:8px 0 0}
+table{width:100%;border-collapse:collapse;font-size:15px}th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-weight:700;color:var(--mute);font-size:14px}td.n{text-align:right;white-space:nowrap;font-family:Outfit,sans-serif}
+tr.pick td{background:light-dark(#fff1e6,#2a1d12)}
+.bar{position:relative;height:14px;background:var(--card);border-radius:7px;min-width:120px}
+.bar i{position:absolute;top:3px;height:8px;border-radius:4px;background:var(--ok);opacity:.45}.bar s{position:absolute;top:0;width:3px;height:14px;background:var(--ok)}
+tr.pick .bar i,tr.pick .bar s{background:var(--or)}.bar u{position:absolute;top:-3px;bottom:-3px;width:1px;background:var(--mute)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:10px;counter-reset:s;padding:0;margin:0;list-style:none}
+.steps li{background:var(--card);border-radius:10px;padding:12px 14px;font-size:15px}.steps li b{display:block;margin-bottom:4px}
+.steps li.key{outline:2px solid var(--or)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:24px;align-items:start}
+figure{margin:0}figure img{width:100%;height:auto;border-radius:8px;border:1px solid var(--line);background:#fff}figcaption{font-size:14px;color:var(--mute);margin-top:6px}
+.tag{display:inline-block;font-size:12px;padding:1px 7px;border-radius:9px;background:var(--card);color:var(--mute);margin-inline-end:4px;white-space:nowrap}
+ul{padding-inline-start:20px;margin:0}li{margin:4px 0}
+.alt{background:var(--card)}
+code{font-size:13px;overflow-wrap:anywhere}.scroll{overflow-x:auto}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="band top"><div class="wrap">
+<h1>sim 실패는 "놓기 직전 손이 기운 정도" 하나로 가를 수 있었다</h1>
+<p class="lede">관절 궤적에서 순기구학(FK)으로 손바닥 자세를 구하고, 잡은 뒤부터 손을 펴기 시작할 때까지 손이 기운 각을 쟀다. 많이 기울수록 실패했다. sim 43개(성공 17, 실패 26)를 반복 중첩 교차검증한 결과다(exp07, 12/11).</p>
+<div class="stats">
+<div class="stat hot"><b>0.699</b><span>기울기 하나 모델 AUC [0.669, 0.714] · 최종 선택</span></div>
+<div class="stat"><b>0.719</b><span>기울기 + 각속도 AUC [0.670, 0.734] · 차이는 0 포함</span></div>
+<div class="stat"><b>0.628</b><span>에피소드 번호 기준선 [0.590, 0.645] · 처음으로 넘음</span></div>
+<div class="stat"><b>0.505</b><span>이전 시도: real 특징 이식(exp06, 41개)</span></div>
+</div>
+</div></header>
+
+<section class="band"><div class="wrap">
+<h2>에피소드 43개의 기울기: 실패가 오른쪽(많이 기운 쪽)에 몰린다</h2>
+<div class="fig" id="dots"><svg role="img" aria-label="sim 에피소드별 잡은 뒤 기울기, 성공과 실패"></svg></div>
+<p class="note">점 하나 = 에피소드 하나. 채운 점 = 장면 A(빨간 큐브, ep 3~24), 빈 점 = 장면 B(초록 큐브, ep 25~). 세로 선 = 중앙값(성공 31.8°, 실패 34.2°). 차이는 약 2.4°로 작고 겹치는 구간이 넓다.</p>
+</div></section>
+
+<section class="band alt"><div class="wrap">
+<h2>점수: 모델끼리는 차이가 없어서 가장 단순한 모델을 골랐다</h2>
+<div class="scroll"><table class="stack" id="auc"><thead><tr><th>모델</th><th>특징</th><th>AUC 중앙값 [5%, 95%]</th><th>0.4 ── 0.8</th></tr></thead><tbody></tbody></table></div>
+<p class="note">AUC = 바깥 6-fold × 10회 반복마다 Test 예측 43개를 모아 계산한 값의 중앙값. 기울기+각속도와 기울기 하나의 차이 +0.011 [−0.012, +0.045]가 0을 포함한다. 그래서 실행 전에 적어 둔 규칙대로 단순한 쪽을 골랐다. 기울기 계수는 60번 평가 모두 "클수록 실패" 방향이었다.</p>
+<div class="two" style="margin-top:22px">
+<figure><img src="scatter.png" alt="기울기와 각속도 산점도, 로지스틱 결정 경계"><figcaption>결과 그림 01. 가로 = 기울기(°), 세로 = 놓기 직전 수평 각속도. 점선 오른쪽 = 실패로 판정. 동그라미 = 10번 반복 중 절반 이상 틀린 에피소드(13개).</figcaption></figure>
+<figure><img src="auc.png" alt="반복 중첩 교차검증 AUC 분포"><figcaption>결과 그림 05. 모델별 반복 10회 AUC 분포. 착지 속도·놓은 높이 단독은 0.38~0.39로, 가설과 반대 방향("높이 놓을수록 성공")이었다.</figcaption></figure>
+</div>
+</div></section>
+
+<section class="band"><div class="wrap">
+<h2>어떻게 했나: 오른손이든 왼손이든 같은 좌표에서 잰다</h2>
+<ol class="steps">
+<li><b>1. 환경·손 판별</b>기록 간격 ≥ 0.07 s면 sim. 손가락 4개가 더 많이 움직인 손이 작업 손.</li>
+<li><b>2. 좌우 거울</b>오른손이면 URDF 축으로 부호를 정해 왼팔로 변환. FK 위치·자세 오차 0으로 확인.</li>
+<li><b>3. 같은 처리</b>3 Hz 저역 필터 → 10 Hz 격자 → FK → 0.7 s 창 미분. real과 sim에 똑같이.</li>
+<li><b>4. 시점 잡기</b>잡기 t_g, 손 펴기 시작 t_o(닫힘이 최대의 90% 아래로 떨어지기 직전).</li>
+<li class="key"><b>5. 기울기</b>ΔR = R(t_o)·R(t_g)ᵀ에서 수직축이 기운 각. 수직축 둘레 회전은 뺀다.</li>
+<li><b>6. 검증</b>반복 중첩 교차검증, 에피소드 번호·장면 기준선, 사전 등록 예측 8개 중 7개 적중.</li>
+</ol>
+<p class="note" style="margin-top:12px">왜 기울기인가: 잡기 전 큐브는 똑바로 서 있었다. 손과 함께 돈다면 놓는 순간 큐브의 기울기 ≈ 손의 기울기이고, 기울어진 채 놓으면 모서리부터 닿아 구르기 쉽다. 이 연결은 아직 영상으로 확인하지 않은 <b>가설</b>이다.</p>
+</div></section>
+
+<section class="band alt"><div class="wrap">
+<h2>참고한 논문과 가져온 아이디어</h2>
+<div class="scroll"><table class="stack"><thead><tr><th>논문</th><th>논문이 말한 것</th><th>우리가 쓴 곳</th></tr></thead><tbody id="refs"></tbody></table></div>
+<p class="note">전체 카드 18개와 서지 확인 상태: <code>docs/research/관절궤적 기반 놓기 판정 논문 조사.md</code>. arXiv 프리프린트는 발표에서도 "프리프린트"로 표시한다.</p>
+</div></section>
+
+<section class="band"><div class="wrap two">
+<div><h2>아직 장담할 수 없는 이유</h2><ul>
+<li><b>선택 편향:</b> 기울기는 같은 43개의 단변량 결과(0.71)를 보고 골랐다. fold 안에서 특징을 고르게 한 모델은 0.695로 차이가 약 0.01이지만, 진짜 성능은 새 데이터로만 확인된다.</li>
+<li><b>재는 시점에 민감:</b> 손을 다 편 뒤(t_r)에 재면 단변량 AUC가 0.50이다. 놓기 0.5 s 전에 재면 0.68로 유지된다.</li>
+<li><b>장면 B에서 약함:</b> 기울기 하나 모델의 정답률은 장면 A 실패 0.889·성공 0.767, 장면 B 실패 0.641·성공 0.500.</li>
+<li><b>라벨:</b> sim 원래 라벨(재판정 전)이다. Test 7~8개 정확도는 0.29~1.00으로 크게 흔들린다.</li>
+</ul></div>
+<div><h2>회의에서 정할 것 · 부탁할 것</h2><ul>
+<li><b>영상 확인:</b> 놓는 순간 큐브가 실제로 기울었는지. 기울기 큰 실패 ep 11·41·53·42·19, 작은 성공 ep 3·7·24·4, 반례 ep 52(성공, 39.7°)·ep 51(실패, 25.2°). 기록: <code>data/annotations/sim_video_observation.csv</code></li>
+<li><b>장면 B 실패 분류:</b> 기울기로 못 잡는 실패(미끄러짐, 튐 등)를 영상으로 나눠 다음 실험(exp08) 근거로.</li>
+<li><b>품질 점수 정의:</b> 성공 가능성 중심 vs 동작 품질 중심.</li>
+<li><b>설계 확정:</b> 기록 간격으로 분기 → real은 기존 Strict5 모델, sim은 기울기 모델.</li>
+</ul></div>
+</div></section>
+
+<section class="band alt"><div class="wrap">
+<h2>파일 위치 (GitHub 저장소 루트 기준)</h2>
+<div class="scroll"><table class="stack"><thead><tr><th>무엇</th><th>경로</th></tr></thead><tbody>
+<tr><td>먼저 읽을 안내</td><td><code>reports/sim_tilt_exp07/README.md</code></td></tr>
+<tr><td>특징 정의</td><td><code>src/features/physics.py</code> (공통 전처리 <code>src/features/preprocess.py</code>)</td></tr>
+<tr><td>실험 설정·사전 등록</td><td><code>experiments/claude/exp07__4feat_physics-pre-sim__logreg-l2_vs_shrink-lda_vs_logreg-l1__repeated-nested-cv.json</code></td></tr>
+<tr><td>결과·해석</td><td><code>reports/sim_tilt_exp07/exp07/</code> comparison.md, interpretation.md, figures/</td></tr>
+<tr><td>보고서 PDF</td><td><code>reports/sim_tilt_exp07/exp07_report.pdf</code> (해석은 15쪽)</td></tr>
+<tr><td>특징 점검(단변량)</td><td><code>reports/sim_tilt_exp07/physics_feature_check/summary.md</code></td></tr>
+</tbody></table></div>
+</div></section>
+
+<script>
+{
+const D=[[51,0,"B",25.2],[3,1,"A",27.0],[7,1,"A",28.0],[24,1,"A",28.6],[4,1,"A",28.7],[36,1,"B",28.8],[14,0,"A",29.6],[6,1,"A",29.8],[31,1,"B",30.5],[48,1,"B",31.0],[37,0,"B",31.4],[38,0,"B",31.5],[40,0,"B",31.5],[25,0,"B",31.7],[15,1,"A",31.8],[49,1,"B",31.8],[9,1,"A",32.5],[55,0,"B",32.9],[45,0,"B",33.2],[33,1,"B",33.5],[35,0,"B",33.6],[23,0,"A",33.7],[16,0,"A",33.8],[50,0,"B",33.9],[30,1,"B",34.1],[29,0,"B",34.1],[13,0,"A",34.3],[12,1,"A",34.6],[18,0,"A",34.7],[34,0,"B",34.9],[26,0,"B",35.0],[46,0,"B",35.0],[47,0,"B",35.2],[27,1,"B",35.6],[21,1,"A",35.7],[17,0,"A",36.0],[22,0,"A",36.2],[42,0,"B",36.8],[19,0,"A",37.0],[53,0,"B",37.2],[41,0,"B",37.5],[52,1,"B",39.7],[11,0,"A",40.2]];
+const MED={1:31.8,0:34.2};
+const css=n=>getComputedStyle(document.body).getPropertyValue(n).trim();
+const s=document.querySelector('#dots svg');
+const draw=()=>{
+  const W=s.clientWidth,H=s.clientHeight,narrow=W<520,L=narrow?48:72,R=16,T=18,B=42;
+  const x=v=>L+(v-24)/(41-24)*(W-L-R);
+  const rows={1:T+(H-T-B)*0.28,0:T+(H-T-B)*0.74};
+  const col={1:css('--ok'),0:css('--or')};
+  let g='';
+  for(let v=24;v<=41;v+=narrow?4:2){g+=`<line x1="${x(v)}" x2="${x(v)}" y1="${T}" y2="${H-B}" stroke="${css('--line')}"/><text x="${x(v)}" y="${H-B+18}" font-size="12" text-anchor="middle" fill="${css('--mute')}">${v}°</text>`}
+  g+=`<text x="${(L+W-R)/2}" y="${H-6}" font-size="13" text-anchor="middle" fill="${css('--mute')}">잡은 뒤 손을 펴기 시작할 때까지 손바닥이 기운 각</text>`;
+  const seen={};
+  for(const lab of [1,0]){
+    const y=rows[lab];
+    g+=`<text x="${L-10}" y="${y+4}" font-size="14" font-weight="700" text-anchor="end" fill="${col[lab]}">${lab?'성공':'실패'}</text>`;
+    g+=`<line x1="${x(MED[lab])}" x2="${x(MED[lab])}" y1="${y-30}" y2="${y+30}" stroke="${col[lab]}" stroke-width="3"/>`;
+  }
+  for(const [ep,lab,sc,v] of D){
+    const k=lab+'_'+Math.round(x(v)/9);seen[k]=(seen[k]||0)+1;
+    const off=((seen[k]-1)%5-2)*9;
+    const cx=x(v),cy=rows[lab]+off,c=col[lab];
+    g+=`<circle cx="${cx}" cy="${cy}" r="5.5" fill="${sc==='A'?c:'none'}" stroke="${c}" stroke-width="2"><title>ep ${ep} · ${lab?'성공':'실패'} · 장면 ${sc} · ${v}°</title></circle>`;
+    if(!narrow&&(ep===52||ep===51||ep===11))g+=`<text x="${cx}" y="${cy-10}" font-size="11" text-anchor="middle" fill="${css('--mute')}">ep ${ep}</text>`;
+  }
+  s.innerHTML=g;
+};
+const ro=new ResizeObserver(draw);ro.observe(s);
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',draw);
+new MutationObserver(draw).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+
+const A=[["기울기 하나 (최종)","기울기",0.699,0.669,0.714,1],["L2 로지스틱","기울기 + 각속도",0.719,0.670,0.734],["축소 LDA","기울기 + 각속도",0.705,0.675,0.727],["L1 (fold 안에서 고름)","4개 후보 중 선택",0.695,0.631,0.719],["L2 로지스틱","+ 착지 속도",0.692,0.655,0.742],["각속도 하나","각속도",0.589,0.571,0.624],["에피소드 번호 (진단 기준선)","번호",0.628,0.590,0.645],["이전 시도 exp06 (41개)","real Strict5 이식 4개",0.505,0.441,0.545]];
+const p=v=>((v-0.4)/0.4*100).toFixed(1)+'%';
+document.querySelector('#auc tbody').innerHTML=A.map(([m,f,md,lo,hi,pick])=>`<tr class="${pick?'pick':''}"><td>${m}</td><td>${f}</td><td class="n">${md.toFixed(3)} [${lo.toFixed(3)}, ${hi.toFixed(3)}]</td><td><div class="bar" aria-hidden="true"><u style="left:${p(0.5)}"></u><i style="left:${p(lo)};width:calc(${p(hi)} - ${p(lo)})"></i><s style="left:${p(md)}"></s></div></td></tr>`).join('');
+
+const RF=[
+["Housner 1963, <i>BSSA</i> 53(2) · Charalampakis, Tsiatas, Tsopelas 2021, arXiv 2106.11741 <span class='tag'>프리프린트</span>","직사각 블록이 넘어지는지는 처음 기울기 θ₀와 각속도 θ̇₀로 정해진다. 세장각 α = atan(b/h), 견디는 최대 각속도 θ̇_max = 2p·sin(α/2)","주 특징 '잡은 뒤 기울기'와 '놓기 직전 수평 각속도'를 이 두 초기조건의 대리값으로 정함. 넘어짐 여유도 S도 이 식"],
+["Acosta, Yang, Posa 2022, <i>IEEE RA-L</i> (arXiv 2110.00541)","시뮬레이터는 비탄성 충돌은 잘 재현하지만 튀는 충돌은 잘 재현하지 못한다","놓은 뒤 신호 대신 충돌 이전(손 펴기 시작 순간) 값으로 판정. sim 9.3 Hz에서 낙하는 한두 샘플이라 놓은 뒤 특징은 해상도도 부족"],
+["Wu 외 2026, RoboSTD, arXiv 2610.36685 <span class='tag'>프리프린트</span>","관절 미러 q̃ = Λq, 부호는 관절 이름이 아니라 URDF 축 방향으로 정한다. 작업공간은 p̃ = Sp, R̃ = SRS","오른손 에피소드를 왼팔 좌표로 정규화(sh_r·sh_y·wr_y·wr_r 반전). FK 오차 0, 손을 바꾼 파일에서 특징 차이 ≤ 1.4e-14"],
+["Singh 외 2021, <i>Front. Robot. AI</i> 8:625003","미분 창 길이가 매끄러움 값 자체를 바꾼다. 합리적인 양의 평활을 권한다","필터(3 Hz)·격자(10 Hz)·미분 창(0.7 s)을 Hz·초 단위로 real·sim에 똑같이 적용. real을 sim 주기로 솎아도 기울기 값 유지(ρ 0.98)"],
+["Kaufman 외 2012, <i>ACM TKDD</i> 6(4)","누설 = 예측 시점에 쓸 수 없어야 할 정보가 들어오는 것","특징을 pre(놓기 전)로만 구성. 에피소드 번호·장면 구분 AUC로 순서·장면 누설 점검(기울기 장면 구분 0.54)"],
+["Varma & Simon 2006, <i>BMC Bioinformatics</i> · Varoquaux 2018, <i>NeuroImage</i>","같은 데이터로 고르고 평가하면 성능이 부풀고, 작은 표본은 오차 막대가 크다","반복 중첩 교차검증 + 구간 보고, 실행 전 사전 등록, fold 안에서 고르는 L1 모델로 선택 편향 크기 점검"]];
+document.getElementById('refs').innerHTML=RF.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('');
+}
+</script>
+</body>
+</html>
