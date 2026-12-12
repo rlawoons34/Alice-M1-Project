@@ -1,0 +1,13 @@
+﻿A,B,median,p05,p95,verdict
+decision_tree_d2__tilt_closure,logistic_regression_l2__tilt_closure,-0.24053030303030304,-0.3912878787878788,-0.13693181818181815,B가 높음(구간<0)
+decision_tree_d2__tilt_closure,decision_tree_d1__tilt,-0.024621212121212044,-0.1426136363636363,0.0799242424242424,차이 불분명(구간이 0 포함)
+logistic_regression_l2__tilt_closure,decision_tree_d1__tilt,0.24053030303030293,0.12083333333333339,0.28787878787878785,A가 높음(구간>0)
+decision_tree_d2__tilt_closure,single__release_object_tilt_deg,-0.0719696969696969,-0.22689393939393937,0.0066287878787879145,차이 불분명(구간이 0 포함)
+decision_tree_d2__tilt_closure,single__grasp_hand_closure_max_rad,-0.16666666666666663,-0.2844696969696969,-0.0869318181818182,B가 높음(구간<0)
+decision_tree_d2__tilt_closure,baseline__episode_number(diagnostic),-0.15909090909090917,-0.2958333333333333,-0.07253787878787873,B가 높음(구간<0)
+logistic_regression_l2__tilt_closure,single__release_object_tilt_deg,0.17424242424242414,0.0935606060606061,0.2314393939393939,A가 높음(구간>0)
+logistic_regression_l2__tilt_closure,single__grasp_hand_closure_max_rad,0.07575757575757569,-0.024999999999999977,0.16893939393939386,차이 불분명(구간이 0 포함)
+logistic_regression_l2__tilt_closure,baseline__episode_number(diagnostic),0.08712121212121204,0.026136363636363673,0.1640151515151514,A가 높음(구간>0)
+decision_tree_d1__tilt,single__release_object_tilt_deg,-0.05303030303030304,-0.1251893939393939,-0.008522727272727286,B가 높음(구간<0)
+decision_tree_d1__tilt,single__grasp_hand_closure_max_rad,-0.1723484848484848,-0.20359848484848483,-0.08674242424242433,B가 높음(구간<0)
+decision_tree_d1__tilt,baseline__episode_number(diagnostic),-0.14583333333333331,-0.2009469696969696,-0.07518939393939403,B가 높음(구간<0)

@@ -1,0 +1,116 @@
+{
+  "experiment_name": "exp09b__2feat_tilt-closure-sim-agree-labels__decision-tree-d2_vs_logreg-l2_vs_tree-d1",
+  "description": "sim 깊이 2 결정 트리(라벨 버전 b). exp08에서 기울기는 실패를, 잡기 닫힘 최대는 성공을 잘 잡았다 → 두 특징을 트리 규칙으로 묶어 성능과 규칙 안정성(바깥 평가 60번의 첫 분기 특징·기준값)을 본다. 비교: 같은 두 특징 L2 로지스틱, 기울기 깊이 1 트리, 단일 특징 로지스틱.",
+  "created": "2026-12-12",
+  "author": "김재훈 (구현: Claude)",
+  "dataset": {
+    "domain": "sim",
+    "data_root": "dataset/26_2_machinelearning_2nd_data_sim",
+    "manifest": "data/manifests/sim_2nd__obs_agree__jaehun.csv",
+    "arm": "auto",
+    "note": "원래 라벨과 영상 관찰(김재훈)이 일치하는 23개(성공 12 / 실패 11). **주 판정 표본**(exp08과 같은 이유). 저장소 이식(2026-12-12): data_root만 저장소 경로로 바꿨고 나머지는 CLAUDE 원본과 같다."
+  },
+  "preregistration": {
+    "작성 시점": "2026-12-12, exp09a·b 첫 실행 전. 두 파일의 사전 등록은 같다. 결과는 아직 보지 않았다.",
+    "목적": "기울기와 잡기 닫힘 최대를 깊이 2 결정 트리로 묶으면 ① sim 실패를 기울기 단일보다 잘 가르는지, ② 학습할 때마다 같은 규칙(같은 특징·비슷한 기준값)이 나오는지 본다. ②가 성립하면 트리 규칙을 '판정 기준'으로 발표에 쓴다.",
+    "사전에 본 것(낙관 편향 원인)": "exp08a·b·c 결과 전부를 보고 이 두 특징을 골랐다. 특히 바깥 Test 정답 수: 원래 라벨에서 기울기 단일은 실패 19/26·성공 11/17, 닫힘 최대 단일은 실패 11/26·성공 14/17(반복 중앙값). 즉 '기울기는 실패를, 닫힘 최대는 성공을 잘 잡는다'는 관찰이 이 실험의 동기다. b에서 단일 AUC는 기울기 0.595, 닫힘 최대 0.674, 번호 기준선 0.678. 같은 43개(b는 그 부분집합)를 다시 평가하므로 점수는 낙관적이다.",
+    "모델 선택 근거": "깊이 2 트리는 분기가 최대 3개라 규칙 문장으로 읽힌다. min_samples_leaf=5(b 학습 19~20개에서 잎 4개 이하), class_weight=balanced(다른 모델과 같은 클래스 균형). 하이퍼파라미터는 고정(탐색 없음)해 규칙 비교를 단순하게 한다. 비교: 같은 두 특징의 L2 로지스틱(트리라서인지 특징 조합 때문인지 가르기), 기울기만 쓴 깊이 1 트리(기울기 임계값 하나 = 가장 단순한 규칙). 트리 점수는 잎의 P(성공)이라 값 종류가 몇 개뿐이어서 AUC에 불리하다.",
+    "AUC 예측": "b: 깊이 2 트리 AUC 중앙값 0.55~0.70, 트리 − 기울기 단일 차이 구간은 0 포함. 트리 − 같은 특징 L2 로지스틱 차이 중앙값 ≤ 0. L2 2특징 − 기울기 단일 차이 구간 0 포함. a: 트리 AUC 중앙값 0.62~0.75.",
+    "규칙 안정성 예측": "a: 첫 분기 특징은 기울기가 60번 중 45번 이상. b: 첫 분기 특징이 한쪽으로 54번 이상 모이지 않는다(불안정). 기울기 기준값의 5~95% 폭은 a에서 4° 이하.",
+    "정답 수 예측": "a: 깊이 2 트리의 성공 정답 수(반복 중앙값)는 기울기 단일(11/17)보다 많고, 실패 정답 수는 닫힘 최대 단일(11/26)보다 많다.",
+    "판정 규칙": "주 판정은 b. ① b에서 깊이 2 트리 − 기울기 단일 차이 구간 전체가 0보다 크면 트리를 sim 분류 모델로 고르고, 아니면 기울기 단일을 유지한다. ② L2 2특징도 기울기 단일 대비 구간 전체가 0보다 클 때만 고른다(둘 다 해당하면 트리 − L2 구간이 0을 포함할 때 더 단순한 L2). ③ 설명용 규칙 판정: a와 b 모두에서 첫 분기 특징이 60번 중 54번 이상 같고, 그 기준값 5~95% 폭이 43개 값 범위의 25% 이하(기울기 25.2~40.2° → 3.75°, 닫힘 최대 0.554~1.052 rad → 0.125 rad)이면 '안정된 규칙'으로 보고, 원래 라벨 43개로 학습한 최종 트리의 규칙을 발표의 판정 기준 설명에 쓴다. 이 경우에도 ①이 아니면 분류 모델은 바꾸지 않는다. 조건을 못 맞추면 '규칙이 불안정해 기준으로 쓰지 않음'으로 보고한다. ④ 결과를 보고 깊이·잎 크기·특징·표본·라벨을 바꾸지 않는다."
+  },
+  "feature_names": [
+    "release_object_tilt_deg",
+    "grasp_hand_closure_max_rad"
+  ],
+  "feature_config": {
+    "source": "state",
+    "module": "src/features/physics.py(기울기), src/features/cause.py(닫힘 최대). 정의는 exp07·exp08과 같다",
+    "tags": "둘 다 pre",
+    "tree_output": "모델 폴더 outer_tree_splits.csv(바깥 평가마다 분기·잎, 기준값은 원래 단위), tree_split_stability.csv(깊이·특징별 횟수와 기준값 분포), final_tree_rules.csv(전체 학습 트리)"
+  },
+  "split": {
+    "scheme": "repeated_nested_cv",
+    "outer_n_splits": 6,
+    "outer_n_repeats": 10,
+    "inner_n_splits": 5,
+    "seed": 0,
+    "source": "에피소드 목록과 라벨은 dataset.manifest(data/manifests/sim_2nd__obs_agree__jaehun.csv)에서 읽는다"
+  },
+  "models": [
+    {
+      "key": "decision_tree_d2__tilt_closure",
+      "name": "decision_tree",
+      "feature_names": [
+        "release_object_tilt_deg",
+        "grasp_hand_closure_max_rad"
+      ],
+      "parameters": {
+        "max_depth": 2,
+        "min_samples_leaf": 5,
+        "class_weight": "balanced",
+        "random_state": 0
+      }
+    },
+    {
+      "key": "logistic_regression_l2__tilt_closure",
+      "name": "logistic_regression",
+      "parameters": {
+        "penalty": "l2",
+        "class_weight": "balanced",
+        "max_iter": 1000
+      },
+      "grid": {
+        "C": [
+          0.01,
+          0.1,
+          1,
+          10
+        ]
+      },
+      "feature_names": [
+        "release_object_tilt_deg",
+        "grasp_hand_closure_max_rad"
+      ]
+    },
+    {
+      "key": "decision_tree_d1__tilt",
+      "name": "decision_tree",
+      "feature_names": [
+        "release_object_tilt_deg"
+      ],
+      "parameters": {
+        "max_depth": 1,
+        "min_samples_leaf": 5,
+        "class_weight": "balanced",
+        "random_state": 0
+      }
+    }
+  ],
+  "baselines": {
+    "majority_class": true,
+    "episode_number_logistic": {
+      "key": "episode_number",
+      "name": "logistic_regression",
+      "parameters": {
+        "penalty": "l2",
+        "C": 1.0,
+        "class_weight": "balanced"
+      }
+    },
+    "single_feature_logistic": {
+      "key": "single",
+      "name": "logistic_regression",
+      "parameters": {
+        "penalty": "l2",
+        "C": 1.0,
+        "class_weight": "balanced"
+      }
+    }
+  },
+  "annotations": {
+    "scene": "data/annotations/sim_scene.csv"
+  },
+  "notes": "한계: ① 두 특징은 exp08 결과를 보고 골랐다(사전에 본 것). ② b는 23개라 잎마다 표본이 적다. ③ 트리 점수는 값 종류가 적어 0~100 품질 점수로는 거칠다 — 이 실험은 판정 규칙만 다룬다. ④ 관찰자 1명."
+}

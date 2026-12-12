@@ -9,6 +9,7 @@ from sklearn.model_selection import GridSearchCV, StratifiedKFold
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import StandardScaler
 from sklearn.svm import SVC
+from sklearn.tree import DecisionTreeClassifier
 
 
 def _class_weight(v):
@@ -68,11 +69,20 @@ def _extra_trees(p):
     return ExtraTreesClassifier(**_forest_kwargs(p))
 
 
+def _decision_tree(p):
+    """결정 트리(exp09). 깊이·잎 크기를 작게 묶어 사람이 읽을 수 있는 규칙으로 만든다. 점수 = 잎의 P(성공)(class_weight 반영),
+    임계값 = predict(0.5). StandardScaler 뒤에 오므로 분기 기준값은 표준화 단위다 → nested.tree_splits가 원래 단위로 되돌려 기록한다."""
+    return DecisionTreeClassifier(max_depth=int(p.get("max_depth", 2)), min_samples_leaf=int(p.get("min_samples_leaf", 5)),
+                                  class_weight=_class_weight(p.get("class_weight", "balanced")),
+                                  random_state=int(p.get("random_state", 0)))
+
+
 # 클래스 균형 규칙: class_weight를 받는 모델(로지스틱, SVM)은 class_weight="balanced"로,
 # 숲 모델(랜덤 포레스트, 엑스트라 트리)은 class_weight="balanced_subsample"로,
-# class_weight가 없는 모델(LDA, QDA, 나이브 베이즈)은 priors=[0.5, 0.5]로 실패·성공을 같은 비중으로 본다.
+# 결정 트리는 class_weight="balanced"로, class_weight가 없는 모델(LDA, QDA, 나이브 베이즈)은 priors=[0.5, 0.5]로 실패·성공을 같은 비중으로 본다.
 BUILDERS = {"logistic_regression": _logistic_regression, "rbf_svm": _rbf_svm, "shrinkage_lda": _shrinkage_lda,
-            "reg_qda": _reg_qda, "gaussian_nb": _gaussian_nb, "random_forest": _random_forest, "extra_trees": _extra_trees}
+            "reg_qda": _reg_qda, "gaussian_nb": _gaussian_nb, "random_forest": _random_forest, "extra_trees": _extra_trees,
+            "decision_tree": _decision_tree}
 
 
 def build_model(spec, seed=0):

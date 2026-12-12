@@ -37,7 +37,11 @@ def scatter_with_boundary(out, cfg, dev, test, res, key, err_label="OOF error, f
     px, py = (allx.max() - allx.min()) * 0.08, (ally.max() - ally.min()) * 0.08
     gx, gy = np.meshgrid(np.linspace(allx.min() - px, allx.max() + px, 300), np.linspace(ally.min() - py, ally.max() + py, 300))
     grid = {fx: gx.ravel(), fy: gy.ravel()}
-    Z = res["final"].decision_function(np.column_stack([grid[f] for f in feats])).reshape(gx.shape)
+    Xg = np.column_stack([grid[f] for f in feats])
+    if hasattr(res["final"], "decision_function"):
+        Z = res["final"].decision_function(Xg).reshape(gx.shape)
+    else:                                    # 트리·숲·나이브 베이즈: P(성공) − 0.5 (경계 = predict의 0.5)
+        Z = (res["final"].predict_proba(Xg)[:, 1] - 0.5).reshape(gx.shape)
     ax.contourf(gx, gy, Z, levels=[-1e9, 0, 1e9], colors=[FAIL, SUCC], alpha=0.07, zorder=0)
     ax.contour(gx, gy, Z, levels=[0], colors=[INK], linewidths=1.2, linestyles="--", zorder=1)
     if Z.max() < 0 or Z.min() > 0:

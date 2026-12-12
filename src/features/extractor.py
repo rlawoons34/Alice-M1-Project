@@ -1,6 +1,6 @@
 """분할 목록(manifest)의 에피소드마다 선택한 특징을 계산해 1행씩 돌려준다.
-특징 등록부는 세 곳이다: spatial.FEATURES(이벤트 grasp_done·t_r 기반), strict5.FEATURES(김세민 구간 분할 기반),
-physics.FEATURES(공통 전처리 + 무차원 물리 특징, 12/11). physics는 JSON의 arm 설정과 무관하게 CSV에서 환경·작업 손을 스스로 판별한다.
+특징 등록부는 네 곳이다: spatial.FEATURES(이벤트 grasp_done·t_r 기반), strict5.FEATURES(김세민 구간 분할 기반),
+physics.FEATURES(공통 전처리 + 무차원 물리 특징, 12/11). cause.FEATURES(영상에서 본 실패 원인을 궤적으로 옮긴 특징, 12/12). physics·cause는 JSON의 arm 설정과 무관하게 CSV에서 환경·작업 손을 스스로 판별한다.
 이벤트 검출은 spatial 특징을 요청할 때만 한다(exp01·exp02 경로는 그대로).
 실패한 에피소드는 NaN과 사유(status_reason)를 남기고 계속한다.
 data_root·arm은 실험 JSON의 dataset 항목에서 온다(없으면 1차 real 경로와 왼팔 = 기존 동작).
@@ -11,12 +11,13 @@ import numpy as np
 import pandas as pd
 
 from experiment.paths import DATA_ROOT
-from features import physics, spatial, strict5
+from features import cause, physics, spatial, strict5
 from features.episode import get_block, load_episode
 from features.events import find_events
 from robot.kinematics import load_chain
 
-REGISTRIES = (("spatial", spatial.FEATURES), ("strict5", strict5.FEATURES), ("physics", physics.FEATURES))
+REGISTRIES = (("spatial", spatial.FEATURES), ("strict5", strict5.FEATURES), ("physics", physics.FEATURES),
+              ("cause", cause.FEATURES))
 ALL_FEATURES = {n: v for _, reg in REGISTRIES for n, v in reg.items()}
 
 
@@ -31,6 +32,7 @@ def extract(manifest, names, feature_config, data_root=DATA_ROOT, arm="left", me
     sp_names = [n for n in names if n in spatial.FEATURES]
     s5_names = [n for n in names if n in strict5.FEATURES]
     ph_names = [n for n in names if n in physics.FEATURES]
+    ca_names = [n for n in names if n in cause.FEATURES]
     objects = physics.load_objects() if ph_names else None
     chains = {"left": load_chain(arm="left"), "right": load_chain(arm="right")}
     prefer = feature_config.get("source", "state")
@@ -80,6 +82,12 @@ def extract(manifest, names, feature_config, data_root=DATA_ROOT, arm="left", me
             row["source"] = row["source"] or "state"
             if why:
                 reasons.append("physics " + why)
+        if ca_names:
+            vals, why = cause.compute_file(Path(data_root) / m["episode_id"])
+            row.update({n: vals[n] for n in ca_names})
+            row["source"] = row["source"] or "state"
+            if why:
+                reasons.append("cause " + why)
         if reasons or any(not np.isfinite(row[n]) for n in names):
             row.update(status="skipped", status_reason="; ".join(reasons) or "특징 값 NaN")
         rows.append(row)

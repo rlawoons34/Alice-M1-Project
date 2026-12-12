@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sim 판정 모델 결정 과정</title>
+<meta name="claude:search" content="시뮬레이션 pick-and-place 성공/실패 판정 모델을 어떻게 정했는지 단계별로 보여 주는 설명 페이지. 실험 흐름, 특징 분포, 성공/실패별 정답 수, 결정 경계 산점도, 데이터 누수 점검 그림과 발표용 문장을 담았다. 깊은 남색 머리 띠 아래 흰 그림 패널이 이어지는 실험 보고서 형식.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1b2e);--ink:light-dark(#14213a,#e8eef7);--ink2:light-dark(#4f5b70,#a9b6c9);--line:light-dark(#dfe5ee,#24344d);--band:#0a2540;--sky:#8fd3ff;--pink:#ff5c8a;--soft:light-dark(#f3f7fb,#12233a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Hanken Grotesk","Malgun Gothic","Apple SD Gothic Neo",sans-serif;overflow-x:clip}
+header{background:var(--band);color:#fff}
+.w{max-width:1120px;margin:0 auto;padding:0 20px}
+header .w{padding-top:40px;padding-bottom:36px}
+h1{font-weight:300;font-size:clamp(30px,5vw,50px);line-height:1.08;margin:0 0 14px}
+h1 b{font-weight:700}
+.lede{font-size:18px;max-width:62ch;color:#d6e6f5;margin:0 0 22px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.kpi{border-top:2px solid var(--sky);padding-top:8px}
+.kpi .v{font-size:34px;font-weight:600;line-height:1.1}
+.kpi .v.pk{color:var(--pink)}
+.kpi .l{font-size:13.5px;color:#b9cde2}
+nav{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:2}
+nav .w{display:flex;gap:18px;overflow-x:auto;padding-top:10px;padding-bottom:10px;font-size:14px;white-space:nowrap}
+nav a{color:var(--ink2);text-decoration:none}nav a:hover{color:var(--ink)}
+@media(max-width:900px){nav{position:static}}
+section{padding:34px 0;border-bottom:1px solid var(--line)}
+h2{font-size:clamp(22px,3vw,30px);line-height:1.15;margin:0 0 10px;font-weight:600}
+h2 small{display:block;font-size:14px;font-weight:400;color:var(--ink2);margin-bottom:6px}
+p{max-width:72ch;margin:0 0 12px}
+.fig{background:#fff;border-radius:10px;padding:10px;margin:16px 0 10px;border:1px solid var(--line)}
+.fig img{display:block;width:100%;height:auto}
+.why{background:var(--soft);border-left:3px solid var(--pink);padding:12px 16px;border-radius:0 8px 8px 0;max-width:80ch;margin:12px 0}
+.why b{color:var(--ink)}
+.src{font-size:13.5px;color:var(--ink2)}
+.src code{font-size:12.5px}
+ul{padding-left:20px;max-width:76ch;margin:6px 0 12px}li{margin:4px 0}
+table{border-collapse:collapse;width:100%;font-size:15px;margin:10px 0}
+th,td{border-bottom:1px solid var(--line);padding:8px 8px;text-align:left;vertical-align:top}
+th{font-weight:600;color:var(--ink2);font-size:13.5px}
+td.ok{color:light-dark(#0a7d24,#5fd37a);font-weight:600;white-space:nowrap}
+td.warn{color:light-dark(#b34700,#ffa266);font-weight:600;white-space:nowrap}
+.say{counter-reset:s;list-style:none;padding:0}
+.say li{counter-increment:s;padding:10px 0 10px 40px;position:relative;border-bottom:1px solid var(--line)}
+.say li::before{content:counter(s);position:absolute;left:0;top:9px;width:26px;height:26px;border-radius:50%;background:var(--band);color:#fff;font-size:13px;display:grid;place-items:center}
+code{overflow-wrap:anywhere}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--ink2)}.stack td:empty{display:none}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header><div class="w">
+<h1>Sim 판정 모델은 <b>기울기 + 잡기 닫힘 최대</b>를 더한 L2 로지스틱이다</h1>
+<p class="lede">기울기는 실패를, 닫힘 최대는 성공을 잘 잡았다. 둘은 서로 거의 관련이 없고 함께 클수록 실패에 가까워서, 대각선 경계를 그리는 로지스틱이 맞았다. 라벨을 섞어 본 결과 우연으로는 나오기 어려운 점수다. 다만 두 특징을 같은 데이터를 보고 골랐다. 짝 고르기까지 fold 안에서 하면 AUC는 0.58~0.66으로 내려간다.</p>
+<div class="kpis">
+<div class="kpi"><div class="v">0.765</div><div class="l">AUC · 관찰 일치 23개 (주 판정)</div></div>
+<div class="kpi"><div class="v">0.794</div><div class="l">AUC · 원래 라벨 43개</div></div>
+<div class="kpi"><div class="v">+0.087</div><div class="l">번호 기준선 대비 (b, 구간 &gt; 0)</div></div>
+<div class="kpi"><div class="v pk">0.576</div><div class="l">짝 고르기까지 fold 안에서 할 때 (b, 정직한 추정)</div></div>
+</div>
+</div></header>
+<nav><div class="w">
+<a href="#path">1 흐름</a><a href="#eda">2 특징 분포</a><a href="#catch">3 핵심 관찰</a><a href="#boundary">4 왜 로지스틱</a><a href="#leak">5 누수 점검</a><a href="#say">6 발표 문장</a><a href="#files">7 근거 파일</a>
+</div></nav>
+<main class="w">
+
+<section id="path">
+<h2><small>1 · 실험 흐름</small>관찰 일치 표본(b)에서 번호 기준선을 넘은 것은 기울기+닫힘 L2가 처음이다</h2>
+<p>모든 숫자는 반복 중첩 교차검증 AUC다. 바깥에서 6-fold로 나눠 10번 반복하고, 안쪽 5-fold로 규제 세기를 고른다. 테스트 에피소드는 학습과 하이퍼파라미터 선택에 쓰지 않는다. 번호 기준선은 에피소드 번호만으로 예측한 값으로, 수집 순서 편향을 잡는 진단용이다.</p>
+<div class="fig"><img src="f1_steps.png" alt="실험 단계별 AUC 비교: exp06 0.505, exp07 기울기 0.699, exp08 원인 특징 0.658, 관찰 일치 표본 기울기 0.595, 결정 트리 0.52~0.53, 기울기+닫힘 L2 로지스틱 0.794와 0.765"></div>
+<ul>
+<li><b>① exp06</b> real 모델 특징(Strict4)을 sim에 옮기니 0.505로 우연 수준이었다 → sim은 따로 특징을 찾기로 했다.</li>
+<li><b>② exp07</b> 강체가 넘어지는 조건(Housner 1963)에서 출발해 "놓기 직전 손바닥 기울기"를 골랐다. 0.699로, 처음으로 번호 기준선(0.628)을 넘었다.</li>
+<li><b>③ exp08</b> 영상을 직접 보니 기울기는 큐브가 실제로 어떻게 됐는지와 잘 맞지 않았다. 관찰 일치 표본에서 0.595였다. 영상에서 본 실패 원인(잡기 불량, 움직이며 놓음 등)으로 특징 4개를 만들었지만 그것만으로는 0.658이었다.</li>
+<li><b>④ exp09</b> exp08에서 본 "기울기는 실패를, 닫힘 최대는 성공을 잡는다"를 결정 트리로 묶어 봤지만 0.52~0.53으로 실패했다.</li>
+<li><b>⑤ exp09</b> 같은 두 특징을 L2 로지스틱으로 묶자 a 0.794, b 0.765가 나왔다. 기울기 하나와 번호 기준선을 모두 넘었다. <b>실행 전에 적어 둔 규칙 ②에 따라 이 모델을 골랐다.</b></li>
+</ul>
+</section>
+
+<section id="eda">
+<h2><small>2 · 특징 분포 (EDA)</small>기울기는 실패 쪽이 전체적으로 크고, 닫힘 최대는 꼬리에서 갈린다</h2>
+<div class="fig"><img src="f2_eda.png" alt="성공·실패별 기울기와 닫힘 최대 분포. 기울기 중앙값 성공 31.75도, 실패 34.20도. 닫힘 최대 중앙값 성공 0.70, 실패 0.71 rad"></div>
+<ul>
+<li><b>잡은 뒤 손바닥 기울기</b>: 중앙값이 성공 31.75°, 실패 34.20°다. 실패 쪽이 전체적으로 위에 있다.</li>
+<li><b>잡는 동안 손 닫힘 최대</b>: 중앙값은 0.70과 0.71 rad로 거의 같다. 하지만 0.75 rad 위의 13개 중 10개가 실패다. 큐브를 제대로 쥐지 못하면 손가락이 더 깊이 닫힌다는 것이 exp08에서 이 특징을 만든 가설이다. 사람 관찰 메모에 "제대로 짚지 못해서 운반 중에 물체를 놓침"이 적힌 ep 51이 1.05 rad로 가장 크다.</li>
+<li>0.75 rad와 33°는 그림을 설명하려고 본 값이다. 모델이 쓰는 임계값이 아니다.</li>
+</ul>
+<div class="why"><b>판단:</b> 두 특징 모두 "클수록 실패"이지만 갈리는 방식이 다르다. 기울기는 분포 전체가 옮겨 가고, 닫힘 최대는 큰 값 쪽 꼬리에서만 갈린다. 그래서 하나만으로는 약하고, 서로 보완할 여지가 있다. 두 특징의 스피어만 상관은 a −0.04, b +0.04로 거의 0이다. 서로 다른 정보를 담는다는 뜻이다.</div>
+</section>
+
+<section id="catch">
+<h2><small>3 · 핵심 관찰</small>하나는 실패를, 하나는 성공을 잡는다 → 합치면 둘 다 잡는다</h2>
+<div class="fig"><img src="f3_catch.png" alt="원래 라벨 43개에서 성공·실패별로 맞힌 수. 기울기 하나 성공 11/17 실패 19/26, 닫힘 최대 하나 성공 14/17 실패 11/26, 기울기+닫힘 L2 성공 12/17 실패 20.5/26"></div>
+<table class="stack">
+<thead><tr><th>모델 (원래 라벨 43개)</th><th>성공을 성공으로</th><th>실패를 실패로</th><th>전체 정확도</th></tr></thead>
+<tbody>
+<tr><td>기울기 하나 (exp08a)</td><td>11 / 17</td><td><b>19 / 26</b></td><td>0.698</td></tr>
+<tr><td>닫힘 최대 하나 (exp08a)</td><td><b>14 / 17</b></td><td>11 / 26</td><td>0.581</td></tr>
+<tr><td>기울기 + 닫힘 L2 (exp09a)</td><td>12 / 17</td><td><b>20.5 / 26</b></td><td><b>0.756</b></td></tr>
+</tbody></table>
+<p class="src">반복 10번의 중앙값이다. 반복마다 모든 에피소드가 바깥 Test에 한 번씩 들어간다. 출처: 각 실행의 <code>&lt;모델&gt;/outer_test_assignments.csv</code></p>
+<div class="why"><b>판단:</b> 이 표가 두 특징을 묶게 된 직접 계기다. 서로 다른 에피소드를 맞히는 두 신호를 더하면, 한쪽이 놓친 것을 다른 쪽이 잡는다. <b>이 관찰은 결과를 보고 얻은 것이라 그 자체로 선택 편향의 원인이다.</b> 그래서 5절에서 그 크기를 쟀다.</div>
+</section>
+
+<section id="boundary">
+<h2><small>4 · 모델 선택</small>경계가 대각선이라 트리가 아니라 로지스틱이다</h2>
+<div class="fig"><img src="f4_scatter.png" alt="기울기와 닫힘 최대 산점도. 실선 대각선 = 로지스틱 경계, 점선 가로세로 = 결정 트리 분기. 오른쪽 위가 실패 영역"></div>
+<ul>
+<li>실선은 L2 로지스틱 경계다. 오른쪽 위(기울기 크고, 손이 많이 닫힘)일수록 실패다. 둘 중 하나만 커도 실패 쪽으로 조금, 둘 다 크면 많이 간다.</li>
+<li>점선은 결정 트리 분기다. 트리는 가로·세로 칸막이만 그릴 수 있다. 그런데 성공과 실패가 닫힘 0.70 rad 근처에 많이 겹쳐 있어서, 칸막이가 그 위를 지나며 많이 틀린다.</li>
+<li>트리의 첫 분기는 학습할 때마다 바뀌었다(a 기울기 52/60, b 닫힘 42/60). 그래서 "기울기 몇 도"라는 고정 규칙으로 쓰지 않았다(사전 등록 규칙 ③).</li>
+<li>로지스틱 계수는 두 특징 모두 바깥 평가 60번 전부(a, b 모두)에서 "클수록 실패" 방향이었다.</li>
+</ul>
+<div class="why"><b>판단:</b> 같은 두 특징인데 트리 0.52, 로지스틱 0.79다. 차이는 특징이 아니라 <b>경계의 모양</b>에서 나온다. 두 원인이 "더해지는" 구조라 선형 모델이 맞는다. 표본이 23~43개라는 점에서도 계수 2개짜리 모델이 안전하다.</div>
+</section>
+
+<section id="leak">
+<h2><small>5 · 데이터 누수 점검</small>라벨 누수는 없지만, 특징을 고른 과정 때문에 실제 성능은 0.58~0.66 쪽으로 봐야 한다</h2>
+<table class="stack">
+<thead><tr><th>점검</th><th>무엇을 봤나</th><th>결과</th><th>판정</th></tr></thead>
+<tbody>
+<tr><td>코드 확인</td><td>특징 계산에 라벨·에피소드 번호·시간이 들어가는가. 스케일링과 C 선택이 fold 밖에서 일어나는가</td><td>특징은 에피소드 하나 안에서만 계산한다. 표준화와 C 선택은 바깥 학습 fold 안에서만 한다. b 표본은 사람이 영상을 보고 정했고 특징값을 보지 않았다</td><td class="ok">누수 없음</td></tr>
+<tr><td>재현</td><td>점검용 코드로 exp09를 다시 계산</td><td>a 0.794, b 0.765로 같다</td><td class="ok">일치</td></tr>
+<tr><td>라벨 섞기 200번</td><td>라벨을 무작위로 섞고 같은 중첩 CV를 돌렸을 때 이만한 AUC가 나오는가</td><td>a: 섞은 라벨 중앙값 0.488, 최댓값 0.732, <b>p = 0.005</b>. b: 중앙값 0.511, <b>p = 0.025</b>(23개라 섞은 라벨에서도 0.917까지 나옴)</td><td class="ok">우연 아님</td></tr>
+<tr><td>짝 고르기를 fold 안에서</td><td>후보 특징 8개(28짝) 중 바깥 학습 데이터만 보고 짝을 고르게 했을 때의 AUC</td><td>a <b>0.660</b> [0.578, 0.750], b <b>0.576</b> [0.431, 0.706]. 고정 짝보다 0.13, 0.19 낮다. 고르는 짝은 기울기+닫힘이 가장 많다(a 32/60, b 27/60)</td><td class="warn">낙관 편향 큼</td></tr>
+<tr><td>장면 안에서만</td><td>장면(A 빨간 큐브, B 초록 큐브)만 맞혀서 점수가 나오는가</td><td>a: A 0.938, B 0.647. b: A 0.833, B 0.600. 장면 안에서도 0.5를 넘지만 B는 약하다</td><td class="warn">B에서 약함</td></tr>
+<tr><td>수집 순서</td><td>특징과 모델 점수가 에피소드 번호를 따라 움직이는가</td><td>닫힘 최대와 번호 상관 a 0.59, b 0.60. 모델 점수와 번호 상관 a −0.47, b −0.66</td><td class="warn">순서와 겹침</td></tr>
+<tr><td>특징 하나 섞기</td><td>Test fold 안에서 한 특징만 섞었을 때 AUC가 얼마나 떨어지나</td><td>두 특징 모두 0.08~0.20 떨어진다. 한쪽만으로 돌아가는 모델이 아니다</td><td class="ok">둘 다 쓰임</td></tr>
+</tbody></table>
+<div class="fig"><img src="f5_leakage.png" alt="라벨을 200번 섞어 얻은 AUC 분포와 실제 AUC 비교, 그리고 고정 짝·fold 안 짝 고르기·장면별 AUC 비교"></div>
+<div class="fig"><img src="f6_feature_shuffle.png" alt="특징 하나를 섞었을 때 AUC 감소. a 기울기 0.20, 닫힘 0.15. b 기울기 0.08, 닫힘 0.16"></div>
+<h2 style="margin-top:28px">닫힘 최대는 뒤쪽 에피소드에서 함께 커진다</h2>
+<div class="fig"><img src="f7_order.png" alt="에피소드 번호에 따른 닫힘 최대. ep 45 이후는 성공 3개가 모두 0.78 rad 이상"></div>
+<ul>
+<li>ep 45 이후 10개는 성공(48, 49, 52)까지 닫힘 최대가 0.78 rad 이상이다. 이 구간만 보면 닫힘 최대의 AUC는 0.33(a)으로 거꾸로 간다.</li>
+<li>ep 45 이전 33개에서는 닫힘 최대 AUC가 0.71(a)이다. 장면 A 안에서도 0.68이다. 순서만으로 생긴 신호는 아니다.</li>
+<li>뒤쪽 에피소드에서 손이 더 닫히는 이유(조작자 습관, 시뮬 설정 변화 등)는 데이터로 확인하지 못했다.</li>
+</ul>
+<div class="why"><b>결론:</b> 테스트 정보가 학습에 새어 들어간 흔적은 없다. 점수가 우연이 아니라는 것도 라벨 섞기로 확인했다. 하지만 <b>0.765와 0.794는 "기울기+닫힘"을 이미 알고 고른 짝의 점수</b>다. 짝을 고르는 일까지 처음 보는 데이터에서 했다면 0.58~0.66 정도가 정직한 추정이다. b의 0.576은 번호 기준선 0.678보다 낮다. 닫힘 최대는 수집 순서와도 겹친다. 그래서 발표에서는 "이 모델이 가장 낫다"보다 <b>"두 원인을 더하는 구조가 가장 그럴듯하다, 다만 성능 수치는 낙관적이다"</b>라고 말한다.</div>
+</section>
+
+<section id="say">
+<h2><small>6 · 발표에서 말할 순서</small>그림 하나에 한 문장씩</h2>
+<ol class="say" id="say-list">
+<li>real 모델 특징을 sim에 그대로 쓰면 AUC 0.505로 우연 수준이라, sim은 따로 접근했다(그림 1 ①).</li>
+<li>강체가 넘어지는 조건에서 출발해 놓기 직전 손바닥 기울기를 찾았고, 0.699로 수집 순서 기준선을 넘었다(그림 1 ②, 그림 2 왼쪽).</li>
+<li>영상을 직접 확인하자 기울기만으로는 큐브의 실제 결과가 설명되지 않았다. 관찰에서 본 실패 원인 중 "잡기 불량"을 잡는 동안 손 닫힘 최대로 옮겼다(가설). 닫힘 최대가 0.75 rad를 넘는 13개 중 10개가 실패였다(그림 2 오른쪽).</li>
+<li>기울기는 실패를, 닫힘 최대는 성공을 잘 맞혔고 두 값은 서로 관련이 거의 없었다. 그래서 둘을 묶었다(그림 3).</li>
+<li>두 원인은 더해지는 구조라 경계가 대각선이다. 트리(0.52)가 아닌 로지스틱(0.79)을 골랐다(그림 4).</li>
+<li>라벨을 200번 섞었을 때 이 점수 이상이 나온 것은 원래 라벨에서 0번, 관찰 일치 23개에서 4번뿐이었다(p = 0.005, 0.025). 하지만 짝 고르기까지 fold 안에서 하면 0.58~0.66으로 내려가고, 닫힘 최대는 수집 순서와도 겹친다. 그래서 성능 수치는 낙관적이라고 밝힌다(그림 5~7).</li>
+</ol>
+</section>
+
+<section id="files">
+<h2><small>7 · 근거 파일</small>바로 열어 볼 수 있는 곳</h2>
+<table class="stack">
+<thead><tr><th>무엇</th><th>파일 (저장소 루트 기준)</th></tr></thead>
+<tbody>
+<tr><td>최종 결정 (사전 등록·해석)</td><td><code>experiments/claude/exp09b__…json</code> · <code>reports/sim_closure_demo/exp09b/interpretation.md</code></td></tr>
+<tr><td>보고서 PDF</td><td><code>reports/sim_closure_demo/exp09b_report.pdf</code> · <code>exp09a_report.pdf</code> · <code>exp08b_report.pdf</code> · <code>reports/sim_tilt_exp07/</code></td></tr>
+<tr><td>특징 정의</td><td><code>src/features/physics.py</code>(기울기) · <code>src/features/cause.py</code>(닫힘 최대) · 공통 전처리 <code>src/features/preprocess.py</code></td></tr>
+<tr><td>라벨 버전 b 규칙</td><td><code>src/dataset_split/build_obs_label_manifests.py</code> · <code>data/annotations/README.md</code> 「팀 판정 규칙 v1」</td></tr>
+<tr><td>누수 점검</td><td><code>src/analysis/sim_tilt_closure_leakage_check.py</code> → <code>reports/sim_closure_demo/leakage_check/summary.json</code></td></tr>
+<tr><td>이 페이지 그림</td><td><code>src/analysis/sim_tilt_closure_story_figures.py</code> → <code>reports/sim_closure_demo/share/</code> (숫자는 <code>numbers.json</code>)</td></tr>
+</tbody></table>
+</section>
+</main>
+</body>
+</html>
