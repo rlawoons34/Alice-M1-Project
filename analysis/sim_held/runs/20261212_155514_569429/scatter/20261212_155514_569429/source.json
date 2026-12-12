@@ -1,0 +1,42 @@
+{
+  "predictions": "../../oof_predictions.csv",
+  "data": "../../episode_features.csv",
+  "split": "dev34",
+  "models": {
+    "M0": [
+      "release_object_tilt_deg"
+    ],
+    "M1": [
+      "release_object_tilt_deg",
+      "grasp_hand_closure_max_rad"
+    ],
+    "M2": [
+      "release_object_tilt_deg",
+      "held_second_close_rad"
+    ],
+    "M3": [
+      "release_object_tilt_deg",
+      "held_second_close_rad",
+      "opening_asym_rotation_deg"
+    ],
+    "M4": [
+      "release_object_tilt_deg",
+      "held_tip_shift_mm"
+    ],
+    "M5": [
+      "release_object_tilt_deg",
+      "held_frame_rotation_deg"
+    ],
+    "M6": [
+      "release_object_tilt_deg",
+      "opening_asym_rotation_deg"
+    ],
+    "M7": [
+      "release_object_tilt_deg",
+      "grasp_hand_closure_max_rad",
+      "held_second_close_rad"
+    ]
+  },
+  "points": "scatter_points.csv",
+  "catalog": "pair_index.csv"
+}

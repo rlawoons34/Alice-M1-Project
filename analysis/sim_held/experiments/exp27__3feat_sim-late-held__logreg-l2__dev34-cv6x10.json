@@ -1,0 +1,17 @@
+{
+  "name":"exp27__3feat_sim-late-held__logreg-l2__dev34-cv6x10",
+  "question":"exp26의 추가 닫힘 최대 창이 32/34건에서 개방 1.2초 전보다 일찍 끝났다. 앞서 49·51에서 살핀 개방 직전 1.2초로 한정하면 두 사례와 나머지 판별은 어떻게 달라지는가?",
+  "status":"exp26 이후의 탐색적 민감도 점검. 시험 모델 선택에 반영하지 않음. 새 시험 평가 없음.",
+  "parent":"runs/20261212_155514_569429",
+  "source":"exp26 원본 Sim v1 개발 34개(성공 1 13개, 실패 0 21개) 특징·적격 창·외부 분할을 그대로 재사용. 보류 9개 전부 제외.",
+  "inputs":"아래 특징 외에는 예측 입력에서 제외. exp26의 손 판정, 이벤트와 창 제한 적용. 메타데이터와 원본 해시는 부모 실행에서 상속.",
+  "late_s":1.2,
+  "features":{
+    "release_object_tilt_deg":["개방 직전 손바닥 기울기","도","exp26 실측 팔 FK acos((R(o)R(g)^T)zz)"],
+    "grasp_hand_closure_max_rad":["손 닫힘 최대","rad","exp26 g~r 실측 6축 평균 절대각의 최대"],
+    "late_second_close_rad":["개방 직전 동시 추가 닫힘","rad","exp26 명령 유지 창 중 시작≥o−1.2초, 끝≤o. 창별 적격 비엄지 실측 증분 양수부 중 2번째 큰 값의 최댓값. 미관측은 결측."]
+  },
+  "models":{"L2":["release_object_tilt_deg","late_second_close_rad"],"L7":["release_object_tilt_deg","grasp_hand_closure_max_rad","late_second_close_rad"]},
+  "training":"exp26과 동일한 표준화, 훈련 중앙값 대치, balanced L2 C=0.01 고정, 증강·선택 없음. 주 분석과 49·51 제외 재학습 모두 6×10 seed42. 반복마다 전체 OOF 성공 logit AUC, 성공·실패 재현율, 균형정확도 계산 후 평균.",
+  "command_from_repo":"python -I -B -X utf8 analysis/sim_held/src/comparison/late_held_check.py"
+}
