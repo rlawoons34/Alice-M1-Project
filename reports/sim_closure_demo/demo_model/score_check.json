@@ -1,0 +1,49 @@
+{
+  "quantiles": "min, 25%, 50%, 75%, max",
+  "train_score_success": [
+    0.0,
+    48.1,
+    70.6,
+    88.2,
+    100.0
+  ],
+  "train_score_fail": [
+    1.9,
+    15.9,
+    27.9,
+    43.3,
+    76.5
+  ],
+  "loo_score_success": [
+    0.0,
+    48.3,
+    71.7,
+    90.9,
+    100.0
+  ],
+  "loo_score_fail": [
+    1.7,
+    17.0,
+    30.0,
+    47.9,
+    78.3
+  ],
+  "loo_auc": 0.7941176470588236,
+  "loo_correct_success": 11,
+  "loo_correct_fail": 20,
+  "order_same_as_probability": true,
+  "score_change_tilt_1deg": [
+    0.9,
+    5.6,
+    8.4,
+    13.1,
+    20.5
+  ],
+  "score_change_closure_0p01rad": [
+    0.3,
+    3.4,
+    4.6,
+    6.3,
+    12.5
+  ]
+}

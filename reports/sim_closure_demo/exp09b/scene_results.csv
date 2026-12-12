@@ -1,0 +1,5 @@
+﻿scene_group,n_episodes,decision_tree_d2__tilt_closure,logistic_regression_l2__tilt_closure,decision_tree_d1__tilt,single__release_object_tilt_deg,single__grasp_hand_closure_max_rad,baseline__majority_class,baseline__episode_number(diagnostic)
+A_fail,3,0.26666666666666666,0.4,0.6666666666666666,0.6666666666666666,0.3333333333333333,0.13333333333333333,0.0
+A_success,7,0.6142857142857143,1.0,0.6571428571428571,0.7857142857142857,1.0,0.8285714285714286,1.0
+B_fail,8,0.65,0.7,0.6375,0.625,0.5,0.075,0.8875
+B_success,5,0.3,0.48,0.32,0.56,0.6,0.84,0.2

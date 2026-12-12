@@ -1,0 +1,3 @@
+﻿model,feature,n_outer,n_positive,n_negative,n_same_sign_max,coef_median,coef_p05,coef_p95,final_model_coef,direction
+logistic_regression_l2__tilt_closure,release_object_tilt_deg,60,0,60,60,-0.029632141052599204,-0.5684749379871163,-0.011408345378974052,-0.02313884404777694,클수록 실패 쪽
+logistic_regression_l2__tilt_closure,grasp_hand_closure_max_rad,60,0,60,60,-0.040152108248580974,-1.0543112094569373,-0.02752592791755127,-0.04349100121822166,클수록 실패 쪽

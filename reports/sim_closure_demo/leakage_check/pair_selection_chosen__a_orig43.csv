@@ -1,0 +1,12 @@
+﻿,n_outer
+release_object_tilt_deg + grasp_hand_closure_max_rad,32
+release_object_tilt_deg + release_palm_speed_mean_m_s,11
+release_object_tilt_deg + release_thumb_speed_max_rad_s,6
+release_object_tilt_deg + release_impact_speed_m_s,2
+grasp_hand_closure_max_rad + release_thumb_speed_max_rad_s,2
+release_palm_omegaxy_mean_rad_s + release_thumb_speed_max_rad_s,2
+release_object_tilt_deg + release_palm_omegaxy_mean_rad_s,1
+grasp_hand_closure_max_rad + release_palm_speed_mean_m_s,1
+grasp_hand_closure_max_rad + release_finger_async_s,1
+release_impact_speed_m_s + release_thumb_speed_max_rad_s,1
+release_object_tilt_deg + release_finger_async_s,1
