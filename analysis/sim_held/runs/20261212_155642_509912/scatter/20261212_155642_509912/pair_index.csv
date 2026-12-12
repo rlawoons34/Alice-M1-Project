@@ -1,0 +1,9 @@
+﻿pdf,page,model,x,y,n,errors
+pairwise_labels.pdf,1,L2,release_object_tilt_deg,late_second_close_rad,33,86
+pairwise_labels.pdf,1,L7,release_object_tilt_deg,grasp_hand_closure_max_rad,34,81
+pairwise_labels.pdf,1,L7,release_object_tilt_deg,late_second_close_rad,33,81
+pairwise_labels.pdf,1,L7,grasp_hand_closure_max_rad,late_second_close_rad,33,81
+pairwise_oof_errors.pdf,1,L2,release_object_tilt_deg,late_second_close_rad,33,86
+pairwise_oof_errors.pdf,1,L7,release_object_tilt_deg,grasp_hand_closure_max_rad,34,81
+pairwise_oof_errors.pdf,1,L7,release_object_tilt_deg,late_second_close_rad,33,81
+pairwise_oof_errors.pdf,1,L7,grasp_hand_closure_max_rad,late_second_close_rad,33,81

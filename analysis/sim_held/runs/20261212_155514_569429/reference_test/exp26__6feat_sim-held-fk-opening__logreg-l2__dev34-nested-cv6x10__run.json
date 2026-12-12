@@ -1,0 +1,168 @@
+{
+  "experiment": {
+    "name": "exp26__6feat_sim-held-fk-opening__logreg-l2__dev34-nested-cv6x10",
+    "question": "기울기에 명령 유지 중 동시 추가 닫힘, 손끝 가상 좌표계 변화 또는 개방 비대칭과 회전의 동시 발생을 더하면 원본 Sim 판별이 개선되는가?",
+    "task": "완료된 에피소드 단위 이진 분류. 교수 원본 v1 성공=1, 실패=0. 43개 중 개발 34개(13/21)만 비교. 과거 노출된 고정 시험 9개(4/5)는 개발 종료 후 고정 모델 하나만 참고용 평가.",
+    "manifest": "shared/splits/mixed91_v1/episodes.csv",
+    "manifest_sha256": "c3db80fe612b92cf9ceb9fab75559a546bad3ec1d62e8bb84bb5306f59cb7f14",
+    "raw_root": "dataset/26_2_machinelearning_2nd_data_sim",
+    "partitions": "inputs/outer_splits.csv",
+    "partitions_sha256": "21f1052ae6f1cd9aeb272265303a38068b1c56abfe5fdc8a8cb5be24d469f372",
+    "inputs": "timestamp, 작업 손 observation.state 팔 7축과 손 6축, action 검지·중지·약지·소지. 작업 손은 4개 손가락 실측 표준편차 평균이 큰 쪽. 번호·장면·파일명·영상은 입력 금지. A(번호≤24), B(나머지)는 진단용.",
+    "events": "Claude 공통 전처리. 왼팔 표준화, 실측 3Hz 2차 양방향 Butterworth, 10Hz 선형 보간. 손 6축 절대각 평균 c가 전체 범위 55% 도달 g부터 25% 이하 r까지 손바닥 경로 최장 주기. g:r 최대와 r 이후 1.5초 최소 사이의 90% 이상인 마지막 격자 o. 접촉 시각 추정 아님.",
+    "held_window": {
+      "settle_s": 0.5,
+      "steps": 4,
+      "guard_steps": 2,
+      "min_cmd_rad": 1.0,
+      "max_range_rad": 0.05,
+      "max_gap_ratio": 1.5
+    },
+    "window_rule": "g+0.5초 이후부터 o까지 원시 4간격(약 0.43초). 직전 2간격 포함 7점에서 각 손가락별 명령 최솟값≥1.0 rad, 범위≤0.05 rad인 손가락 둘 이상. 누락 간격>1.5×중앙값 배제. FK는 나머지 손가락도 명령 범위≤0.05. 창 없으면 결측. 무변화는 0.",
+    "fk": "좌우 모두 왼손 기준 URDF base_link→tip_link, 비엄지 실측 proximal 및 distal mimic. 원점은 네 끝점 평균, x는 소지에서 검지, z는 x와 손바닥 원점→끝점 평균 벡터의 외적을 정규화, y=z×x. 엄지 매핑 추정 회피. 손 자체의 형상 지표.",
+    "features": {
+      "release_object_tilt_deg": [
+        "개방 직전 손바닥 기울기",
+        "도",
+        "실측 팔 FK acos((R(o)R(g)^T)zz). 수직축 회전 제외"
+      ],
+      "grasp_hand_closure_max_rad": [
+        "손 닫힘 최대",
+        "rad",
+        "max c[g:r] 양끝 포함"
+      ],
+      "held_second_close_rad": [
+        "동시 추가 닫힘",
+        "rad",
+        "적격 손가락에서 max(0,q(t+4)−q(t)) 중 두 번째 큰 값의 창별 최댓값"
+      ],
+      "held_tip_shift_mm": [
+        "가상 원점 이동",
+        "mm",
+        "FK 적격 창에서 손바닥 기준 손끝 중심의 양 끝점 변위 크기 최대"
+      ],
+      "held_frame_rotation_deg": [
+        "가상 축 회전",
+        "도",
+        "FK 적격 창에서 가상 좌표계 양 끝 자세차 SO(3) 회전각 최대"
+      ],
+      "opening_asym_rotation_deg": [
+        "개방 비대칭 가중 회전",
+        "도",
+        "o:r 격자마다 네 실측각의 개방 진행률 표준편차(모집단)를 구해 이웃 두 값 평균 × 손바닥 상대회전각을 합산. 진행률=(q(o)−q(t))/(q(o)−min q[r:r+1.5초]), 0~1 제한. 범위 0.2 rad 미만 제외, 2개 미만 결측."
+      ]
+    },
+    "models": {
+      "M0": [
+        "release_object_tilt_deg"
+      ],
+      "M1": [
+        "release_object_tilt_deg",
+        "grasp_hand_closure_max_rad"
+      ],
+      "M2": [
+        "release_object_tilt_deg",
+        "held_second_close_rad"
+      ],
+      "M3": [
+        "release_object_tilt_deg",
+        "held_second_close_rad",
+        "opening_asym_rotation_deg"
+      ],
+      "M4": [
+        "release_object_tilt_deg",
+        "held_tip_shift_mm"
+      ],
+      "M5": [
+        "release_object_tilt_deg",
+        "held_frame_rotation_deg"
+      ],
+      "M6": [
+        "release_object_tilt_deg",
+        "opening_asym_rotation_deg"
+      ],
+      "M7": [
+        "release_object_tilt_deg",
+        "grasp_hand_closure_max_rad",
+        "held_second_close_rad"
+      ]
+    },
+    "logistic": {
+      "C": 0.01,
+      "class_weight": "balanced",
+      "solver": "lbfgs",
+      "max_iter": 1000,
+      "penalty": "l2"
+    },
+    "training": "각 훈련 분할 내 열별 중앙값 대치, 평균과 모집단 표준편차로 표준화, L2 로지스틱. 증강 없음. 로그오즈>0 성공. 100점 상대점수는 학습 로그오즈의 음수·양수 구간별 선형 보간 순위, 경계 50. 확률 보정 없음.",
+    "validation": {
+      "folds": 6,
+      "repeats": 10,
+      "seed": 42,
+      "simplicity_margin": 0.02,
+      "secondary_C": 1.0
+    },
+    "selection": "개발 34개에서 exp22와 같은 6×10 층화 OOF 평균 균형정확도 최고와 0.02 이내 중 특징 수 최소, 이후 균형정확도 최대, 동률 시 모델 번호순. 이 선택 규칙도 바깥 훈련 안에서 같은 6×10으로 반복해 NESTED로 평가. 주 분석은 전부 데모 C=0.01 고정. 별도 C=1, 49·51 제외 재학습, 장면 간 전이, 번호 상관은 선택에 사용하지 않음.",
+    "aggregation": "반복마다 검증 6개 fold를 합쳐 성공 방향 연속 로그오즈 ROC AUC, 성공·실패별 재현율과 그 산술평균 BA. 반복 10회의 평균과 범위. 독립 표본 수는 34. 재학습 없는 시험 9개는 1회만 별도 집계.",
+    "limitations": "49·51 등 개발 영상과 과거 43개 분석을 보고 가설을 세움. 내부 선택 검증도 가설 발굴 단계까지 제거하지 못함. 시험은 이미 여러 분석에서 열람함.",
+    "command_from_repo": "python -I -B -X utf8 analysis/sim_held/src/comparison/sim_held_fk.py dev 이후 같은 명령의 dev를 test <실행ID>로 교체"
+  },
+  "status": "complete",
+  "run_id": "20261212_155651_933079",
+  "mode": "test",
+  "parent_id": "20261212_155514_569429",
+  "source_sha256": {
+    "analysis/sim/assets/alice_m1.urdf": "b8be8a2d6a554ad5545b483d71a21338c74c7ffbd844aa8d7aaa8d17eaeb7837",
+    "analysis/sim_held/experiments/exp26__6feat_sim-held-fk-opening__logreg-l2__dev34-nested-cv6x10.json": "f8e662ef65525a63efa9d6252cb86918ed629e287ec58fbb1c80d355b9195e49",
+    "analysis/sim_held/src/comparison/sim_held_fk.py": "ce8812e87c14e6ae4acb6fc6bfad73c45d50519989760d30814bce92ae866e03",
+    "analysis/sim_held/src/features/sim_held_fk.py": "f805d6d2a6bfb197460bda818f3d822955c6fae29cd802fae4f53127777bbbb4",
+    "analysis/sim_held/src/training/held_logreg.py": "e5744c1339f548b30139dd153784f6a82b65b18f03c558bf808417fefea4d675",
+    "analysis/sim_held/src/visualization/held_plots.py": "619e7d62cbe2b8cc8821fae54f9af4e5a49ced4b6a00745c0ea53381e35e4bef",
+    "src/features/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/features/episode.py": "8817a4c0e5e8a6cddb6b870e4367a46c7497de6fdfd897015054281ceacc21ac",
+    "src/features/physics.py": "faf3cdcf43a895568b3a12487c58b0c14dd693ceb5de480d88b8ea8dfac9e4c9",
+    "src/features/preprocess.py": "2bcbb046765fcc0c691559d112f9741610f325508d13c7e873fba844ae725b48",
+    "src/features/release.py": "e2ff9bab7389f7b8471534643f7d9aa747e6529c5723d4c0f0f695a5d9da5838",
+    "src/features/strict5.py": "3d16e6bc08ce638ebb9938822158d6b7b54d1abbb3d78cb05e002e54a7e43412",
+    "src/pipeline/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/pipeline/routing.py": "524038cb362643b885988f3d35c474807ba78615496ca409fe6ba6b7444e1c58",
+    "src/robot/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/robot/kinematics.py": "3ec0df519c67a11cc99258c98b4544be98e2ab9c88b404d24986e70a420af2c7",
+    "src/robot/left_arm_chain.json": "ae44eca33fc5f4375d182ff96057a504aca81ab9f4b81e967b3e9dfa8b5cc94c",
+    "src/robot/mirror.py": "e137d6d9631d31a70df082b67308bba61fad7c23439bb68b2237efff1f051603",
+    "src/robot/right_arm_chain.json": "58c6890777916baf8d3fd54899ecaf865199b75283cf559eac469935968db1d7"
+  },
+  "command": "python -I -B -X utf8 analysis/sim_held/src/comparison/sim_held_fk.py test 20261212_155514_569429",
+  "python": "3.10.11",
+  "packages": {
+    "scikit-learn": "1.7.2",
+    "scipy": "1.15.3",
+    "numpy": "2.2.6",
+    "pandas": "2.3.3",
+    "matplotlib": "3.10.8",
+    "threadpoolctl": "3.8.0"
+  },
+  "model": "M1",
+  "metrics": {
+    "n": 9,
+    "success": 4,
+    "fail": 5,
+    "correct_success": 2,
+    "correct_fail": 4,
+    "accuracy": 0.6666666666666666,
+    "auc": 0.75,
+    "success_recall": 0.5,
+    "fail_recall": 0.8,
+    "ba": 0.65
+  },
+  "n_test": 9,
+  "n_train": 34,
+  "refit": false,
+  "note": "이미 열람한 9개로 고정 모델만 확인. 모델 선택과 독립 일반화 주장에 사용 금지.",
+  "files": {
+    "episode_features.csv": "12d10b5fc02f492f4af23e9936501f6528175e5f61c0ebd86c25172981996d6c",
+    "held_windows.csv": "aacb99e70c1e808b6e78d156f785c265c251218159e3e4ed3e57f78b8253a476",
+    "test_metrics.json": "dc00fd9bc33f1d78e03461b18ea4d235f637dd21f9ec29f274066977c2b36cb8",
+    "test_predictions.csv": "c4bce469c1f3398ac5f6c564187cdc15df653c32636251e10d50238fdddee787"
+  }
+}

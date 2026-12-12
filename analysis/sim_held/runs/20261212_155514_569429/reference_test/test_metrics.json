@@ -1,0 +1,12 @@
+{
+  "n": 9,
+  "success": 4,
+  "fail": 5,
+  "correct_success": 2,
+  "correct_fail": 4,
+  "accuracy": 0.6666666666666666,
+  "auc": 0.75,
+  "success_recall": 0.5,
+  "fail_recall": 0.8,
+  "ba": 0.65
+}

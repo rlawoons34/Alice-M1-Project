@@ -1,0 +1,7 @@
+experiments/*.json text eol=lf
+*.py text eol=lf
+*.html text eol=lf
+*.md text eol=lf
+# Run manifests and fit records are byte-checked. Keep their original line endings.
+inputs/** -text whitespace=trailing-space,space-before-tab,cr-at-eol
+runs/** -text !eol whitespace=trailing-space,space-before-tab,cr-at-eol linguist-generated=true

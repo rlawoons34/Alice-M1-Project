@@ -1,0 +1,18 @@
+{
+  "predictions": "../../oof_predictions.csv",
+  "data": "../../episode_features.csv",
+  "split": "dev34",
+  "models": {
+    "L2": [
+      "release_object_tilt_deg",
+      "late_second_close_rad"
+    ],
+    "L7": [
+      "release_object_tilt_deg",
+      "grasp_hand_closure_max_rad",
+      "late_second_close_rad"
+    ]
+  },
+  "points": "scatter_points.csv",
+  "catalog": "pair_index.csv"
+}
