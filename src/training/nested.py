@@ -95,6 +95,48 @@ def linear_coefs(model, features):
     return dict(zip(features, np.asarray(coef, float).ravel()))
 
 
+def tree_splits(model, features):
+    """Pipeline(StandardScaler → DecisionTreeClassifier)의 분기 마디 목록(깊이·특징·원래 단위 기준값·왼쪽 = 기준값 이하).
+    트리가 아니면 None. 잎에는 표본 수와 P(성공)을 남긴다(규칙 문장용)."""
+    est = getattr(model, "best_estimator_", model)
+    last = est.named_steps["model"] if hasattr(est, "named_steps") else est
+    if last.__class__.__name__ != "DecisionTreeClassifier":
+        return None
+    sc = est.named_steps.get("scaler") if hasattr(est, "named_steps") else None
+    t = last.tree_
+    rows, stack = [], [(0, 0, "root")]
+    while stack:
+        node, depth, path = stack.pop()
+        if t.children_left[node] == -1:
+            v = t.value[node][0]
+            rows.append(dict(node=node, depth=depth, path=path, is_leaf=True, feature="", threshold=np.nan,
+                             n_samples=int(t.n_node_samples[node]), p_success=float(v[1] / v.sum()) if v.sum() else np.nan))
+            continue
+        j = int(t.feature[node])
+        thr = float(t.threshold[node])
+        if sc is not None:
+            thr = thr * float(sc.scale_[j]) + float(sc.mean_[j])
+        rows.append(dict(node=node, depth=depth, path=path, is_leaf=False, feature=features[j], threshold=thr,
+                         n_samples=int(t.n_node_samples[node]), p_success=np.nan))
+        stack += [(int(t.children_right[node]), depth + 1, f"{path} > {features[j]} > {thr:.4g}"),
+                  (int(t.children_left[node]), depth + 1, f"{path} > {features[j]} <= {thr:.4g}")]
+    return rows
+
+
+def tree_stability(trees):
+    """바깥 평가마다 분기 마디(깊이 0 = 첫 분기, 깊이 1 = 두 번째)의 특징별 횟수와 기준값 중앙값·5%·95%."""
+    sp = trees[~trees.is_leaf.astype(bool)]
+    n_eval = trees[["repeat", "outer_fold"]].drop_duplicates().shape[0]
+    rows = []
+    for (depth, f), g in sp.groupby(["depth", "feature"]):
+        rows.append(dict(depth=int(depth), feature=f, n_outer=n_eval, n_used=int(len(g)),
+                         threshold_median=float(g.threshold.median()), threshold_p05=float(g.threshold.quantile(0.05)),
+                         threshold_p95=float(g.threshold.quantile(0.95))))
+    no_split = n_eval - sp[sp.depth == 0][["repeat", "outer_fold"]].drop_duplicates().shape[0]
+    rows.append(dict(depth=0, feature="(분기 없음: 잎 하나)", n_outer=n_eval, n_used=int(no_split)))
+    return pd.DataFrame(rows)
+
+
 def sign_stability(coefs, final_coefs, key):
     rows = []
     for f, g in coefs.groupby("feature", sort=False):
@@ -142,7 +184,7 @@ def permutation_summary(perm, key):
 
 
 def evaluate_entry(e, alln, splits, n_outer, seed):
-    assign, fold_rows, params, coefs, perm = [], [], [], [], []
+    assign, fold_rows, params, coefs, perm, trees = [], [], [], [], [], []
     do_perm = wants_permutation(e)
     for i, (tr_idx, te_idx) in enumerate(splits):
         rep, fold = i // n_outer + 1, i % n_outer + 1
@@ -151,6 +193,9 @@ def evaluate_entry(e, alln, splits, n_outer, seed):
         cf = linear_coefs(model, e["features"]) if e["spec"] != "majority" else None
         if cf:
             coefs += [dict(repeat=rep, outer_fold=fold, feature=f, coef=v) for f, v in cf.items()]
+        ts = tree_splits(model, e["features"]) if e["spec"] != "majority" else None
+        if ts:
+            trees += [dict(repeat=rep, outer_fold=fold, **r) for r in ts]
         if do_perm:                                      # 난수는 seed와 바깥 평가 번호로 고정
             base, drops = permutation_drop(model, te[e["features"]].to_numpy(float), te.label.to_numpy(int),
                                            np.random.default_rng([seed, i]))
@@ -180,7 +225,7 @@ def evaluate_entry(e, alln, splits, n_outer, seed):
     by_type["order"] = by_type.failure_type.map({t: i for i, t in enumerate(TYPE_ORDER)})
     by_type = by_type.sort_values("order").drop(columns="order")
     return (assign, pd.DataFrame(fold_rows), pd.DataFrame(rep_rows), err.sort_values(["label", "ep_no"]), by_type,
-            pd.DataFrame(params), pd.DataFrame(coefs), pd.DataFrame(perm))
+            pd.DataFrame(params), pd.DataFrame(coefs), pd.DataFrame(trees), pd.DataFrame(perm))
 
 
 def write_comparison(out, cfg, summary, diffs, diag, refs, types_tbl, alln, skipped, run_info, coef_tbl=None, perm_tbl=None,
@@ -311,13 +356,18 @@ def run_nested(cfg, cfg_path, make_figures=True):
     for e in entries:
         d = out / e["key"]
         d.mkdir(exist_ok=True)
-        assign, folds, reps, err, by_type, params, coefs, perm = evaluate_entry(e, alln, splits, n_outer, seed)
+        assign, folds, reps, err, by_type, params, coefs, trees, perm = evaluate_entry(e, alln, splits, n_outer, seed)
+        if len(trees):                                   # 결정 트리: 바깥 평가마다 분기 기준값(원래 단위) + 첫 분기 요약
+            trees.to_csv(d / "outer_tree_splits.csv", index=False, encoding="utf-8-sig")
         if len(perm):                                    # 순열 중요도(models[].permutation_importance: true일 때만)
             perm.to_csv(d / "permutation_importance_by_outer_fold.csv", index=False, encoding="utf-8-sig")
             perm_tables.append(permutation_summary(perm, e["key"]))
             perm_long[e["key"]] = perm
         halves = run_halves(e, alln, seed)
         final, _, _ = fit_predict(e, alln, alln.iloc[:1], seed)
+        if len(trees):
+            pd.DataFrame(tree_splits(final, e["features"])).to_csv(d / "final_tree_rules.csv", index=False, encoding="utf-8-sig")
+            tree_stability(trees).to_csv(d / "tree_split_stability.csv", index=False, encoding="utf-8-sig")
         if len(coefs):                                   # 선형 모델: 바깥 평가마다 표준화 계수 + 부호 안정성
             coefs.to_csv(d / "outer_coefficients.csv", index=False, encoding="utf-8-sig")
             stab = sign_stability(coefs, linear_coefs(final, e["features"]), e["key"])

@@ -29,5 +29,7 @@ outputs/
 output/
 *.joblib
 *.pkl
+# Demo models used by src/predict.py (a few KB each)
+!artifacts/*.joblib
 # Mirrored copies of the raw CSVs (rebuild with src/dataset_split/build_mirrored_data.py)
 data/mirrored/

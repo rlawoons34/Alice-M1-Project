@@ -1,1 +1,3 @@
 dataset/**/*.csv -text
+*.bat text eol=crlf
+*.joblib binary
