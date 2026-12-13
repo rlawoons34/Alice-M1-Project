@@ -1,0 +1,12 @@
+--- a/src/features/extractor.py
++++ b/src/features/extractor.py
+@@ -40,6 +40,9 @@
+         if feature_names is None else tuple(feature_names)
+     )
+     config.validate_feature_selection(names)
++    from .sim71 import GROUPS, extract as extract_sim71
++    if names in GROUPS:
++        return extract_sim71(path, config, names)
+     config = resolve_episode_hand(path, config)
+     if config.source != "both":
+         base_names = single_source_motion_feature_names(names, config.source)

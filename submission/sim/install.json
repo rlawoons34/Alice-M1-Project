@@ -1,0 +1,43 @@
+{
+  "demo": "f0f479ad8624d80fdc8e6a882dd1f20f3dc61005",
+  "sources": {
+    "main.py": "24a9d59bdee4c49b9e79d29ae66b4e56104be8653ca339ca94f900566846c9d4",
+    "src/features/extractor.py": "e57e0605aa601a46fcfe99f03a56c9466098a87df23e54bbaf9a72f4212817ed",
+    "src/features/schema.py": "3dfe0f0401e38641aac1b9b3a91f6e7a027a1fa55ed52cfe66dd6e434580b161",
+    "src/inference/classification.py": "d8f130bfc131a0980423598dbba804d0cb65af2606e02fdd3ab6fbc771e42bae",
+    "src/inference/model_loader.py": "cba17c2d7bdadbfcc72e91c66c804bcdf027e0c89d5a7c41c8589d032ab5da04",
+    "config/demo.json": "bdcc6ebcbb1a3b2700fb701028ff951bb9b34050c1a2e43bff17b4b2c9d40375"
+  },
+  "after": "548f4f8f4342fd97873823b8853a22a7fc2b25633c2a8706277f05dc850988ba",
+  "models": [
+    "Quiet",
+    "EqualSec",
+    "plus_A",
+    "64-knn",
+    "M1",
+    "F_NEAR",
+    "GateCV",
+    "EqualB",
+    "TanhB"
+  ],
+  "files": {
+    "overlay/artifacts/sim/model.joblib": "20a49f453e5a6e498fc134c255cd8970112af6ef835e6e7d8556601472c4dd7a",
+    "overlay/src/features/sim71/kinematics.py": "3ec0df519c67a11cc99258c98b4544be98e2ab9c88b404d24986e70a420af2c7",
+    "overlay/src/features/sim71/left_arm_chain.json": "ae44eca33fc5f4375d182ff96057a504aca81ab9f4b81e967b3e9dfa8b5cc94c",
+    "overlay/src/features/sim71/math71.py": "5b1f2476966e1842993ac45c63a471954dda98587f353c9e020f6b10ebfc289a",
+    "overlay/src/features/sim71/mirror.py": "e137d6d9631d31a70df082b67308bba61fad7c23439bb68b2237efff1f051603",
+    "overlay/src/features/sim71/right_arm_chain.json": "58c6890777916baf8d3fd54899ecaf865199b75283cf559eac469935968db1d7",
+    "overlay/src/features/sim71/__init__.py": "dfcbe1016e6bb26d5e6da898055fd7d2ef6b2a666c2467c03d8a6fdb5b82b064",
+    "overlay/src/models/sim71.py": "106ad91a8f3c84799d9ba451c60049be78949eff7494c3ab343f112598ad9f82",
+    "overlay/tests/test_sim71.py": "cd57c229377cdc97fb629ad16417a9e23290adcd35e426eb076cba06d0d29934",
+    "alternatives/64-knn.joblib": "b017f4c6f84a2a0cf82453a063208f2f2d1f64b1d5485a4686f8025c27075db1",
+    "alternatives/EqualB.joblib": "73aa67416d44441df672a4305193b1de05a4037fcac2ac6af5b6780bef05b21f",
+    "alternatives/EqualSec.joblib": "5308b1c7478cc87255572e19dc94b4f2ae6fae1f8c888185bec995fd0cd52446",
+    "alternatives/F_NEAR.joblib": "c212f47e6f80104015c7c40731bb930ef0572087ba816807b66be5801df6016f",
+    "alternatives/GateCV.joblib": "bfa14ec4fb1ed25e7e7defc8ebdccd27e9465d8339259c3f5686c03a69a992ff",
+    "alternatives/M1.joblib": "b073f064f1512508c228549940294272f577f413e8de4ac087a78aea26718916",
+    "alternatives/plus_A.joblib": "9a181bab55a184b79d06f8dac698267d1ddb3c0de9dd9565716c23b84b94c19a",
+    "alternatives/TanhB.joblib": "9eaaf071d7908729776640d20ffa3f1983f0f79589fa8161bd4dad22d3db2ba3",
+    "sim71.patch": "248fcfdb17e1be8104d47668e47d6df533b0f18fd42304cbf32fe5d4c4d4c13b"
+  }
+}
