@@ -1,0 +1,36 @@
+{
+  "csv": "../../oof_predictions.csv",
+  "features": "../../features.csv",
+  "split": "main OOF repeats 0-9, B",
+  "models": [
+    "anchor_B",
+    "blend_B",
+    "center_B",
+    "cone_B",
+    "cross_B",
+    "equal_B",
+    "kernel_B",
+    "knn_B",
+    "lda_B",
+    "logit1_B",
+    "logit_B",
+    "maximum_B",
+    "oblique1_B",
+    "oblique_B",
+    "rank_B",
+    "rbf_B",
+    "ridge_B",
+    "saturate_B",
+    "select_B",
+    "sign_B",
+    "svm1_B",
+    "svm_B",
+    "tree1_B",
+    "tree_B"
+  ],
+  "axes": [
+    "tilt_change",
+    "lift_turn",
+    "unwind"
+  ]
+}

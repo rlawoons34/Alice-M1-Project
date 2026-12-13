@@ -1,0 +1,67 @@
+{
+  "features": [
+    "tilt_change",
+    "lift_turn",
+    "unwind"
+  ],
+  "source": "../features.csv",
+  "mode": "descriptive training only",
+  "n": 43,
+  "label": "y 1 success 0 failure",
+  "scene": "A circle B diamond",
+  "files": {
+    "distributions": [
+      "distributions.png",
+      "distributions.svg"
+    ],
+    "pairs": [
+      "pairs.png",
+      "pairs.svg"
+    ],
+    "scenes": [
+      "scenes.png",
+      "scenes.svg"
+    ],
+    "three_views": [
+      "three_views.png",
+      "three_views.svg"
+    ],
+    "hulls_3d": [
+      "hulls_3d.png",
+      "hulls_3d.svg"
+    ],
+    "influence": [
+      "influence.png",
+      "influence.svg"
+    ],
+    "dominance": [
+      "dominance.png",
+      "dominance.svg"
+    ]
+  },
+  "sha256": "4196c94944c79cbfd83f3beac2076bd32405d6d0387745040ad2db38bb6a784e",
+  "old_features_abs_max": {
+    "20261213_134951_378792": {
+      "tilt_change": 7.105427357601002e-15,
+      "lift_turn": 8.881784197001252e-16,
+      "unwind": 9.280770596475918e-17
+    },
+    "20261213_135804_346742": {
+      "tilt_change": 7.105427357601002e-15,
+      "lift_turn": 8.881784197001252e-16,
+      "unwind": 9.280770596475918e-17
+    }
+  },
+  "raw_and_z_planes_checked": 165,
+  "scatter_xyz_checked": true,
+  "optimal_errors": [
+    9,
+    8,
+    10,
+    7
+  ],
+  "contradictions": 21,
+  "disjoint_pairs": 4,
+  "mono_certificate": true,
+  "verified": true
+}

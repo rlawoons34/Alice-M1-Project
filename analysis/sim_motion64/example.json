@@ -1,0 +1,24 @@
+{
+  "policy": "saturate_B",
+  "setting": "saturate0",
+  "hand": "right",
+  "grip": 203,
+  "opening": 266,
+  "hz": 9.309999999999999,
+  "features": {
+    "tilt_change": 30.948073763795968,
+    "lift_turn": 6.056305391655821,
+    "unwind": 0.0033873129304640482
+  },
+  "score": 0.6011362888802184,
+  "threshold": 0.6019395787337741,
+  "prediction": 0,
+  "decision": "실패",
+  "note": "Sim 전용. 판정 점수의 확률 보정 및 물체 품질과의 일치 여부는 검증되지 않았습니다.",
+  "intercept": 0.0,
+  "contribution_before_sigmoid": {
+    "tilt_change": 0.5259274669629314,
+    "lift_turn": -0.6427834165140361,
+    "unwind": 0.5270578461626853
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "anonymous": 43,
+  "renamed": 43,
+  "real_right": 43,
+  "synthetic_left": 43,
+  "policies": 168,
+  "max_score_error": 2.4424906541753444e-15,
+  "separate_cli": 2,
+  "features": [
+    "tilt_change",
+    "lift_turn",
+    "unwind"
+  ],
+  "monotone_test": 500,
+  "clf_api_test": 500,
+  "fixture": "timestamp + state/action joints only, reversed column order"
+}

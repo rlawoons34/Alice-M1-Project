@@ -1,0 +1,79 @@
+{
+  "verified": true,
+  "cv": "cv_verification.json",
+  "inference": {
+    "anonymous": 43,
+    "renamed": 43,
+    "real_right": 43,
+    "synthetic_left": 43,
+    "policies": 168,
+    "max_score_error": 2.4424906541753444e-15,
+    "separate_cli": 2,
+    "features": [
+      "tilt_change",
+      "lift_turn",
+      "unwind"
+    ],
+    "monotone_test": 500,
+    "clf_api_test": 500,
+    "fixture": "timestamp + state/action joints only, reversed column order"
+  },
+  "browser": "interactive/browser_qa.json",
+  "browser_choices": 28,
+  "geometry": [
+    9,
+    8,
+    10,
+    7
+  ],
+  "render": {
+    "report": {
+      "pages": 24,
+      "figures": 16,
+      "tables": 15,
+      "external_links": 10
+    },
+    "brief": {
+      "pages": 2,
+      "figures": 2,
+      "tables": 1,
+      "external_links": 0
+    },
+    "pairwise_labels.pdf": 1,
+    "pairwise_oof_errors.pdf": 24
+  },
+  "replay_id": "20261213_162205_413539",
+  "identical_csv": {
+    "boundary_consistency.csv": "3d70586888098758b9a10a319a9fa73dad1f2bf03bc54a97eab33be484f5155c",
+    "choices.csv": "4a9e331c6a38d72a9c9d2f860b7211fe6ac35ca0f658be41ad8d95601f08dffd",
+    "coefficients.csv": "6ef24443a959d54a921bdf11ae46de23de090c5e2f24498a570ce26477ceff17",
+    "coefficient_repeats.csv": "71ee8d9b91b1dd547b65c9d7129e877297cf2ecafed07270e4d12f41008bcdf6",
+    "coefficient_summary.csv": "1ac9f68e0e64fa6047df72648df0858995a161de4f2ec6ea8ca7e658c84bbc97",
+    "cv_metrics.csv": "857c87b0d1c7f37e608012b94eb3247d1095349af5c280c45f39c96c46c7f08e",
+    "distances.csv": "19518f5ec2c25ac6d960bf7bdedb3239c1d9d632191fe66fb1bd1dcb7c2b18d6",
+    "events.csv": "c125f8cfa962b0bf7079619c2d0a3e363b6208b164a20ec256d2aa8ec67656f8",
+    "features.csv": "4196c94944c79cbfd83f3beac2076bd32405d6d0387745040ad2db38bb6a784e",
+    "grid_coefficients.csv": "f8aa4df7b10456391f8fa1b1a19f14db1eda73816083c7896e73065eefa4541a",
+    "grid_oof_B.csv": "53aa7a8fd390465daa507bd941967cfd8119472e01c89d2361513df62adef73d",
+    "influence.csv": "13f5b9aa71916149aa5882a8cd8e7774f56df0c4bac0423b8955803f8fdecdb6",
+    "oof_metrics.csv": "a7141f723857c7b184f27fb624f149ee25b72a769bfaae5242f66338b5b16b9a",
+    "oof_predictions.csv": "f0eec08b776f2832e80c9f0be47b16b304043e9986e7f4f5a43a44809e87daa0",
+    "raw_hash.csv": "edaede3fa5205877387f8eceef0bdeea7bca6e8856b8cf202aae26a644ceb46b",
+    "refit_inner.csv": "58af598bb6c7b8e9e15009614a4139809da92c92cba7c2fcc87e9a4202fee6fb",
+    "search.csv": "e9a0b809bdb48fb668490ff0df42680122a6220b82baf098723d0135c5229ac1",
+    "summary.csv": "39af7b0adb6458de41840153bbf13f016384b49e65e029e3026aa37bfbf28635",
+    "support.csv": "a357e5873837c45412db628586df7600479ae97b2b04fa68b256079f1077349b",
+    "train_metrics.csv": "f2cadd284da344e1bb43dfdf11859b5645b212d58294f297acf87123256004b3",
+    "trees.csv": "64efe9c1c01a4e66b960322897e689913b0b763a4c30a1c982a42b721c5d6e92",
+    "windows.csv": "929cb93dfc4016d170e427a84284507b73641d2b413390235e07f97d5cb0e58b"
+  },
+  "identical_policy_and_split": true,
+  "report_B_rows": 18,
+  "scatter_oof": 10320,
+  "procedures": 168,
+  "outer_predictions": 375648,
+  "original_feature_delta": [
+    7.105427357601002e-15,
+    7.105427357601002e-15
+  ]
+}

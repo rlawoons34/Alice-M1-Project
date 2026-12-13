@@ -1,0 +1,109 @@
+{
+  "n": 43,
+  "success": 17,
+  "failure": 26,
+  "folds": 6,
+  "repeats": 10,
+  "split": "main",
+  "seed": 0,
+  "features": [
+    "tilt_change",
+    "lift_turn",
+    "unwind"
+  ],
+  "legacy": "M1, F_NEAR in selected panels use other features",
+  "verified": {
+    "vote_cells": 7482,
+    "oof_rows": 74820,
+    "means": 174
+  },
+  "figures": {
+    "bars": {
+      "inputs": [
+        "../paired_metrics.csv"
+      ],
+      "tables": [
+        "bars.csv"
+      ],
+      "png": "bars.png",
+      "svg": "bars.svg"
+    },
+    "scenes": {
+      "inputs": [
+        "../summary.csv"
+      ],
+      "tables": [
+        "scenes.csv"
+      ],
+      "png": "scenes.png",
+      "svg": "scenes.svg"
+    },
+    "success": {
+      "inputs": [
+        "../episode_votes.csv",
+        "../oof_predictions.csv",
+        "../legacy_oof.csv"
+      ],
+      "tables": [
+        "success.csv"
+      ],
+      "png": "success.png",
+      "svg": "success.svg"
+    },
+    "failure": {
+      "inputs": [
+        "../episode_votes.csv",
+        "../oof_predictions.csv",
+        "../legacy_oof.csv"
+      ],
+      "tables": [
+        "failure.csv"
+      ],
+      "png": "failure.png",
+      "svg": "failure.svg"
+    },
+    "confusion": {
+      "inputs": [
+        "../paired_metrics.csv"
+      ],
+      "tables": [
+        "confusion.csv"
+      ],
+      "png": "confusion.png",
+      "svg": "confusion.svg"
+    },
+    "frontier": {
+      "inputs": [
+        "../comparison.csv"
+      ],
+      "tables": [
+        "frontier.csv"
+      ],
+      "png": "frontier.png",
+      "svg": "frontier.svg"
+    },
+    "complexity": {
+      "inputs": [
+        "../train_metrics.csv",
+        "../cv_metrics.csv"
+      ],
+      "tables": [
+        "complexity.csv"
+      ],
+      "png": "complexity.png",
+      "svg": "complexity.svg"
+    },
+    "curves": {
+      "inputs": [
+        "../oof_predictions.csv",
+        "../legacy_oof.csv",
+        "../paired_metrics.csv"
+      ],
+      "tables": [
+        "curves.csv"
+      ],
+      "png": "curves.png",
+      "svg": "curves.svg"
+    }
+  }
+}

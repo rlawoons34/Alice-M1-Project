@@ -1,0 +1,564 @@
+{
+  "axes": [
+    "tilt_change",
+    "lift_turn",
+    "unwind"
+  ],
+  "units": [
+    "deg",
+    "deg",
+    "rad"
+  ],
+  "scaler": "all 43 for display only, ddof=0",
+  "points": "../features.csv",
+  "geometry": "../geometry/optimal_planes.json",
+  "validation": "../oof_predictions.csv",
+  "split": "main, 10 repetitions",
+  "symbols": {
+    "A": "circle",
+    "B": "diamond",
+    "0": "#C4542A",
+    "1": "#007C81"
+  },
+  "count": 43,
+  "min": [
+    28.0,
+    1.0,
+    0.0
+  ],
+  "max": [
+    42.0,
+    8.0,
+    0.12
+  ],
+  "mu": [
+    33.85424329585483,
+    3.6389459915586047,
+    0.03102410830174031
+  ],
+  "sd": [
+    2.719887653129462,
+    1.2074163919224767,
+    0.025756696050161138
+  ],
+  "tests": [
+    {
+      "key": "optimal",
+      "mesh_faces": 3162,
+      "max_unit_bracket": 6.781684027790114e-06,
+      "threshold": 0.0,
+      "refit_errors": [
+        16,
+        17,
+        21,
+        26,
+        27,
+        38,
+        52
+      ],
+      "oof_rows": 0,
+      "max_abs_plane_score_at_vertex": 2.821903335803455e-05
+    },
+    {
+      "key": "soft_svm",
+      "mesh_faces": 4074,
+      "max_unit_bracket": 6.781684027790114e-06,
+      "threshold": 0.0,
+      "refit_errors": [
+        13,
+        16,
+        21,
+        26,
+        27,
+        29,
+        35,
+        37,
+        38,
+        40,
+        45,
+        48,
+        52
+      ],
+      "oof_rows": 0,
+      "max_abs_plane_score_at_vertex": 2.8867752089212217e-05
+    },
+    {
+      "key": "equal_B",
+      "mesh_faces": 3280,
+      "max_unit_bracket": 6.781684027790114e-06,
+      "threshold": 0.6283394490369567,
+      "refit_errors": [
+        3,
+        12,
+        21,
+        26,
+        27,
+        38,
+        48,
+        52
+      ],
+      "oof_rows": 430
+    },
+    {
+      "key": "logit_B",
+      "mesh_faces": 3626,
+      "max_unit_bracket": 6.781684027790114e-06,
+      "threshold": 0.572214075210494,
+      "refit_errors": [
+        3,
+        12,
+        21,
+        26,
+        27,
+        30,
+        37,
+        38,
+        48,
+        52
+      ],
+      "oof_rows": 430
+    },
+    {
+      "key": "svm_B",
+      "mesh_faces": 3394,
+      "max_unit_bracket": 6.781684027790114e-06,
+      "threshold": 0.5688410785591913,
+      "refit_errors": [
+        12,
+        21,
+        26,
+        27,
+        30,
+        38,
+        48,
+        52
+      ],
+      "oof_rows": 430
+    },
+    {
+      "key": "rbf_B",
+      "mesh_faces": 4262,
+      "max_unit_bracket": 5.086263020870341e-06,
+      "threshold": 0.5338346237711233,
+      "refit_errors": [
+        3,
+        12,
+        21,
+        26,
+        27,
+        30,
+        38,
+        48,
+        52
+      ],
+      "oof_rows": 430
+    },
+    {
+      "key": "tree_B",
+      "mesh_faces": 4608,
+      "max_unit_bracket": 5.086263020870341e-06,
+      "threshold": 0.5995670995670995,
+      "refit_errors": [
+        12,
+        13,
+        15,
+        21,
+        27,
+        30,
+        33,
+        45,
+        48,
+        52
+      ],
+      "oof_rows": 430
+    },
+    {
+      "key": "oblique_B",
+      "mesh_faces": 3558,
+      "max_unit_bracket": 6.781684027790114e-06,
+      "threshold": 0.7894736842105263,
+      "refit_errors": [
+        3,
+        4,
+        12,
+        21,
+        24,
+        27,
+        31,
+        48,
+        52
+      ],
+      "oof_rows": 430
+    },
+    {
+      "key": "anchor_B",
+      "mesh_faces": 3392,
+      "max_unit_bracket": 6.781684027790114e-06,
+      "threshold": 0.5823831610726398,
+      "refit_errors": [
+        3,
+        12,
+        21,
+        26,
+        27,
+        38,
+        48,
+        52
+      ],
+      "oof_rows": 430
+    },
+    {
+      "key": "rank_B",
+      "mesh_faces": 3604,
+      "max_unit_bracket": 6.781684027790114e-06,
+      "threshold": 0.611142349621357,
+      "refit_errors": [
+        6,
+        12,
+        17,
+        21,
+        26,
+        27,
+        38,
+        48,
+        52
+      ],
+      "oof_rows": 430
+    },
+    {
+      "key": "maximum_B",
+      "mesh_faces": 1110,
+      "max_unit_bracket": 6.781684027790114e-06,
+      "threshold": 0.45149587455679785,
+      "refit_errors": [
+        3,
+        6,
+        7,
+        12,
+        16,
+        18,
+        21,
+        27,
+        29,
+        30,
+        38,
+        48,
+        52
+      ],
+      "oof_rows": 430
+    },
+    {
+      "key": "blend_B",
+      "mesh_faces": 2334,
+      "max_unit_bracket": 6.781684027790114e-06,
+      "threshold": 0.5478135115270639,
+      "refit_errors": [
+        3,
+        12,
+        16,
+        21,
+        26,
+        27,
+        38,
+        40,
+        48,
+        52
+      ],
+      "oof_rows": 430
+    },
+    {
+      "key": "cone_B",
+      "mesh_faces": 3624,
+      "max_unit_bracket": 6.781684027790114e-06,
+      "threshold": 0.5328617334239218,
+      "refit_errors": [
+        3,
+        21,
+        25,
+        26,
+        27,
+        38,
+        48,
+        52
+      ],
+      "oof_rows": 430
+    },
+    {
+      "key": "saturate_B",
+      "mesh_faces": 3124,
+      "max_unit_bracket": 6.781684027790114e-06,
+      "threshold": 0.6019395787337741,
+      "refit_errors": [
+        3,
+        12,
+        21,
+        26,
+        27,
+        38,
+        48,
+        52
+      ],
+      "oof_rows": 430
+    },
+    {
+      "key": "sign_B",
+      "mesh_faces": 3626,
+      "max_unit_bracket": 6.781684027790114e-06,
+      "threshold": 0.5722148104123328,
+      "refit_errors": [
+        3,
+        12,
+        21,
+        26,
+        27,
+        30,
+        37,
+        38,
+        48,
+        52
+      ],
+      "oof_rows": 430
+    },
+    {
+      "key": "kernel_B",
+      "mesh_faces": 1594,
+      "max_unit_bracket": 6.781684027790114e-06,
+      "threshold": 0.7004867484523047,
+      "refit_errors": [
+        3,
+        6,
+        12,
+        21,
+        27,
+        30,
+        33,
+        48,
+        49,
+        52
+      ],
+      "oof_rows": 430
+    },
+    {
+      "key": "ridge_B",
+      "mesh_faces": 3378,
+      "max_unit_bracket": 6.781684027790114e-06,
+      "threshold": 0.5825152502967463,
+      "refit_errors": [
+        3,
+        12,
+        21,
+        26,
+        27,
+        30,
+        38,
+        48,
+        52
+      ],
+      "oof_rows": 430
+    },
+    {
+      "key": "cross_B",
+      "mesh_faces": 3436,
+      "max_unit_bracket": 6.781684027790114e-06,
+      "threshold": 0.5208473215784977,
+      "refit_errors": [
+        12,
+        21,
+        26,
+        27,
+        30,
+        38,
+        48,
+        52,
+        53
+      ],
+      "oof_rows": 430
+    },
+    {
+      "key": "center_B",
+      "mesh_faces": 1750,
+      "max_unit_bracket": 6.781684027790114e-06,
+      "threshold": 0.6325821866505417,
+      "refit_errors": [
+        3,
+        12,
+        21,
+        27,
+        30,
+        38,
+        48,
+        52
+      ],
+      "oof_rows": 430
+    },
+    {
+      "key": "knn_B",
+      "mesh_faces": 2686,
+      "max_unit_bracket": 6.781684027790114e-06,
+      "threshold": 0.5,
+      "refit_errors": [
+        3,
+        6,
+        12,
+        21,
+        26,
+        27,
+        30,
+        33,
+        38,
+        48,
+        49,
+        52
+      ],
+      "oof_rows": 430
+    },
+    {
+      "key": "lda_B",
+      "mesh_faces": 3218,
+      "max_unit_bracket": 6.781684027790114e-06,
+      "threshold": 0.6490633608795007,
+      "refit_errors": [
+        3,
+        12,
+        21,
+        27,
+        30,
+        38,
+        48,
+        52
+      ],
+      "oof_rows": 430
+    },
+    {
+      "key": "rank_A",
+      "mesh_faces": 4148,
+      "max_unit_bracket": 6.781684027790114e-06,
+      "threshold": 0.5084871823401387,
+      "refit_errors": [
+        16,
+        17,
+        19,
+        21,
+        25,
+        26,
+        27,
+        37,
+        38,
+        40,
+        52
+      ],
+      "oof_rows": 430
+    },
+    {
+      "key": "blend_C",
+      "mesh_faces": 2078,
+      "max_unit_bracket": 6.781684027790114e-06,
+      "threshold": 0.5984890451319974,
+      "refit_errors": [
+        3,
+        6,
+        12,
+        21,
+        26,
+        27,
+        30,
+        38,
+        48,
+        52
+      ],
+      "oof_rows": 430
+    },
+    {
+      "key": "lda_C",
+      "mesh_faces": 3218,
+      "max_unit_bracket": 6.781684027790114e-06,
+      "threshold": 0.6490633608795007,
+      "refit_errors": [
+        3,
+        12,
+        21,
+        27,
+        30,
+        38,
+        48,
+        52
+      ],
+      "oof_rows": 430
+    },
+    {
+      "key": "rank_E",
+      "mesh_faces": 4148,
+      "max_unit_bracket": 6.781684027790114e-06,
+      "threshold": 0.5084871823401387,
+      "refit_errors": [
+        16,
+        17,
+        19,
+        21,
+        25,
+        26,
+        27,
+        37,
+        38,
+        40,
+        52
+      ],
+      "oof_rows": 430
+    },
+    {
+      "key": "rank_F",
+      "mesh_faces": 4196,
+      "max_unit_bracket": 6.781684027790114e-06,
+      "threshold": 0.5,
+      "refit_errors": [
+        16,
+        17,
+        19,
+        21,
+        25,
+        26,
+        27,
+        37,
+        38,
+        40,
+        52
+      ],
+      "oof_rows": 430
+    },
+    {
+      "key": "saturate_G",
+      "mesh_faces": 3124,
+      "max_unit_bracket": 6.781684027790114e-06,
+      "threshold": 0.6019395787337741,
+      "refit_errors": [
+        3,
+        12,
+        21,
+        26,
+        27,
+        38,
+        48,
+        52
+      ],
+      "oof_rows": 430
+    },
+    {
+      "key": "equal_G",
+      "mesh_faces": 3280,
+      "max_unit_bracket": 6.781684027790114e-06,
+      "threshold": 0.6283394490369567,
+      "refit_errors": [
+        3,
+        12,
+        21,
+        26,
+        27,
+        38,
+        48,
+        52
+      ],
+      "oof_rows": 430
+    }
+  ],
+  "html_sha256": "b500997393a03bfb3642cac28b687267843d8ca07a32e4588d913aec7849f93d"
+}
