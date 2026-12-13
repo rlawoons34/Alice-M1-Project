@@ -1,94 +1,279 @@
-# Alice-M1-Project
+# Alice M1 | 로봇 물체 놓기 성공·실패 예측과 수행 품질 평가
 
-한양대학교 ERICA 기계학습 팀프로젝트. Alice M1 로봇이 물체를 집어 상자에 놓을 때 기록한 관절 로그로 동작의 성공·실패를 예측하고, 수행 품질을 0~100점으로 설명하는 방법을 연구한다.
+한양대학교 ERICA · 2026년 2학기 기계학습 팀프로젝트
 
-이 저장소에는 원본 CSV와 실험 개요, [Real exp03 실행 방법](#real-exp03-실행), [Sim exp04~07 코드·고정 분할·산점도·보고서와 재실행 방법](analysis/sim/README.md)이 있다. [CLAUDE Sim 전용 모델 exp07(놓기 직전 손 기울기)의 결과·코드 안내](reports/sim_tilt_exp07/README.md)도 있다.
+Alice M1이 물체를 집어 상자에 놓는 동안 기록한 **관절 로그로 성공·실패를 예측하고 0–100점의 수행 점수와 판정 근거를 제시합니다.** 프로그램이 파일마다 실물 로봇(Real)과 시뮬레이션(Sim), 왼손과 오른손을 구분합니다. 저장소에 학습된 모델이 포함돼 있어 CSV만 준비하면 됩니다.
 
-**데모 실행 파일(`run_demo.bat`, `src/predict.py`)과 현재 Sim 모델(기울기 + 잡기 닫힘 최대)은 [여기](reports/sim_closure_demo/README.md)에서 설명한다.** CSV 파일이나 폴더를 넣으면 환경·작업 손을 판별해 성공/실패, 0~100점, 이유를 출력한다.
+[데모 실행](#데모-실행) · [실행 결과](#실행-결과) · [파이프라인](#파이프라인) · [최종 모델](#최종-모델) · [점수 해석](#점수-해석) · [검증](#검증) · [실험 재현](#실험-재현)
 
-## 데이터
+## 데모 실행
 
-CSV 한 개가 한 번의 동작에 해당한다. 라벨은 `success=1`, `fail=0`이다.
+**Windows에서 저장소 전체를 내려받은 뒤** `run_demo.bat`과 `requirements.txt`가 있는 폴더에서 PowerShell을 엽니다. Python 3.13.14와 [requirements.txt](requirements.txt)의 패키지 버전으로 검증했습니다.
 
-| 구분 | 1차 Real | 2차 Sim |
-|---|---|---|
-| 원본 위치 | `dataset/26_2_machinelearning_1st_data_real/` | `dataset/26_2_machinelearning_2nd_data_sim/` |
-| 에피소드 | 48개 · 성공 27, 실패 21 | 43개 · 성공 17, 실패 26 |
-| 관찰된 주 작업 팔 | 왼팔 | 오른팔 |
-| 대표 기록률 | 약 30 Hz | 약 9.3 Hz |
-| 측정 상태 / 명령 | `state.*` / `action.*` | `observation.state.*` / `action.*` |
-
-1차 Real은 실패가 앞쪽 에피소드에 몰려 있어(1~21번 중 16개가 실패) 에피소드 번호만으로도 성공·실패가 어느 정도 맞는다. 그래서 식별자 열, 에피소드 번호, 절대 시간, 에피소드 전체 길이는 모델 입력에서 제외하고, 성능은 다수 클래스·에피소드 번호 기준선과 함께 보고한다.
-
-두 데이터셋 모두 관절 상태 26열, 관절 명령 26열, 시간·식별자 5열로 구성된다. 열 순서와 손가락 이름이 달라 헤더 이름으로 대응한다. 도메인 간 파일명이 겹치므로 데이터셋과 파일명을 함께 사용해 에피소드를 식별한다.
-
-Real과 Sim은 수집 환경과 물체 형상이 다르다. Sim에서는 물체가 낙하 중이거나 상자에 놓인 뒤 크게 회전하거나 기울어지면 실패로 판정한다. 데모 입력은 2차 Sim CSV의 열 구조를 따른다.
-
-## 특징을 계산하는 방법
-
-손가락 굽힘과 손바닥 궤적으로 동작 구간을 추정한 뒤 에피소드당 특징 벡터 한 행을 만든다. 손바닥 위치와 방향은 관절각과 URDF 기반 순기구학으로 계산하며, 기준 좌표계는 로봇 몸통인 `torso_link`다.
-
-| 관찰량 | Real Strict5 특징 ID | GPT Sim 시간 기준 특징 ID | 의미 |
-|---|---|---|---|
-| 접근 중 추종 오차 | `approach_track_err_std` | `approach_right_arm_tracking_norm_std_rad` | 팔 7관절의 명령−측정 오차 크기가 시간에 따라 얼마나 변하는지 나타낸다(rad). |
-| 잡기·들기 중 손가락 차이 | `novel_finger_sync_at_grasplift_mean` | `grasplift_right_four_finger_spread_mean_rad` | 네 손가락 굽힘각 절댓값의 손가락 간 표준편차를 시간 평균한다(rad). |
-| 들기 중 손 닫힘 기울기 | `novel_lift_closure_slope` | `lift_right_hand_closure_slope_rad_s` | 손 6관절의 평균 닫힘이 증가하거나 감소하는 속도다. Real은 rad/frame, GPT Sim은 실제 시간 기준 rad/s다. |
-| 운반 중 손바닥 Y속도 | `carry_right_vy_mean` | `carry_right_palm_signed_vy_mean_m_s` | 운반 구간에서 손바닥의 부호 있는 좌우 평균속도를 구한다(m/s). |
-| 놓은 직후 최대 회전속도 | `novel_post_release_omega_max` | `postrelease_right_palm_omega_max_040s_rad_s` | 열림 직후 손바닥 회전속도 크기의 최댓값이다(rad/s). Real은 최대 12프레임, GPT Sim은 0.40초를 관찰한다. |
-
-Sim exp05~07에서는 오른팔·오른손의 동작을 에피소드당 185개 특징으로 요약했다. [7개 종류별 개수와 측정 방법, 43개 에피소드의 특징값](analysis/sim/README.md#sim-185개-특징의-구성)
-
-처음 네 특징은 놓기 전(원인), 다섯 번째는 놓은 뒤(결과) 값이다. `strict4_pre`는 놓기 전 네 특징만 쓰며, 품질 점수에는 놓기 전 특징만 사용한다. CLAUDE의 Sim 이식은 오른팔 Y축을 좌우 대칭으로 바꾸고 들기 기울기를 30 Hz 환산 프레임당 변화량으로 계산한다. GPT Sim 구현은 몸통 Y축의 원래 부호와 실제 시간을 사용한다.
-
-초기 실험에서는 잡기 완료 대비 손 열림 시작의 손바닥 상대 높이(m)와, 잡기 완료부터 손 열림 직전까지의 손바닥 평균 Y속도(m/s)도 평가했다.
-
-## 군집과 수행 품질
-
-기존 연구 코드에는 K-means 군집과 잠정 품질 점수 `Q_motion`의 초기 구현이 있다. `Q_motion`은 학습 데이터의 기준 분포에서 구한 움직임 매끄러움(SPARC) 백분위와 중단 비율의 역백분위를 같은 가중치로 합쳐 0~100점으로 표시한다. 성공 확률은 별도로 출력한다. 독립적인 사람 품질 평가와 통합 데모 검증은 남아 있다.
-
-## Real exp03 실행
-
-Real 48개에서 Strict5(5개)와 strict4_pre(놓기 전 4개)를 L2 로지스틱·축소 LDA로 비교하는 반복 중첩 교차검증(바깥 층화 6-fold × 10회, seed 0)이다. 저장소 밖의 폴더를 참조하지 않으며, 모든 경로는 저장소 루트 기준이다.
-
-```text
-├── dataset/26_2_machinelearning_1st_data_real/   # Real 원본 CSV (읽기 전용)
-├── data/
-│   ├── splits/            # 에피소드 목록(development 40 + test 8, 염승민 저장소 a9b63db). exp03은 목록으로만 사용
-│   ├── annotations/       # 실패 유형 라벨(결과를 나눠 보는 데만 사용, 모델 입력 금지)
-│   └── reference/         # Strict5 기준값(김세민 저장소 cfde247, 48개 × 5특징)
-├── experiments/claude/    # 실험 설정 JSON
-├── src/
-│   ├── run_experiment.py          # 실험 실행
-│   ├── check_strict5_reference.py # 특징값을 기준값과 대조
-│   ├── compare_runs.py            # 두 실행 결과 CSV 대조
-│   ├── make_report.py             # 실행 결과 → PDF 보고서(report/)
-│   └── experiment/ features/ robot/ models/ training/ visualization/ reporting/
-├── tests/
-└── output_v2/             # 실행 결과(Git 제외)
-```
-
-설치와 실행(Windows PowerShell, 저장소 루트에서). `-E`는 PC에 설정된 `PYTHONPATH`를 무시해 다른 Python의 패키지가 섞이지 않게 한다.
+**1. 처음 한 번만** 실행에 필요한 패키지를 설치합니다.
 
 ```powershell
-py -3.13 -m venv .venv                                   # Python 3.13.14
-.\.venv\Scripts\python.exe -E -m pip install -r requirements.txt
-.\.venv\Scripts\python.exe -E -m unittest discover -s tests -v
-.\.venv\Scripts\python.exe -E src/check_strict5_reference.py
-.\.venv\Scripts\python.exe -E src/run_experiment.py experiments/claude/exp03__5feat_strict5__shrink-lda_vs_logreg-l2__repeated-nested-cv.json
-.\.venv\Scripts\python.exe -E src/make_report.py --latest   # 선택: PDF 보고서
+py -3.13 -m pip install -r requirements.txt
 ```
 
-결과는 `output_v2/exp03__5feat_strict5__shrink-lda_vs_logreg-l2__repeated-nested-cv/run_<시각>/`에 생기며 `comparison.md`부터 읽는다.
+**2.** [run_demo.bat](run_demo.bat)에 CSV 파일이나 폴더를 끌어다 놓습니다. 더블클릭한 뒤 경로를 입력해도 됩니다. 아래 명령으로 저장소에 포함된 예제 한 편을 바로 실행할 수 있습니다.
 
-이식 검증(2026-12-04, Linux, Python 3.13.14·scikit-learn 1.7.2, 팀프로젝트 폴더가 없는 위치에 저장소만 복사해 위와 같은 명령으로 실행. 기존 결과는 Windows 실행):
+```powershell
+py -3.13 src/predict.py dataset/26_2_machinelearning_2nd_data_sim/success/episode_000003.csv
+```
 
-- 테스트 16개 통과
-- Strict5 특징값 48개 × 5개가 기준값과 최대 절대차 5.4e-14 이내로 일치(허용 1e-6)
-- 기존 exp03 실행과 비교해 바깥 fold 배정 480행, 11개 항목의 에피소드별 예측 5,280행이 모두 같음. 결정 점수 차이는 최대 1.2e-13
+**3.** 콘솔에서 판정을 확인합니다. 실행할 때마다 `output_v2/demo_predict/run_<실행시각>/`에 파일별 결과인 `predictions.csv`와 모델 경로·처리 시간·건수를 담은 `run_info.json`이 생성됩니다.
 
-## 기존 실험 환경
+<details>
+<summary>여러 폴더를 한 번에 처리하거나 가상환경에서 실행하기</summary>
 
-- GPT exp02~04 — Windows, Python 3.10.11, scikit-learn 1.7.2
-- CLAUDE — Windows, Python 3.13.14, scikit-learn 1.7.2
+CSV 한 개에 한 번의 동작을 담습니다. 폴더를 지정하면 하위 폴더의 CSV도 모두 읽습니다. 다음 명령은 데모 입력 형식에 맞춘 Real 48개와 Sim 43개를 함께 처리합니다.
 
-공통 분할은 염승민 팀원의 `onlymi/alice-action-project`를, Strict5 정의는 김세민 팀원의 `diagolden-k/Alice-M1-pick-place-analysis`를 참고했다.
+```powershell
+py -3.13 src/predict.py dataset/26_2_machinelearning_1st_data_real2sim_fmt dataset/26_2_machinelearning_2nd_data_sim
+```
+
+`dataset/`에는 같은 Real 동작의 원본과 열 이름을 변환한 사본이 함께 있습니다. 중복 집계를 피하려면 위 두 폴더를 지정합니다. 출력 위치를 직접 정할 때는 명령 끝에 `--out "results/predictions.csv"`를 붙입니다.
+
+검증 환경은 NumPy 2.2.6, pandas 2.3.3, SciPy 1.16.3, scikit-learn 1.7.2, joblib 1.5.2입니다. 배치 파일은 `py -3.13`을 호출합니다. 격리된 환경을 선호한다면 다음과 같이 가상환경의 Python으로 설치와 실행을 모두 진행합니다.
+
+```powershell
+py -3.13 -m venv .venv
+.\.venv\Scripts\python.exe -E -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -E src/predict.py dataset/26_2_machinelearning_2nd_data_sim
+```
+
+</details>
+
+## 실행 결과
+
+[Sim 3번 CSV](dataset/26_2_machinelearning_2nd_data_sim/success/episode_000003.csv)를 실행하면 다음과 같이 표시됩니다.
+
+```text
+파일                 | 환경 | 손    | 판정      | 점수   | 이유 (위 = 1, 아래 = 2)
+episode_000003.csv   | sim  | right | 성공      |   94.1 | 1) 잡은 뒤 놓을 때까지 손이 덜 기울어짐
+                     |      |       |           |        | 2) 잡는 동안 손이 덜 닫힘
+```
+
+두 환경에 이름이 같은 파일이 있습니다. 아래는 `predictions.csv`의 두 행을 요약한 예입니다. 원본은 `path`로 구분합니다.
+
+| 입력 | 작업 손 | 판정 | 점수 | 모델의 성공 예측 확률 | 판정에 가장 크게 기여한 관찰값 |
+|---|---|---|---:|---:|---|
+| [Real 3번](dataset/26_2_machinelearning_1st_data_real2sim_fmt/fail/episode_000003.csv) | 왼손 | 실패 | 17.7 | 17.7% | 들어 올리는 동안 손이 풀림 |
+| [Sim 3번](dataset/26_2_machinelearning_2nd_data_sim/success/episode_000003.csv) | 오른손 | 성공 | 94.1 | 53.7% | 파지 이후 손바닥이 기울어진 각도가 평균보다 작음 |
+
+**Sim 3번의 94.1점은 학습 동작 사이에서의 상대적 위치입니다.** 성공 예측 확률은 53.7%로 판정 경계에 가깝습니다. 결과의 `score_kind`에서 [점수의 의미](#점수-해석)를, `reason1`과 `reason2`에서 기여한 특징과 수치를 확인할 수 있습니다.
+
+파일이 손상됐거나 필수 열이 없어 특징을 계산할 수 없으면 `판정 불가`와 `fail_reason`을 기록하고 다음 파일을 처리합니다.
+
+## 파이프라인
+
+```mermaid
+flowchart TD
+    A["에피소드 CSV"] --> B["열 이름과 시간 간격 확인"]
+    B --> C["기록 주기로 환경 판별 · 손가락 움직임으로 작업 손 선택"]
+    C --> D["Real · 작업 팔 순기구학과 동작 구간 추출"]
+    C --> E["Sim · 좌우 정렬, 필터링, 보간과 순기구학"]
+    D --> F["Strict4 Pre · 특징 4개"]
+    E --> G["M1 · 특징 2개"]
+    F --> H["Real L2 로지스틱 회귀"]
+    G --> I["Sim L2 로지스틱 회귀"]
+    H --> J["성공 예측 확률 × 100"]
+    I --> K["학습 동작 기준 상대 순위 점수"]
+    J --> L["판정 · 점수 · 기여한 특징을 화면과 CSV에 출력"]
+    K --> L
+```
+
+### 데이터와 실패 기준
+
+| 항목 | [Real 원본](dataset/26_2_machinelearning_1st_data_real/) | [Sim 원본](dataset/26_2_machinelearning_2nd_data_sim/) |
+|---|---|---|
+| 조작 대상 | 텀블러 | 장면 A는 빨간 큐브, 장면 B는 초록 큐브 |
+| 원본 에피소드 | 48개 · 성공 27, 실패 21 | 43개 · 성공 17, 실패 26 |
+| 수집 시 작업 손 | 왼손 | 오른손 |
+| 기록률 | 약 30 Hz | 약 9.3 Hz |
+| 원본 열 이름 | `state.*`, `action.*` | `observation.state.*`, `action.*` |
+
+- **Real**에서는 제공된 성공·실패 라벨을 사용합니다. 실패 사례에는 높은 곳에서 놓기, 놓는 중 상자 밀림, 착지 후 넘어짐 등이 관찰됐습니다. [실패 유형 기록](data/annotations/README.md)은 결과 해석에만 사용합니다.
+- **Sim**에서는 낙하 중이나 착지 후 큐브 자체가 크게 회전하거나 기울면 실패로 분류한 원본 라벨을 사용합니다. 관절 로그에서 큐브의 자세를 직접 볼 수 없어 손바닥의 자세 변화를 대리값으로 사용합니다.
+
+물체 형상과 실패 양상이 달라 같은 손동작도 환경에 따라 다르게 해석될 수 있습니다. [두 환경의 특징과 성공 방향을 비교](reports/eda_direction/)한 뒤, 환경별로 특징과 모델을 따로 정했습니다. 파일명, 경로, 에피소드 번호, 장면, 영상 판독값은 분류기의 입력에서 제외했습니다.
+
+### 환경 판별과 전처리
+
+1. **열과 기록 주기** — 데모 입력은 두 환경 모두 2차 CSV 형식입니다. 열 이름으로 관절을 찾습니다. `timestamp`에서 유효한 양수 간격만 골라 중앙값이 0.07초 미만이면 Real, 0.07초 이상이면 Sim으로 분기합니다. [환경·작업 손 판별 코드](src/pipeline/routing.py)
+2. **작업 손** — 좌우 각각 검지·중지·약지·소지 실측각의 시간축 표준편차를 구해 평균이 큰 손을 선택합니다. 환경과 독립적으로 매 파일에서 계산합니다.
+3. **좌우 정렬과 동작 구간** — URDF와 관절각으로 손바닥의 위치와 자세를 계산합니다. Real은 오른손을 쓸 때 손바닥 Y축 부호를 반전합니다. Sim은 오른팔 관절각을 왼팔 기준으로 변환하고 3 Hz 저역통과 필터와 10 Hz 선형 보간을 적용합니다. Sim에서 닫고 여는 주기가 여럿이면 손바닥의 누적 이동 거리가 가장 긴 주기를 사용합니다. [Real 특징 계산](src/features/strict5.py) · [Sim 전처리](src/features/preprocess.py)
+
+모델은 완료된 CSV를 분석합니다. Sim은 놓은 뒤 최대 1.5초의 손 닫힘을 참고해 개방 시작 시점을 추정하므로 실시간 사전 경보로 사용하려면 별도 검증이 필요합니다.
+
+## 최종 모델
+
+[Real 학습 코드](src/pipeline/train_real.py)와 [Sim 학습 코드](src/pipeline/train_sim_logreg.py)는 모두 원본 라벨(실패 0, 성공 1)과 증강하지 않은 에피소드를 사용합니다. `StandardScaler`로 특징을 표준화하고 클래스별 가중치를 `balanced`로 설정한 L2 로지스틱 회귀를 사용합니다. 표의 `C`는 저장된 최종 모델의 규제 강도 역수입니다.
+
+| 환경 | 특징 조합 | 학습 수 | C | 저장 모델 |
+|---|---|---:|---:|---|
+| Real | [Strict4 Pre](src/pipeline/real_logreg.py) | 48 | 1.0 | [real_logreg_strict4_pre.joblib](artifacts/real_logreg_strict4_pre.joblib) |
+| Sim | [M1 · 기울기와 최대 닫힘](src/pipeline/sim_logreg.py) | 43 | 0.01 | [sim_logreg_tilt_closure.joblib](artifacts/sim_logreg_tilt_closure.joblib) |
+
+### Real · 접근부터 운반까지의 네 특징
+
+| 동작 구간 | 특징 ID | 계산 방법 |
+|---|---|---|
+| 접근 | `approach_track_err_std` | 팔 7관절의 명령과 실측 차이를 벡터 길이로 구한 뒤 시간축 표준편차 계산 (rad) |
+| 파지·들기 | `novel_finger_sync_at_grasplift_mean` | 매 시점 네 손가락 굽힘각 절댓값의 표준편차를 구한 뒤 시간 평균 (rad) |
+| 들기 | `novel_lift_closure_slope` | 손 6관절의 평균 닫힘에 직선을 맞춘 기울기 (rad/30 Hz 환산 프레임) |
+| 운반 | `carry_right_vy_mean` | 로봇 몸통 기준 손바닥 좌우 속도의 평균 (m/s) |
+
+놓은 뒤의 최대 회전속도를 추가한 Strict5와 네 특징의 AUC 차이가 반복 분할에 따라 달라졌습니다. [exp03의 사전 선택 기준](experiments/claude/exp03__5feat_strict5__shrink-lda_vs_logreg-l2__repeated-nested-cv.json)에 따라 놓기 전 동작만으로 설명할 수 있는 네 특징을 채택했습니다.
+
+### Sim · 파지와 개방을 연결하는 두 특징
+
+| 특징 ID | 측정하는 값 | 해석할 때 주의할 점 |
+|---|---|---|
+| [`release_object_tilt_deg`](src/features/physics.py) | 파지 기준 시점에서 개방 시작까지 손바닥의 상대 기울기 (°) | 물체가 손안에서 움직이면 실제 큐브의 기울기와 차이가 납니다. |
+| [`grasp_hand_closure_max_rad`](src/features/cause.py) | 파지부터 놓기까지 손 6관절의 실측각 절댓값 평균이 가장 큰 값 (rad) | 손이 얼마나 닫혔는지 나타냅니다. 접촉력이나 미끄러짐은 직접 측정하지 않습니다. |
+
+![Sim 3번의 손 닫힘과 기울기 시계열. 26.0초의 닫힘 최대 0.701 rad와 28.8초의 기울기 27.0도를 표시했다.](docs/demo/sim-episode-03.svg)
+
+[Sim 3번](dataset/26_2_machinelearning_2nd_data_sim/success/episode_000003.csv)에서 손이 가장 많이 닫힌 시점은 **26.0초**입니다. 기울기는 손을 펴기 시작한 **28.8초**에 읽습니다. 운반 중 기울기가 더 컸던 순간에도 이 모델은 개방 시작 시점의 값을 사용합니다.
+
+<details>
+<summary>두 특징의 결정경계와 모델 선택 근거 보기</summary>
+
+![원본 Sim 43개에서 기울기와 최대 닫힘에 따른 L2 로지스틱 회귀의 결정경계](reports/sim_closure_demo/share/f4_scatter.png)
+
+검은 실선은 43개 전체로 학습한 M1의 판정 경계입니다. 실선 아래는 성공, 위는 실패로 예측합니다. 파란 원과 주황색 ×는 실제 라벨이고, 점선은 비교용 결정 트리의 분기입니다. 채운 기호는 영상 관찰과 제공 라벨이 일치한 부분집합 23개를 뜻합니다. 이 그림은 학습 데이터에서의 판정 구조를 보여 줍니다.
+
+[모델 선택용 비교](reports/sim_closure_demo/exp09b/interpretation.md)에서 관찰 일치 23개의 AUC 중앙값은 기울기 단독 0.595, 깊이 2 결정 트리 0.530, 두 특징 L2 로지스틱 회귀 0.765였습니다. 이 비교를 거쳐 두 특징을 채택하고, 배포용 모델은 [원본 라벨 43개](data/manifests/sim_2nd.csv)로 학습했습니다.
+
+</details>
+
+## 점수 해석
+
+분류기는 표준화한 특징 $z_i$를 사용해 결정값 $d$와 성공 예측 확률 $p$를 계산합니다.
+
+$$
+d = \beta_0 + \sum_i \beta_i z_i, \qquad p = \frac{1}{1+e^{-d}}
+$$
+
+판정은 `model.predict`를 따릅니다. 결정값이 양수이면 성공, 그 외에는 실패입니다. 각 특징의 기여도 $\beta_i z_i$가 양수면 성공 쪽, 음수면 실패 쪽으로 작용합니다. 화면에는 판정에 기여한 특징을 최대 두 개 표시합니다. 이 설명은 모델이 사용한 근거이며 물리적 실패 원인을 확정하지 않습니다.
+
+| | Real | Sim |
+|---|---|---|
+| 점수 산출 | $100 \times p$ | 학습 43개의 결정값을 기준으로 실패 쪽은 0–50점, 성공 쪽은 50–100점에 배치하고 사이를 선형 보간 |
+| 해석 | 모델이 예측한 성공 확률을 백분율로 표시 | 같은 환경의 학습 동작과 비교한 상대적 위치 |
+
+Sim에서는 강한 규제로 학습 표본의 성공 예측 확률이 약 0.455–0.545에 모여 있어 작은 차이를 순위 점수로 펼쳤습니다. **두 환경의 점수는 서로 직접 비교할 수 없습니다.** 50점 부근에서는 화면 반올림이 있으므로 `judgment` 열로 판정을 확인합니다. Sim의 원래 확률은 `p_success`에 있습니다.
+
+## 검증
+
+### 에피소드 단위 교차검증
+
+성공·실패 비율을 유지하면서 에피소드를 6개 폴드로 나누고, 한 폴드씩 번갈아 평가했습니다. 이 과정을 10회 반복했습니다(시드 0). Real은 `C=1`로 고정하고 Sim은 각 훈련 폴드 안에서 5겹 교차검증으로 `C`를 골랐습니다. 표는 매 반복의 평가 예측 전체로 계산한 지표의 10회 중앙값입니다.
+
+| 환경 및 조건 | ROC-AUC | 정확도 | 균형 정확도 | 실패 재현율 |
+|---|---:|---:|---:|---:|
+| Real 48개 · Strict4 Pre | 0.916 | 86.46% | 86.90% | 90.48% |
+| [Sim 43개 · M1 두 특징 고정](reports/sim_closure_demo/exp09a/summary.csv) | 0.794 | 75.58% | 74.72% | 78.85% |
+
+실패 재현율은 실제 실패 중 실패로 판정한 비율입니다. 균형 정확도는 성공 재현율과 실패 재현율의 평균입니다.
+
+> **특징 선택에 따른 한계** · 두 환경 모두 같은 데이터에서 특징을 미리 검토했으므로 위 수치는 낙관적일 수 있습니다. Sim에서 후보 8개 중 두 특징을 고르는 과정까지 훈련 폴드 안에서 반복하면 AUC 중앙값은 **0.660**입니다. [특징 선택과 수집 순서 점검 결과](reports/sim_closure_demo/leakage_check/summary.json)
+
+<details>
+<summary>혼동행렬과 집계 방법 보기</summary>
+
+| 환경 | 실제 라벨 | 실패로 예측 | 성공으로 예측 |
+|---|---|---:|---:|
+| Real | 실패 | **190** | 20 |
+| Real | 성공 | 45 | **225** |
+| Sim | 실패 | **203** | 57 |
+| Sim | 성공 | 52 | **118** |
+
+두 모델의 `outer_test_assignments.csv`에서 실제 라벨과 예측을 집계했습니다. 에피소드마다 반복별 예측이 10개씩 있으므로 Real은 480건, Sim은 430건입니다. 누적 건수로 계산한 비율과 위 표의 반복별 중앙값은 다를 수 있습니다.
+
+</details>
+
+### 데모 동작 검증
+
+Windows와 Python 3.13.14 환경에서 [통합 테스트](tests/test_demo_predict.py) 8개를 포함한 전체 테스트 59개를 통과했습니다. 아래 수치는 저장된 모델과 프로그램의 동작을 대조한 결과입니다.
+
+| 점검 항목 | 확인 결과 |
+|---|---|
+| Real의 열 이름을 2차 형식으로 변경 | 48/48개 판정·점수 동일 |
+| 좌우를 반전해 작업 손 변경 | 91/91쌍의 판정 동일 |
+| 실험 모델과 배포 모델 비교 | Real 48/48개, Sim 43/43개 판정 동일 |
+| 정상 파일 91개와 오류 파일 5개 혼합 | 96개 처리 완료, 오류 파일별 사유 기록 |
+
+### 한계와 다음 검증
+
+- **장면 변화** — Sim의 장면 내 AUC 중앙값은 A 0.938, B 0.647입니다. 최대 닫힘과 에피소드 번호의 순위상관도 0.59입니다. [수집 순서에 따른 분포](reports/sim_closure_demo/share/f7_order.png)를 바탕으로 새 장면과 별도 수집 회차에서 확인할 필요가 있습니다.
+- **점수의 용도** — 실제 성공한 Sim 52번은 0점, 실제 실패한 37번은 76.5점을 받았습니다. 독립적인 사람 평가와 대조해 수행 품질을 얼마나 잘 반영하는지 검증해야 합니다.
+- **작업 손** — 반전한 데이터로 좌우 처리의 일관성을 확인했습니다. 사람이 실제로 반대 손을 사용해 수집한 동작에서도 같은 성능을 내는지는 추가 검증이 필요합니다.
+
+## 실험 재현
+
+데모는 저장된 모델을 바로 사용합니다. 아래 명령은 검증 수치를 다시 구하거나 구현을 대조할 때 사용합니다.
+
+<details>
+<summary>Real exp03 · Sim exp09a 교차검증과 통합 테스트 8개 재현</summary>
+
+저장소 루트에서 순서대로 실행합니다. `-E`는 외부 Python 환경 변수의 영향을 줄이고, `--no-figures`는 그래프 생성을 생략합니다.
+
+```powershell
+py -3.13 -E src/check_strict5_reference.py
+py -3.13 -E src/run_experiment.py experiments/claude/exp03__5feat_strict5__shrink-lda_vs_logreg-l2__repeated-nested-cv.json --no-figures
+py -3.13 -E src/run_experiment.py experiments/claude/exp09a__2feat_tilt-closure-sim-orig-labels__decision-tree-d2_vs_logreg-l2_vs_tree-d1.json --no-figures
+py -3.13 -E src/dataset_split/build_mirrored_data.py
+py -3.13 -E -m unittest discover -s tests -p "test_demo_predict.py" -v
+```
+
+- Real exp03은 공통 분할표의 개발 40개와 테스트 8개를 합쳐 에피소드 목록으로만 사용합니다. 위 검증 표는 이 48개를 다시 분할한 결과입니다.
+- `output_v2/<실험명>/run_<시각>/`에서 `comparison.md`와 `summary.csv`를 먼저 엽니다. 위 표는 `rep_`로 시작하는 지표의 중앙값 열을 사용합니다.
+- Real은 `logistic_regression_l2__strict4_pre/`, Sim은 `logistic_regression_l2__tilt_closure/`에서 `repeat_pooled_metrics.csv`와 `outer_test_assignments.csv`를 확인합니다.
+- 새로 받은 저장소에는 `output_v2/`와 `data/mirrored/`가 없습니다. 두 실험과 반전 데이터 생성을 생략하면 관련 테스트는 건너뜁니다.
+- 전체 테스트는 `py -3.13 -E -m unittest discover -s tests -v`로 실행합니다. 그래프와 PDF가 필요하면 실험 명령에서 `--no-figures`를 빼고 실행한 뒤 `py -3.13 -E src/make_report.py --latest`를 사용합니다.
+
+</details>
+
+### 연구 과정과 보고서
+
+| 질문 | 관련 자료 |
+|---|---|
+| 두 환경에서 같은 특징이 같은 방향으로 작용하는가? | [환경별 분포](reports/eda_direction/) · [공통 특징 분류](reports/classify_same_direction/) |
+| Sim 로그에서 어떤 움직임을 측정할 수 있는가? | [Sim 실험과 185개 특징](analysis/sim/README.md) · [손가락 운동과 개방 직전 분석](analysis/sim_held/README.md) |
+| 손바닥 기울기만으로 충분한가? | [기울기 단일 모델](reports/sim_tilt_exp07/README.md) · [두 특징과 결정 트리 비교](reports/sim_closure_demo/exp09a/comparison.md) |
+| M1을 어떻게 선정하고 검증했는가? | [Sim 최종 모델 보고서](reports/sim_closure_demo/README.md) · [점수 민감도](reports/sim_closure_demo/demo_model/score_check.json) |
+
+초기 실험의 `Q_motion`과 `sim_novelty_release5.joblib`은 과거 비교 방법입니다. 현재 기본 모델은 [통합 실행 코드](src/predict.py)의 `DEFAULT_REAL`과 `DEFAULT_SIM`에서 확인할 수 있습니다.
+
+## 저장소 구조
+
+```text
+run_demo.bat                 Windows 데모 시작
+requirements.txt             Python 패키지 버전
+artifacts/                   학습된 Real·Sim 모델과 이전 Sim 모델
+src/
+  predict.py                 CSV 입력, 모델 선택, 결과 저장
+  pipeline/                  환경·손 판별, 환경별 추론 및 학습
+  features/  robot/          동작 구간, 특징 추출, 순기구학
+dataset/                     원본 CSV와 Real의 2차 형식 사본
+data/                        분할 목록, 관찰 기록, 계산 기준값
+experiments/claude/          exp03, exp09a 등 실험 설정
+analysis/  reports/  docs/   연구 코드, 결과, 설계 문서
+tests/                       자동 검증
+output_v2/                   실행 시 생성되는 결과 (Git 제외)
+```
+
+## 팀원별 기여와 자료 출처
+
+이 저장소에서 사용한 자료와 실험 기록을 기준으로 정리했습니다.
+
+| 팀원 | 기여 및 관련 자료 |
+|---|---|
+| 김세민 | [Strict5 특징 정의와 48개 에피소드의 기준값](data/reference/README.md), [팔 순기구학·동작 구간 분할 코드](analysis/sim/SOURCES.md) |
+| 염승민 | [Real 공통 분할](data/splits/), [관절 이름 매핑·군집 분석·특징 산점도 코드](analysis/sim/SOURCES.md) |
+| 김재훈 | [영상 관찰과 실패 유형 분류](data/annotations/README.md), [Real과 Sim의 모델 비교 실험 설계 및 기록](experiments/claude/), [Sim 손동작 분석](analysis/sim_held/README.md) |
+
+공통 분할은 [onlymi/alice-action-project](https://github.com/onlymi/alice-action-project), Strict5 기준값은 [diagolden-k/Alice-M1-pick-place-analysis](https://github.com/diagolden-k/Alice-M1-pick-place-analysis)를 참고했습니다. 실험별 작성자와 구현 도구는 [설정 파일](experiments/claude/)에 명시돼 있습니다.
