@@ -6,6 +6,7 @@
 
 - 종합 보고서 [PDF](report.pdf) · [편집 가능한 Word](report.docx) · [Markdown](report.md)
 - 발표용 요약 [PDF](brief.pdf) · [Word](brief.docx)
+- [모델 비교와 판정 근거 PDF · 16쪽](team_review.pdf)에서 49번의 점수 계산(5쪽), 성공과 실패의 영상 비교(11·13쪽), 전체 43편의 판정 횟수(16쪽)를 확인할 수 있다.
 - [연구 진행](progress.md) · [사전 가설](code/docs/analysis/sim64/protocol.md) · [원문 12편](literature.md) · [모델별 원리와 사례](models.md)
 - [기하 분석](geometry/geometry.md) · [선형 상한](geometry/linear_ceiling.csv) · [단조 상한 증명](geometry/monotone_bound.json) · [가까운 반대 라벨](geometry/distances.csv)
 

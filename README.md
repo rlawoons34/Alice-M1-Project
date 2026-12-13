@@ -4,7 +4,9 @@
 
 Alice M1이 물체를 집어 상자에 놓는 동안 기록한 **관절 로그로 성공·실패를 예측하고 0–100점의 수행 점수와 판정 근거를 제시합니다.** 프로그램이 파일마다 실물 로봇(Real)과 시뮬레이션(Sim), 왼손과 오른손을 구분합니다. 저장소에 학습된 모델이 포함돼 있어 CSV만 준비하면 됩니다.
 
-[데모 실행](#데모-실행) · [실행 결과](#실행-결과) · [파이프라인](#파이프라인) · [최종 모델](#최종-모델) · [점수 해석](#점수-해석) · [검증](#검증) · [실험 재현](#실험-재현)
+[데모 실행](#데모-실행) · [실행 결과](#실행-결과) · [파이프라인](#파이프라인) · [최종 모델](#최종-모델) · [점수 해석](#점수-해석) · [검증](#검증) · [연구 과정](#연구-과정과-주요-실험) · [보고서와 그림](#보고서와-시각화) · [실험 재현](#실험-재현)
+
+**Sim 데모는 손바닥 기울기와 최대 닫힘을 쓰는 M1으로 판정합니다.** [모델 비교와 판정 근거 PDF](analysis/sim_motion64/team_review.pdf)에서 같은 동작을 다른 모델이 어떻게 판단했는지 영상과 관절값으로 확인할 수 있습니다.
 
 ## 데모 실행
 
@@ -212,6 +214,66 @@ Windows와 Python 3.13.14 환경에서 [통합 테스트](tests/test_demo_predic
 - **점수의 용도** — 실제 성공한 Sim 52번은 0점, 실제 실패한 37번은 76.5점을 받았습니다. 독립적인 사람 평가와 대조해 수행 품질을 얼마나 잘 반영하는지 검증해야 합니다.
 - **작업 손** — 반전한 데이터로 좌우 처리의 일관성을 확인했습니다. 사람이 실제로 반대 손을 사용해 수집한 동작에서도 같은 성능을 내는지는 추가 검증이 필요합니다.
 
+## 연구 과정과 주요 실험
+
+손의 움직임이 비슷하면 결과도 비슷할까요? 초기 군집 모델은 보류한 Sim 9편을 모두 실패로 판정해 실제 성공 4편을 전부 놓쳤습니다. 이후 **언제 어떤 관절이 움직였는지** 구간별로 살펴보고, 모델이 판정을 내린 이유를 영상과 대조했습니다.
+
+| 연구 질문 | 시도한 방법 | 확인한 결과 |
+|---|---|---|
+| 한 동작에서 무엇을 측정할 수 있을까? | 손바닥 궤적, 팔과 손가락 관절, 개방 전후 움직임을 분석했습니다. | [185개 특징](analysis/sim/README.md)에 측정 구간·계산식·단위를 기록했습니다. |
+| 비슷한 동작끼리 묶으면 성공과 실패가 나뉠까? | K-means로 동작을 묶고 훈련 자료의 다수 라벨로 각 군집을 해석했습니다. | [개발 34편의 균형 정확도는 60.8%](analysis/sim/runs/20261204_181235_344010/report/sim_summary_report.md)였습니다. |
+| Real과 Sim에서 같은 신호가 중요할까? | 65개 특징의 순열 중요도를 비교하고 [두 환경에서 성공 방향이 같은 특징](analysis/mixed_direction/README.md)을 따로 평가했습니다. | Real은 접근 중 팔의 추종 오차, Sim은 개방 전 엄지 보조 관절의 추종 오차를 섞었을 때 성능이 가장 많이 떨어졌습니다. |
+| 손의 기울기만으로 충분할까? | 관절각과 URDF로 손바닥 자세를 계산하고 [기울기 단독 모델](reports/sim_tilt_exp07/README.md), 최대 닫힘을 더한 M1, 결정 트리를 비교했습니다. | 파지와 개방 시점을 연결해 설명할 수 있는 [두 특징을 데모에 채택했습니다](reports/sim_closure_demo/README.md). |
+| 손가락을 더 자세히 보면 달라질까? | 운반 중 추가 닫힘과 개방 직전 손가락의 비대칭을 측정했습니다. | [실험 26~27](analysis/sim_held/README.md)에서 추가 특징은 개발 34편의 M1 균형 정확도 76.4%를 넘지 못했습니다. |
+| M1이 놓친 성공을 다시 찾을 수 있을까? | 위험 신호가 둘 이상이면 실패로 판단하는 FAIL_TWO와, 판정 경계 부근에서 동작을 다시 확인하는 F_NEAR를 비교했습니다. | [같은 분할에서](analysis/sim_motion64/paired_metrics.csv) F_NEAR는 M1보다 반복당 실제 성공을 평균 2.3편 더 찾았습니다. |
+| 더 복잡한 모델이 필요할까? | 세 운동 특징을 고정하고 [19개 모델 계열과 39개 설정](analysis/sim_motion64/models.md)을 비교했습니다. | 실패 재현율 80%를 목표로 한 조건에서 tanh 평균의 균형 정확도가 78.0%였고, 동등 가중은 10회 모두 목표를 지켰습니다. |
+
+### 세 가지 움직임으로 본 성공과 실패
+
+파지할 때와 놓을 때의 **수직축 변화각**, 들어 올릴 때의 **누적 회전량**, 개방 시 **세 손가락 풀림 차이**를 두 개씩 짝지었습니다. 점 하나가 Sim 동작 한 편입니다. 원과 마름모는 큐브 색으로 구분한 두 장면이며, 두 장면을 합쳐 평가했습니다.
+
+![Sim 43편의 세 특징을 두 축씩 비교한 산점도. 각 조합에서 직선으로 최소 9편, 8편, 10편을 잘못 분류했다.](analysis/sim_motion64/geometry/pairs.png)
+
+세 값을 함께 써도 43편 전체에 가장 잘 맞는 평면은 [최소 7편을 틀렸습니다](analysis/sim_motion64/geometry/geometry.md). [사례 해설 PDF 5·11·13쪽](analysis/sim_motion64/team_review.pdf)에서는 실제 영상과 점수 계산을 다음 두 동작의 검증 결과와 함께 살펴봅니다.
+
+- **실패 38번**은 손의 움직임이 작았지만 큐브가 낙하 중 회전했습니다. 동등 가중 모델은 10회 모두 성공으로 오판했고, F_NEAR는 1회 오판했습니다.
+- **성공 49번**은 동등 가중 모델이 10회 중 9회 맞혔고, F_NEAR는 10회 모두 놓쳤습니다.
+
+<details>
+<summary>실험 64의 주요 모델 10개 비교 · 성공 재현율, 실패 재현율, 균형 정확도</summary>
+
+Sim 43편을 외부 6겹으로 나누고 10회 반복한 **평균**입니다. 위 데모 검증 표는 별도 실험의 **중앙값**입니다. 같은 M1도 집계 방식에 따라 숫자가 다릅니다. 모델명 뒤의 B는 내부 5겹 검증에서 실패 재현율 80% 이상인 후보 중 성공 재현율이 가장 높은 문턱을 고르는 조건입니다. 두 색상의 데이터를 모두 사용했습니다.
+
+| 모델 | 성공 재현율 | 실패 재현율 | 균형 정확도 |
+|---|---:|---:|---:|
+| M1 | 69.4% | 78.1% | 73.7% |
+| FAIL_TWO | 69.4% | 85.0% | 77.2% |
+| F_NEAR | 82.9% | 83.1% | 83.0% |
+| 동등 가중 B | 64.7% | 87.3% | 76.0% |
+| tanh 평균 B | 71.8% | 84.2% | 78.0% |
+| 순위 평균 B | 71.2% | 84.2% | 77.7% |
+| 로지스틱 회귀 B | 57.1% | 81.9% | 69.5% |
+| 선형 SVM B | 53.5% | 84.6% | 69.1% |
+| RBF SVM B | 50.0% | 82.7% | 66.3% |
+| 결정 트리 B | 34.7% | 77.7% | 56.2% |
+
+M1, FAIL_TWO, F_NEAR는 세 특징 모델과 입력 및 판정 규칙이 다릅니다. 같은 43편에서 특징을 탐색하고 성능도 비교했으므로 새 동작에서의 성능은 아직 불확실합니다. [모델별 수치](analysis/sim_motion64/paired_metrics.csv) · [에피소드별 판정 횟수](analysis/sim_motion64/episode_votes.csv) · [반복별 검증 지표](analysis/sim_motion64/oof_metrics.csv)
+
+</details>
+
+## 보고서와 시각화
+
+| 주제 | 실험 기록 | 그림과 보고서 |
+|---|---|---|
+| 특징 탐색과 군집 | [Sim 실험 04~07](analysis/sim/README.md) | [개발·보류 군집도 PDF](analysis/sim/runs/20261204_181235_344010/report/sim_cluster_plots.pdf) |
+| 환경별 특징 중요도 | [Real·Sim 비교 보고서](analysis/sim/runs/20261206_142046_095466/real_sim_report.md) | [65개 특징 비교 그림](analysis/sim/runs/20261206_142046_095466/real_sim_all_features.png) |
+| 두 환경에 공통인 신호 | [환경별 분포](reports/eda_direction/) · [공통 특징 분류](reports/classify_same_direction/) | [오분류 산점도 PDF](analysis/mixed_direction/runs/20261206_202843_095296/scatter/20261206_202843_095296/pairwise_oof_errors.pdf) |
+| 손가락 운동학 | [운반과 개방 분석](analysis/sim_held/README.md) | [동작별 검토 화면](analysis/sim_held/review/index.html) |
+| Sim 데모 M1 | [두 특징과 결정 트리 비교](reports/sim_closure_demo/exp09a/comparison.md) · [점수 민감도](reports/sim_closure_demo/demo_model/score_check.json) | [결정 경계](reports/sim_closure_demo/share/f4_scatter.png) |
+| 세 특징과 모델 비교 | [실험 64 전체 색인](analysis/sim_motion64/INDEX.md) · [3D 결정 경계](analysis/sim_motion64/interactive/index.html) | [2쪽 요약](analysis/sim_motion64/brief.pdf) · [16쪽 사례 해설](analysis/sim_motion64/team_review.pdf) · [종합 보고서](analysis/sim_motion64/report.pdf) |
+
+HTML 화면은 저장소를 내려받아 브라우저에서 엽니다. 초기 실험의 `Q_motion`과 `sim_novelty_release5.joblib`은 과거 비교 방법입니다. 현재 기본 모델은 [통합 실행 코드](src/predict.py)의 `DEFAULT_REAL`과 `DEFAULT_SIM`에서 확인할 수 있습니다.
+
 ## 실험 재현
 
 데모는 저장된 모델을 바로 사용합니다. 아래 명령은 검증 수치를 다시 구하거나 구현을 대조할 때 사용합니다.
@@ -236,17 +298,6 @@ py -3.13 -E -m unittest discover -s tests -p "test_demo_predict.py" -v
 - 전체 테스트는 `py -3.13 -E -m unittest discover -s tests -v`로 실행합니다. 그래프와 PDF가 필요하면 실험 명령에서 `--no-figures`를 빼고 실행한 뒤 `py -3.13 -E src/make_report.py --latest`를 사용합니다.
 
 </details>
-
-### 연구 과정과 보고서
-
-| 질문 | 관련 자료 |
-|---|---|
-| 두 환경에서 같은 특징이 같은 방향으로 작용하는가? | [환경별 분포](reports/eda_direction/) · [공통 특징 분류](reports/classify_same_direction/) |
-| Sim 로그에서 어떤 움직임을 측정할 수 있는가? | [Sim 실험과 185개 특징](analysis/sim/README.md) · [손가락 운동과 개방 직전 분석](analysis/sim_held/README.md) |
-| 손바닥 기울기만으로 충분한가? | [기울기 단일 모델](reports/sim_tilt_exp07/README.md) · [두 특징과 결정 트리 비교](reports/sim_closure_demo/exp09a/comparison.md) |
-| M1을 어떻게 선정하고 검증했는가? | [Sim 최종 모델 보고서](reports/sim_closure_demo/README.md) · [점수 민감도](reports/sim_closure_demo/demo_model/score_check.json) |
-
-초기 실험의 `Q_motion`과 `sim_novelty_release5.joblib`은 과거 비교 방법입니다. 현재 기본 모델은 [통합 실행 코드](src/predict.py)의 `DEFAULT_REAL`과 `DEFAULT_SIM`에서 확인할 수 있습니다.
 
 ## 저장소 구조
 
@@ -274,6 +325,6 @@ output_v2/                   실행 시 생성되는 결과 (Git 제외)
 |---|---|
 | 김세민 | [Strict5 특징 정의와 48개 에피소드의 기준값](data/reference/README.md), [팔 순기구학·동작 구간 분할 코드](analysis/sim/SOURCES.md) |
 | 염승민 | [Real 공통 분할](data/splits/), [관절 이름 매핑·군집 분석·특징 산점도 코드](analysis/sim/SOURCES.md) |
-| 김재훈 | [영상 관찰과 실패 유형 분류](data/annotations/README.md), [Real과 Sim의 모델 비교 실험 설계 및 기록](experiments/claude/), [Sim 손동작 분석](analysis/sim_held/README.md) |
+| 김재훈 | [영상 관찰과 실패 유형 분류](data/annotations/README.md), [Real·Sim 모델 비교 실험 설계](experiments/claude/), [환경별 특징 중요도 분석](analysis/mixed_direction/README.md), [Sim 손동작 분석](analysis/sim_held/README.md), [세 운동 특징과 19개 모델 비교](analysis/sim_motion64/README.md) |
 
 공통 분할은 [onlymi/alice-action-project](https://github.com/onlymi/alice-action-project), Strict5 기준값은 [diagolden-k/Alice-M1-pick-place-analysis](https://github.com/diagolden-k/Alice-M1-pick-place-analysis)를 참고했습니다. 실험별 작성자와 구현 도구는 [설정 파일](experiments/claude/)에 명시돼 있습니다.
