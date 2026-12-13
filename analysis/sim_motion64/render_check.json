@@ -1,0 +1,16 @@
+{
+  "report": {
+    "pages": 24,
+    "figures": 16,
+    "tables": 15,
+    "external_links": 10
+  },
+  "brief": {
+    "pages": 2,
+    "figures": 2,
+    "tables": 1,
+    "external_links": 0
+  },
+  "pairwise_labels.pdf": 1,
+  "pairwise_oof_errors.pdf": 24
+}

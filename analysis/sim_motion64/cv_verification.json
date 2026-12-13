@@ -1,0 +1,272 @@
+{
+  "verified": true,
+  "command": "python -B tests/sim64_cv.py output_v2/baseline/batch_cv/20261213_160643_630563",
+  "scope": "Independent split, scorer, selector and aggregation audit using the production estimator API. Observed data only. Historical feature and method choices are not nested.",
+  "exp63": {
+    "mapping": {
+      "sync_prior_A": "equal_A",
+      "sync_prior_B": "equal_B",
+      "sync_prior_C": "equal_C",
+      "sync_prior_D": "equal_D",
+      "sync_prior_E": "equal_E",
+      "sync_prior_fixed": "equal_F",
+      "sync_ridge_A": "ridge_A",
+      "sync_ridge_B": "ridge_B",
+      "sync_ridge_C": "ridge_C",
+      "sync_ridge_D": "ridge_D",
+      "sync_ridge_E": "ridge_E",
+      "sync_ridge_fixed": "ridge_F",
+      "sync_kernel_A": "kernel_A",
+      "sync_kernel_B": "kernel_B",
+      "sync_kernel_C": "kernel_C",
+      "sync_kernel_D": "kernel_D",
+      "sync_kernel_E": "kernel_E",
+      "sync_kernel_fixed": "kernel_F"
+    },
+    "rows": 40248,
+    "main_rows": 7740,
+    "tests": [
+      "AtoB",
+      "BtoA",
+      "joint",
+      "loo",
+      "main",
+      "shift+1",
+      "shift-1",
+      "withinA",
+      "withinB"
+    ],
+    "max_error": {
+      "threshold": 1.1102230246251565e-15,
+      "score": 2.6645352591003757e-15,
+      "pred": 0.0
+    },
+    "by_method": {
+      "equal_A": {
+        "threshold": 9.992007221626409e-16,
+        "score": 1.2212453270876722e-15,
+        "pred": 0
+      },
+      "equal_B": {
+        "threshold": 9.992007221626409e-16,
+        "score": 1.2212453270876722e-15,
+        "pred": 0
+      },
+      "equal_C": {
+        "threshold": 7.771561172376096e-16,
+        "score": 1.2212453270876722e-15,
+        "pred": 0
+      },
+      "equal_D": {
+        "threshold": 7.771561172376096e-16,
+        "score": 1.2212453270876722e-15,
+        "pred": 0
+      },
+      "equal_E": {
+        "threshold": 7.771561172376096e-16,
+        "score": 1.2212453270876722e-15,
+        "pred": 0
+      },
+      "equal_F": {
+        "threshold": 0.0,
+        "score": 1.2212453270876722e-15,
+        "pred": 0
+      },
+      "kernel_A": {
+        "threshold": 1.1102230246251565e-15,
+        "score": 2.6645352591003757e-15,
+        "pred": 0
+      },
+      "kernel_B": {
+        "threshold": 1.1102230246251565e-15,
+        "score": 2.6645352591003757e-15,
+        "pred": 0
+      },
+      "kernel_C": {
+        "threshold": 6.661338147750939e-16,
+        "score": 2.6645352591003757e-15,
+        "pred": 0
+      },
+      "kernel_D": {
+        "threshold": 5.551115123125783e-16,
+        "score": 2.6645352591003757e-15,
+        "pred": 0
+      },
+      "kernel_E": {
+        "threshold": 9.992007221626409e-16,
+        "score": 2.6645352591003757e-15,
+        "pred": 0
+      },
+      "kernel_F": {
+        "threshold": 0.0,
+        "score": 2.6645352591003757e-15,
+        "pred": 0
+      },
+      "ridge_A": {
+        "threshold": 2.220446049250313e-16,
+        "score": 3.3306690738754696e-16,
+        "pred": 0
+      },
+      "ridge_B": {
+        "threshold": 2.220446049250313e-16,
+        "score": 3.3306690738754696e-16,
+        "pred": 0
+      },
+      "ridge_C": {
+        "threshold": 2.220446049250313e-16,
+        "score": 3.3306690738754696e-16,
+        "pred": 0
+      },
+      "ridge_D": {
+        "threshold": 2.220446049250313e-16,
+        "score": 3.3306690738754696e-16,
+        "pred": 0
+      },
+      "ridge_E": {
+        "threshold": 2.220446049250313e-16,
+        "score": 3.3306690738754696e-16,
+        "pred": 0
+      },
+      "ridge_F": {
+        "threshold": 0.0,
+        "score": 3.3306690738754696e-16,
+        "pred": 0
+      }
+    }
+  },
+  "exploratory_baselines": {
+    "test": "main",
+    "order": [
+      "recall",
+      "specificity",
+      "precision",
+      "ba"
+    ],
+    "previous_rounded": {
+      "logit1_B": [
+        0.559,
+        0.85,
+        0.713,
+        0.704
+      ],
+      "tree1_B": [
+        0.335,
+        0.819,
+        0.568,
+        0.577
+      ]
+    },
+    "observed": {
+      "logit1_B": [
+        0.5588235294117647,
+        0.85,
+        0.7125228937728938,
+        0.7044117647058823
+      ],
+      "tree1_B": [
+        0.33529411764705885,
+        0.8192307692307692,
+        0.5683766233766233,
+        0.577262443438914
+      ]
+    }
+  },
+  "nested": {
+    "outer_splits": 245,
+    "inner_splits": 1225,
+    "features": [
+      "tilt_change",
+      "lift_turn",
+      "unwind"
+    ],
+    "settings": 39,
+    "procedures": 24,
+    "roles": "ABCDEFG",
+    "inner_scores": 290121,
+    "optimal_per_setting": 66885,
+    "selected": 41160,
+    "oof": 375648,
+    "by_test": {
+      "main": 72240,
+      "shift-1": 72240,
+      "shift+1": 72240,
+      "joint": 72240,
+      "loo": 7224,
+      "AtoB": 4200,
+      "withinA": 30240,
+      "BtoA": 3024,
+      "withinB": 42000
+    },
+    "saved_estimator_scores": 50310,
+    "saved_policy_predictions": 216720,
+    "grid_predictions": 16770,
+    "max_absolute_error": {
+      "inner_scores": 0.0,
+      "outer_scores": 0.0,
+      "saved_outer": 0.0,
+      "threshold": 0.0
+    },
+    "leak_checks": [
+      "disjoint episode IDs, outer and inner strata regenerated with seed 0",
+      "train-only means, SD, ranks, class centers, distances and clip, no metadata in X",
+      "train-only refits for every candidate in every inner and outer split",
+      "all threshold and group choices regenerated before looking at validation predictions",
+      "scene used for stratification, E/G inner policy and reporting only"
+    ]
+  },
+  "rank_ties": {
+    "atol": 1e-12,
+    "observed_min_gap": [
+      0.0018812475020908437,
+      0.00011690336236958032,
+      5.05625075437003e-05
+    ],
+    "rank_score_changed_for_nextafter_or_round_trip": 0
+  },
+  "refit": {
+    "scores": 1677,
+    "inner_splits": 5,
+    "policies": 168
+  },
+  "metrics": {
+    "oof_rows": 375648,
+    "repeat_groups": 17640,
+    "fold_groups": 10080,
+    "summary_groups": 2520,
+    "metrics": [
+      "tp",
+      "fn",
+      "tn",
+      "fp",
+      "recall",
+      "specificity",
+      "precision",
+      "failure_precision",
+      "f1",
+      "f2",
+      "ba",
+      "accuracy",
+      "macro_f1",
+      "auc",
+      "ap",
+      "mcc"
+    ],
+    "independent_auc_ap": "pairwise, ties grouped",
+    "sklearn_auc_ap_mcc_groups": 204,
+    "summary": "mean, sample SD, median, min, max",
+    "training_groups": 10080
+  },
+  "hashes": {
+    "features.csv": "4196c94944c79cbfd83f3beac2076bd32405d6d0387745040ad2db38bb6a784e",
+    "windows.csv": "929cb93dfc4016d170e427a84284507b73641d2b413390235e07f97d5cb0e58b",
+    "splits.json": "0de2e0228f62e14d60ffb3d193d342de1774936f880173c477c4363f67043a2a",
+    "batch_config.json": "8539f92e55e61bb4c0dcf8db0d85551f81dccce0f231005ec6860a00ae785d63",
+    "oof_predictions.csv": "f0eec08b776f2832e80c9f0be47b16b304043e9986e7f4f5a43a44809e87daa0",
+    "choices.csv": "4a9e331c6a38d72a9c9d2f860b7211fe6ac35ca0f658be41ad8d95601f08dffd",
+    "search.csv": "e9a0b809bdb48fb668490ff0df42680122a6220b82baf098723d0135c5229ac1",
+    "summary.csv": "39af7b0adb6458de41840153bbf13f016384b49e65e029e3026aa37bfbf28635",
+    "inner_scores.npz": "695f172c09eee1215604e08db553f2ee8cf3cdacf79042e9fa7b141dd20774d8",
+    "outer.joblib": "7369ea25dbdbd9a74b98038513f2273a676c42aa5a4c778cc0d9873277a849f3",
+    "model.joblib": "166bd00e1a639032a557cc5cd955bb0d8a33842dbc6eb2f4dd07bc588eb23456"
+  }
+}

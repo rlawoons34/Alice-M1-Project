@@ -1,0 +1,159 @@
+{
+  "html_sha256": "b500997393a03bfb3642cac28b687267843d8ca07a32e4588d913aec7849f93d",
+  "browser": "159.0.8154.58",
+  "offline": true,
+  "models": {
+    "optimal": {
+      "faces": 3162,
+      "fitErrors": 7,
+      "repeats": 0
+    },
+    "soft_svm": {
+      "faces": 4074,
+      "fitErrors": 13,
+      "repeats": 0
+    },
+    "equal_B": {
+      "faces": 3280,
+      "fitErrors": 8,
+      "repeats": 10
+    },
+    "logit_B": {
+      "faces": 3626,
+      "fitErrors": 10,
+      "repeats": 10
+    },
+    "svm_B": {
+      "faces": 3394,
+      "fitErrors": 8,
+      "repeats": 10
+    },
+    "rbf_B": {
+      "faces": 4262,
+      "fitErrors": 9,
+      "repeats": 10
+    },
+    "tree_B": {
+      "faces": 4608,
+      "fitErrors": 10,
+      "repeats": 10
+    },
+    "oblique_B": {
+      "faces": 3558,
+      "fitErrors": 9,
+      "repeats": 10
+    },
+    "anchor_B": {
+      "faces": 3392,
+      "fitErrors": 8,
+      "repeats": 10
+    },
+    "rank_B": {
+      "faces": 3604,
+      "fitErrors": 9,
+      "repeats": 10
+    },
+    "maximum_B": {
+      "faces": 1110,
+      "fitErrors": 13,
+      "repeats": 10
+    },
+    "blend_B": {
+      "faces": 2334,
+      "fitErrors": 10,
+      "repeats": 10
+    },
+    "cone_B": {
+      "faces": 3624,
+      "fitErrors": 8,
+      "repeats": 10
+    },
+    "saturate_B": {
+      "faces": 3124,
+      "fitErrors": 8,
+      "repeats": 10
+    },
+    "sign_B": {
+      "faces": 3626,
+      "fitErrors": 10,
+      "repeats": 10
+    },
+    "kernel_B": {
+      "faces": 1594,
+      "fitErrors": 10,
+      "repeats": 10
+    },
+    "ridge_B": {
+      "faces": 3378,
+      "fitErrors": 9,
+      "repeats": 10
+    },
+    "cross_B": {
+      "faces": 3436,
+      "fitErrors": 9,
+      "repeats": 10
+    },
+    "center_B": {
+      "faces": 1750,
+      "fitErrors": 8,
+      "repeats": 10
+    },
+    "knn_B": {
+      "faces": 2686,
+      "fitErrors": 12,
+      "repeats": 10
+    },
+    "lda_B": {
+      "faces": 3218,
+      "fitErrors": 8,
+      "repeats": 10
+    },
+    "rank_A": {
+      "faces": 4148,
+      "fitErrors": 11,
+      "repeats": 10
+    },
+    "blend_C": {
+      "faces": 2078,
+      "fitErrors": 10,
+      "repeats": 10
+    },
+    "lda_C": {
+      "faces": 3218,
+      "fitErrors": 8,
+      "repeats": 10
+    },
+    "rank_E": {
+      "faces": 4148,
+      "fitErrors": 11,
+      "repeats": 10
+    },
+    "rank_F": {
+      "faces": 4196,
+      "fitErrors": 11,
+      "repeats": 10
+    },
+    "saturate_G": {
+      "faces": 3124,
+      "fitErrors": 8,
+      "repeats": 10
+    },
+    "equal_G": {
+      "faces": 3280,
+      "fitErrors": 8,
+      "repeats": 10
+    }
+  },
+  "checks": [
+    "43 points, axis order, inverse unit and z transforms",
+    "model selection, thresholds and refit error rings for every model",
+    "scene filtering 18/25/43, hide/show boundary, error highlighting",
+    "episode values, standardized labels, hulls, nearest opposite, numbers, support vectors",
+    "drag, wheel, zoom buttons, reset, independent pointer projection, hover and click",
+    "RBF nonlinear surface and all 10 external OOF repetitions, scores and thresholds",
+    "mobile viewport, no external requests, no uncaught page errors"
+  ],
+  "network": [],
+  "errors": [],
+  "ok": true
+}

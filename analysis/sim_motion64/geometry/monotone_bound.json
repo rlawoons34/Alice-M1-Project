@@ -1,0 +1,58 @@
+{
+  "mode": "descriptive_posthoc",
+  "matches": 4,
+  "witnesses": [
+    [
+      12,
+      26
+    ],
+    [
+      21,
+      14
+    ],
+    [
+      27,
+      38
+    ],
+    [
+      52,
+      17
+    ]
+  ],
+  "dominance_pairs": 21,
+  "retained_success": [
+    3,
+    4,
+    6,
+    7,
+    9,
+    12,
+    15,
+    24,
+    27,
+    30,
+    31,
+    33,
+    36,
+    48,
+    49
+  ],
+  "errors": [
+    21,
+    26,
+    38,
+    52
+  ],
+  "metrics": {
+    "tp": 15,
+    "tn": 24,
+    "fp": 2,
+    "fn": 2,
+    "errors": 4,
+    "accuracy": 0.9069767441860465,
+    "balanced_accuracy": 0.9027149321266968,
+    "recall": 0.8823529411764706,
+    "specificity": 0.9230769230769231,
+    "precision": 0.8823529411764706
+  }
+}

@@ -1,0 +1,426 @@
+{
+  "experiment": "exp64__3feat_tilt-lift-unwind__linear_vs_kernel_vs_tree__nested6x10",
+  "question": "세 운동량에서 방향 지식, 경계 유연성, 모델 선택이 Sim 성공 탐지에 미치는 영향",
+  "task": "binary classification",
+  "dataset": "../26_2_machinelearning_2nd_data/data",
+  "labels": {
+    "1": "success",
+    "0": "fail"
+  },
+  "n": 43,
+  "excluded": 0,
+  "source": "작업 손은 state 검중약소 각각 P95−P5의 평균이 큰 쪽. arm sh_p sh_r sh_y el_p wr_y wr_p wr_r rad. I M R은 검중약 실측, F_IMR은 세 열. p와 R은 URDF 팔 FK 손 기저 m, 회전행렬. 왼쪽은 몸통 y축 반사. 시간은 timestamp 초.",
+  "events": "네 손가락 평균 action ≥1 rad 표본을 간격 ≤6으로 연결, 8개 이상인 마지막 묶음 처음 g, 끝 다음 e. H=e−6…e−1, L=g+5…g+12, W=e−1…e+3. 구간 양 끝 포함. 회전각은 trace 공식, sd ddof=0. 9.31 또는 9.43 Hz 원표본 그대로.",
+  "features": [
+    {
+      "feature_id": "tilt_change",
+      "name": "파지 기준 수직축 변화각",
+      "source": "observation.state 팔 7축 → FK",
+      "window_id": "g+7,e",
+      "samples_inclusive": "g+7과 e",
+      "formula": "acos(dot(R[g+7,2,:],R[e,2,:])) × 180/π",
+      "unit": "deg",
+      "expected_success": "↓",
+      "caveat": "손 안 미끄러짐과 수직축 주위 회전을 놓친다"
+    },
+    {
+      "feature_id": "lift_turn",
+      "name": "들어올릴 때 회전량",
+      "source": "observation.state 팔 7축 → FK",
+      "window_id": "g+3…g+12",
+      "samples_inclusive": "g+3…g+12",
+      "formula": "sum(angle(R[t−1].T R[t]))",
+      "unit": "deg",
+      "expected_success": "↓",
+      "caveat": "실제 이륙 시각은 불명이다"
+    },
+    {
+      "feature_id": "unwind",
+      "name": "개방 시 손가락 간 풀림 차이",
+      "source": "observation.state 검지·중지·약지",
+      "window_id": "H,e+4",
+      "samples_inclusive": "e−6…e−1과 e+4",
+      "formula": "sd_IMR(median_H(F_IMR)−F_IMR[e+4])",
+      "unit": "rad",
+      "expected_success": "↓",
+      "caveat": "각도 변화는 접촉 해제 시각과 다르다"
+    }
+  ],
+  "preplan": "# 실험 64 사전 분석 계획\n\n기록 시점은 이전 연구와 세 시점의 원자료, 기하 상한, 관련 문헌을 본 후이며 신규 CV 전이다. 43편에 대한 과거 특징 선택 및 사후 가설 편향이 남는다. 외부 평가로 문턱, 방향, 변환 강도를 조절하지 않는다. scene은 검증·내부 E/G 목표에서만 쓰며 추론에서는 제외한다.\n\n1. 기준은 같은 세 값의 exp63 동등 가중 B. 고정 로지스틱·나무·Ridge·커널을 재현한다. 계수 학습 변동이 큰지, 방향 제약과 동일 가중 수축이 완화하는지 검토한다. C를 바꾼 로지스틱과 선형 SVM, LDA 수축, 부호, 단체 제약을 분리한다. 단체는 절편 자유, 총량 2 고정으로 계수 크기와 점수 문턱의 혼동을 줄인다.\n2. 세 값 중 일부가 크지만 성공하는 사례 때문에 훈련 순위, tanh, 최대와 평균의 혼합을 함께 본다. 선형 콘트라스트를 둔 상호작용, 거리·국소성은 RBF, 중심거리, kNN과 단조 방향거리로, 직교축 효과는 같은 깊이와 잎 제한의 사선 후보 나무로 확인한다. 높은 차수, 깊은 앙상블, 자료를 다시 분할하는 확률 보정은 보류한다. 후보 그리드는 JSON으로 동결한다.\n3. 원본 43편. 주검증과 대안은 exp63과 같은 245분할. 과거 A~E 목적과 별도로 F는 기본 경계에서 내부 BA로 설정만 선택, G는 내부 최저 장면 BA, 동점은 전체 BA. 단일 장면은 그 장면의 BA만 쓴다. 각 외부 훈련에서 내부 5겹 OOF로 설정과 문턱을 동시에 선택, 모든 계열을 함께 고르는 절차도 평가한다. 반복 안에서 43개를 합쳐 산출한다. 주비교 B에서 실패 재현율 평균 80% 이상 후보 중 성공 재현율, 동률 시 실패 재현율과 정밀도 순. A·C·D도 대응 기준 적용. 매회 달성은 별도. E는 BA·F1·F2·장면 최저 BA 평균, F는 BA, G의 외부 순위는 양방향 전이 중 낮은 BA 후 주검증 최저 장면 BA. 계열별 B에서 목표 미달만 있으면 최고 BA와 미달 표시.\n4. 개선 판단은 평균 BA 3%p(성공 약 1편) 이상과 주조건 충족, 한 편에 의존하지 않고 장면 전이·시점 흔들림에서도 지지되는지 검토한다. 장면×라벨 단위 짝 bootstrap과 부호 교환, Holm을 보조 지표로 쓴다. 장면 내 라벨을 섞어 후보·문턱 최적화까지 다시 하는 순열 대조는 계산량을 감안해 첫 반복의 전체 선택 B에 한정한다. 과거 선택 편향은 해소되지 않는다.\n5. 이 세트 종료 후 예외를 잡기 위한 추가 문턱·후보는 만들지 않는다. 중첩·전이 손실·분할 변동으로 우열이 불명확하면 확보할 새 관측을 명시한다. 연구용 추천은 단순성, 방향성, 안정성, 시점 민감도를 함께 판단한다. 제출본은 변경하지 않는다.\n",
+  "validation": "seed=0 sklearn repeated stratified 6×10 by y and separately scene×y. stratified 5-fold inside (reduce to minority count when necessary); LOEO, A→B, B→A, A/B internal 4-fold ×10. test-time event ±1, deletion sensitivity. Episode only.",
+  "split_source": "20261213_135804_346742/splits.json",
+  "criteria": "A/B/C require failure recall ≥.70/.80/.90, D precision ≥.80, maximize recall then failure recall then precision. D infeasible fallback maximize precision then recall. E mean of BA,F1,F2,min scene BA. Tie by candidate order. Thresholds from inner OOF adjacent midpoints plus endpoints.  F default .5 (ties negative for tree), hyperparameter by inner BA. G min scene BA then pooled BA. select searches all settings jointly with threshold.",
+  "scores": "per-repeat OOF 43, report mean, median, sample std, min, max. TP success=1 TN failure=0. AUC ties average ranks, AP tied thresholds grouped, undefined precision set to 0. No probability claims. macro_f1 = mean(F1 of both labels). G uses scenes with both classes only.",
+  "augmentation": false,
+  "missing": "reject",
+  "preprocess": "train mean/population SD floored 1e-6, z clipped ±3, rank uses train raw mid-ECDF",
+  "specs": {
+    "equal0": [
+      "equal",
+      null
+    ],
+    "rank0": [
+      "rank",
+      null
+    ],
+    "saturate0": [
+      "saturate",
+      null
+    ],
+    "maximum0": [
+      "maximum",
+      null
+    ],
+    "blend0": [
+      "blend",
+      0.25
+    ],
+    "blend1": [
+      "blend",
+      0.5
+    ],
+    "ridge0": [
+      "ridge",
+      4
+    ],
+    "kernel0": [
+      "kernel",
+      0.5
+    ],
+    "logit0": [
+      "logit",
+      0.1
+    ],
+    "logit1": [
+      "logit",
+      1
+    ],
+    "logit2": [
+      "logit",
+      10
+    ],
+    "svm0": [
+      "svm",
+      0.1
+    ],
+    "svm1": [
+      "svm",
+      1
+    ],
+    "svm2": [
+      "svm",
+      10
+    ],
+    "lda0": [
+      "lda",
+      0.8
+    ],
+    "lda1": [
+      "lda",
+      0.0
+    ],
+    "sign0": [
+      "sign",
+      0.1
+    ],
+    "sign1": [
+      "sign",
+      1
+    ],
+    "sign2": [
+      "sign",
+      10
+    ],
+    "anchor0": [
+      "anchor",
+      1.0
+    ],
+    "anchor1": [
+      "anchor",
+      0.1
+    ],
+    "anchor2": [
+      "anchor",
+      0.0
+    ],
+    "cross0": [
+      "cross",
+      0.1
+    ],
+    "cross1": [
+      "cross",
+      1
+    ],
+    "rbf0": [
+      "rbf",
+      [
+        0.5,
+        0.1
+      ]
+    ],
+    "rbf1": [
+      "rbf",
+      [
+        2,
+        0.1
+      ]
+    ],
+    "rbf2": [
+      "rbf",
+      [
+        0.5,
+        0.5
+      ]
+    ],
+    "rbf3": [
+      "rbf",
+      [
+        2,
+        0.5
+      ]
+    ],
+    "knn0": [
+      "knn",
+      9
+    ],
+    "knn1": [
+      "knn",
+      5
+    ],
+    "cone0": [
+      "cone",
+      4
+    ],
+    "cone1": [
+      "cone",
+      2
+    ],
+    "center0": [
+      "center",
+      null
+    ],
+    "tree0": [
+      "tree",
+      [
+        1,
+        4
+      ]
+    ],
+    "tree1": [
+      "tree",
+      [
+        2,
+        4
+      ]
+    ],
+    "tree2": [
+      "tree",
+      [
+        3,
+        4
+      ]
+    ],
+    "oblique0": [
+      "oblique",
+      [
+        1,
+        4
+      ]
+    ],
+    "oblique1": [
+      "oblique",
+      [
+        2,
+        4
+      ]
+    ],
+    "oblique2": [
+      "oblique",
+      [
+        3,
+        4
+      ]
+    ]
+  },
+  "groups": {
+    "equal": [
+      "equal0"
+    ],
+    "rank": [
+      "rank0"
+    ],
+    "saturate": [
+      "saturate0"
+    ],
+    "maximum": [
+      "maximum0"
+    ],
+    "blend": [
+      "blend0",
+      "blend1"
+    ],
+    "ridge": [
+      "ridge0"
+    ],
+    "kernel": [
+      "kernel0"
+    ],
+    "logit": [
+      "logit0",
+      "logit1",
+      "logit2"
+    ],
+    "svm": [
+      "svm0",
+      "svm1",
+      "svm2"
+    ],
+    "lda": [
+      "lda0",
+      "lda1"
+    ],
+    "sign": [
+      "sign0",
+      "sign1",
+      "sign2"
+    ],
+    "anchor": [
+      "anchor0",
+      "anchor1",
+      "anchor2"
+    ],
+    "cross": [
+      "cross0",
+      "cross1"
+    ],
+    "rbf": [
+      "rbf0",
+      "rbf1",
+      "rbf2",
+      "rbf3"
+    ],
+    "knn": [
+      "knn0",
+      "knn1"
+    ],
+    "cone": [
+      "cone0",
+      "cone1"
+    ],
+    "center": [
+      "center0"
+    ],
+    "tree": [
+      "tree0",
+      "tree1",
+      "tree2"
+    ],
+    "oblique": [
+      "oblique0",
+      "oblique1",
+      "oblique2"
+    ],
+    "logit1": [
+      "logit1"
+    ],
+    "tree1": [
+      "tree1"
+    ],
+    "svm1": [
+      "svm1"
+    ],
+    "oblique1": [
+      "oblique1"
+    ],
+    "select": [
+      "equal0",
+      "rank0",
+      "saturate0",
+      "maximum0",
+      "blend0",
+      "blend1",
+      "ridge0",
+      "kernel0",
+      "logit0",
+      "logit1",
+      "logit2",
+      "svm0",
+      "svm1",
+      "svm2",
+      "lda0",
+      "lda1",
+      "sign0",
+      "sign1",
+      "sign2",
+      "anchor0",
+      "anchor1",
+      "anchor2",
+      "cross0",
+      "cross1",
+      "rbf0",
+      "rbf1",
+      "rbf2",
+      "rbf3",
+      "knn0",
+      "knn1",
+      "cone0",
+      "cone1",
+      "center0",
+      "tree0",
+      "tree1",
+      "tree2",
+      "oblique0",
+      "oblique1",
+      "oblique2"
+    ]
+  },
+  "budgets": {
+    "equal": 1,
+    "rank": 1,
+    "saturate": 1,
+    "maximum": 1,
+    "blend": 2,
+    "ridge": 1,
+    "kernel": 1,
+    "logit": 3,
+    "svm": 3,
+    "lda": 2,
+    "sign": 3,
+    "anchor": 3,
+    "cross": 2,
+    "rbf": 4,
+    "knn": 2,
+    "cone": 2,
+    "center": 1,
+    "tree": 3,
+    "oblique": 3,
+    "logit1": 1,
+    "tree1": 1,
+    "svm1": 1,
+    "oblique1": 1,
+    "select": 39
+  },
+  "params": {
+    "equal": "sigmoid(-2 mean z)",
+    "rank": "sigmoid(-2 mean sqrt(12)*(midCDF-.5))",
+    "saturate": "sigmoid(-2 mean tanh z)",
+    "blend": "mix max fraction, remaining mean, sigmoid(-2risk)",
+    "maximum": "blend=1",
+    "ridge": "±1 class-balanced least squares λ=4, free intercept, sigmoid(2f)",
+    "kernel": "RBF exp(−d²/(2p)), λ=.5, balanced, sigmoid(2f)",
+    "logit": "balanced L2 lbfgs C max_iter=1000",
+    "svm": "SVC linear C balanced random_state=0 sigmoid(margin)",
+    "sign": "balanced L2 C beta<=0",
+    "anchor": "mean balanced log loss + lambda*sum((w-1/3)^2), beta=-2w simplex, free b, SLSQP ftol=1e-10",
+    "lda": "lsqr shrinkage priors=.5",
+    "cross": "logit plus 3 pair products",
+    "rbf": "SVC balanced (C,gamma) random_state=0 sigmoid(margin)",
+    "tree": "CART Gini balanced random_state=0 (max_depth,min_samples_leaf), lift tilt unwind",
+    "oblique": "CART same + 3 pair averages and triple average",
+    "knn": "uniform incl ties k",
+    "cone": "k smallest class-wise one-sided Euclidean distances, sigmoid(2*(failure-success))",
+    "center": "sigmoid(distance to failure center - distance to success center)"
+  },
+  "permutation": "99 within-scene label permutations, 1st 6-fold repeat, full inner grid + thresholds + family selection B. seed64",
+  "command": "python -B src/training/sim64_train.py <new-run>"
+}

@@ -1,0 +1,9 @@
+# Preserve the experimental CSV and code hashes on Windows checkouts.
+* -text
+*.csv linguist-generated=true
+*.svg linguist-generated=true
+*.json linguist-generated=true
+*.html linguist-generated=true
+*.npz binary
+*.docx binary
+*.pdf binary
