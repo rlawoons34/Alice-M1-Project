@@ -1,0 +1,38 @@
+{
+  "features": [
+    "smoothness_sparc",
+    "relative_height_cm",
+    "horizontal_speed_cm_s",
+    "angular_speed_deg_s"
+  ],
+  "higher_is_better": [
+    true,
+    false,
+    false,
+    false
+  ],
+  "weights": [
+    0.25,
+    0.25,
+    0.25,
+    0.25
+  ],
+  "outcome_points": 50,
+  "normalization": "개발 40편의 P10·P90 사이를 0~100으로 선형 환산해 범위 밖은 절단. 낮을수록 좋은 항목은 반전.",
+  "formula": "motion_score=mean(4개 항목), quality_score=50*prediction+0.5*motion_score. 실제 라벨·예측 확률은 사용하지 않는다.",
+  "version": "real-state-74-v1",
+  "domain": "real",
+  "count": 40,
+  "p10": [
+    -3.1825680878854277,
+    2.9035065984998103,
+    1.1009540063239809,
+    6.525171887587924
+  ],
+  "p90": [
+    -2.1152338746672124,
+    10.174598137621231,
+    3.4565513043658025,
+    19.85204195446429
+  ]
+}

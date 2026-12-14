@@ -1,0 +1,4 @@
+# The personal repository ignores other generated joblib models.
+!overlay/artifacts/real/clustering.joblib
+__pycache__/
+*.pyc
