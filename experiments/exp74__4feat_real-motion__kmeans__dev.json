@@ -1,0 +1,85 @@
+{
+  "name": "exp74__4feat_real-motion__kmeans__dev",
+  "question": "Real의 개방 전후 동작은 어떻게 나뉘며, 물체 놓기 과정과 예측 결과를 한 점수로 어떻게 표현할 수 있는가?",
+  "tasks": [
+    "clustering",
+    "quality"
+  ],
+  "data": {
+    "root": "dataset/26_2_machinelearning_1st_data_real",
+    "dev": "data/splits/development.csv",
+    "excluded": "data/splits/test.csv",
+    "source": "Real 1차 원본. 에피소드 단위, 팀 splits_data1과 동일한 분할",
+    "expected": [
+      40,
+      8
+    ],
+    "labels": {
+      "0": "실패",
+      "1": "성공"
+    },
+    "augmentation": false
+  },
+  "demo": "../제출용 깃허브/team-eros-alice-m1-demo",
+  "demo_commit": "f0f479ad8624d80fdc8e6a882dd1f20f3dc61005",
+  "classifier_sha256": "d9ba42344f5005d1bdd908bf1453fcd4b6f4c2f8cdfebfb46e90f2a5c35dd605",
+  "source": "state. 작업 손은 양손 검지·중지·약지·소지 실측각의 시간 표준편차 평균을 비교. 팔은 sh_p,sh_r,sh_y,el_p,wr_y,wr_p,wr_r. 손바닥은 URDF의 작업 손 base_link, 몸통 기준.",
+  "events": "네 손가락 실측각 평균의 P5~P95를 0~1로 놓고 3프레임 유지. 0.2 이하에서 시작, 0.8 이상 첫 시점 g, 이후 0.8 미만 시작 o, 0.2 이하 완료 e. 미검출·복수 파지는 오류. 분류기의 구간은 그대로 둔다.",
+  "cluster": {
+    "model": "StandardScaler + KMeans",
+    "k": 3,
+    "compare": [
+      2,
+      3,
+      4
+    ],
+    "n_init": 30,
+    "seed": 11,
+    "stability": {
+      "subsample_count": 32,
+      "repeats": 50,
+      "seed": 74
+    },
+    "selection": "기존 실측 48편에서 살펴본 k=3을 사전에 유지. 후보별 평균 실루엣과 부분 재적합 후 전체 개발 배정 ARI를 보고. 실제 라벨은 군집 작성 후에만 집계.",
+    "features": [
+      "path_length_rad",
+      "pre_speed_rad_s",
+      "open_duration_s",
+      "open_peak_speed_rad_s"
+    ]
+  },
+  "quality": {
+    "features": [
+      "smoothness_sparc",
+      "relative_height_cm",
+      "horizontal_speed_cm_s",
+      "angular_speed_deg_s"
+    ],
+    "higher_is_better": [
+      true,
+      false,
+      false,
+      false
+    ],
+    "weights": [
+      0.25,
+      0.25,
+      0.25,
+      0.25
+    ],
+    "outcome_points": 50,
+    "normalization": "개발 40편의 P10·P90 사이를 0~100으로 선형 환산해 범위 밖은 절단. 낮을수록 좋은 항목은 반전.",
+    "formula": "motion_score=mean(4개 항목), quality_score=50*prediction+0.5*motion_score. 실제 라벨·예측 확률은 사용하지 않는다."
+  },
+  "feature_definitions": {
+    "path_length_rad": "전체 팔 7축에 Savitzky-Golay 7점 2차 평활 후 프레임별 관절 벡터 차분 L2 길이 합 [rad]",
+    "pre_speed_rad_s": "[o-0.3초, o) 팔 7축을 구간 내 같은 방식으로 평활. 시간 미분 벡터 L2 길이 평균 [rad/s]",
+    "open_duration_s": "e-o [초], 같은 샘플 통과는 0, 한 프레임 이하는 해상도 한계",
+    "open_peak_speed_rad_s": "o 직전 샘플부터 e까지 네 손가락 평균 실측각의 시간 차분에 음수를 붙인 최댓값 [rad/s]",
+    "smoothness_sparc": "[g,o) 팔 7축 평활 후 속력. 0.1×P95를 초과한 첫~끝 구간 SPARC, 주파수 상한 10 Hz, 상대 진폭 0.05, FFT 4단계 패딩 [무차원]",
+    "relative_height_cm": "100×(손바닥 z(o)-z(g)) [cm]. 실제 낙하 높이는 미관측",
+    "horizontal_speed_cm_s": "[o-0.3초,o] 수평 손바닥 경로 길이×100/0.3 [cm/s]",
+    "angular_speed_deg_s": "[o-0.3초,o] 인접 손바닥 회전행렬 사이 최단 회전각의 합/0.3 [도/s]"
+  },
+  "validation": "실제 분류기 재학습 없음. 클러스터·점수 기준은 증강 없이 개발 40편에서만 적합. 모델 자체는 원본 48편을 포함하므로 48편 재생은 연동 검사. 품질 정답 미제공."
+}
